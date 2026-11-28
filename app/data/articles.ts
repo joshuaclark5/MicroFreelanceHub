@@ -1,3 +1,4 @@
+import { redirectMap } from './redirectMap';
 import { websiteBugReport } from './websiteBugReport';
 import { csvImportCheck } from './csvImportCheck';
 import { imageAltText } from './imageAltText';
@@ -32,6 +33,7 @@ export type Article = {
 };
 
 export const articles: Article[] = [
+  redirectMap,
   websiteBugReport,
   csvImportCheck,
   imageAltText,
