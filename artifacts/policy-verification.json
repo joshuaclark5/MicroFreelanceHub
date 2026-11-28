@@ -1,0 +1,20 @@
+{
+  "status": "PARTIAL",
+  "build": "npm run build exit 0; 164 static pages",
+  "subscriptionProvider": "Stripe TEST initial USD31 payment/full refund/idempotent retry/then cancellation PASS; no MFH profile changed",
+  "lifecycle": "11 actual handler/PGlite groups PASS",
+  "supportSearch": "PASS",
+  "staticHtml": "Terms and support disclosures PASS",
+  "browser": "Not verified. Pricing SSR intentionally shows loading; initial static-html expectation failed and was corrected, no product defect inferred. Billing and checkout client views need browser acceptance.",
+  "legalRiskScan": "No prohibited promise matches in changed non-legal surfaces",
+  "productionChanged": false,
+  "publication": false,
+  "remaining": [
+    "TEST Connect and client-job deposit/balance/fee refunds",
+    "destination-charge processor-fee allocation",
+    "surcharge eligibility safeguards",
+    "saved-agreement and active-job enforcement",
+    "new policy browser acceptance"
+  ],
+  "types": "npx tsc --noEmit exit 0"
+}

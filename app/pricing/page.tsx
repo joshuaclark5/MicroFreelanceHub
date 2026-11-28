@@ -1,5 +1,7 @@
 'use client';
 
+import SubscriptionRefundPolicy from '../components/SubscriptionRefundPolicy';
+
 import {useSeasonalOffer} from '../components/SeasonalOffer';
 import {offerFirstPayment} from '../lib/seasonalOffers';
 import {BrandMark} from '../components/Brand';
@@ -160,6 +162,8 @@ export default function PricingPage() {
           </div>
         </div>
       </div>
+
+      <div className="max-w-5xl mx-auto px-4"><SubscriptionRefundPolicy /></div>
 
       {/* Explain our workflow without unsupported competitor claims. */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">

@@ -1,5 +1,7 @@
 'use client';
 
+import SubscriptionRefundPolicy from '../components/SubscriptionRefundPolicy';
+
 import Brand from '../components/Brand';
 import WorkspaceBusinessName from '../components/WorkspaceBusinessName';
 import { useEffect, useMemo, useState } from 'react';
@@ -363,6 +365,7 @@ export default function SettingsPage() {
                 {/* Header */}
                 <div>
                   <h2 className="text-2xl font-bold text-slate-900">Billing & Subscription</h2>
+                  <SubscriptionRefundPolicy />
                   <p className="text-slate-500 text-sm mt-1">Manage your plan and billing information.</p>
                 </div>
 
