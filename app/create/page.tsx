@@ -2,6 +2,8 @@
 
 import { CARD_SURCHARGE_AVAILABLE, TRANSACTION_COST_GUIDANCE, SURCHARGE_REVIEW_MESSAGE, hasUnverifiedCardSurcharge } from '../lib/transactionCosts';
 
+import { pendingAgreementInsert, confirmAgreementInsert } from '../lib/agreementInsertRetry';
+
 import {BrandMark} from '../components/Brand';
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
@@ -47,6 +49,7 @@ interface LineItem {
 
 function CreateProjectContent() {
   const [context, setContext] = useState<HandoffContext | null>(null);
+  const saveInFlight = useRef(false);
   const mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const skipDraftSave = useRef(false);
@@ -511,7 +514,9 @@ If the Client cancels the project after work has begun, any deposit, completed w
     e.preventDefault();
     if (paymentType !== 'none' && (includeFee || hasUnverifiedCardSurcharge(lineItems))) { alert(SURCHARGE_REVIEW_MESSAGE); return; }
 
-    if (loading) return;
+    if (loading || saveInFlight.current) return;
+    saveInFlight.current = true;
+    try {
     trackAgreementEvent('agreement_save_requested');
     setLoading(true);
     const { data: { user } } = await supabase.auth.getUser();
@@ -575,12 +580,8 @@ If the Client cancels the project after work has begun, any deposit, completed w
     }
     if (!mounted.current) return;
     setLoadingMessage('Saving...');
-    if (!isPro && projectCount >= 3) { setLoading(false); setShowPricingModal(true); return; }
-
-    const agreementId = crypto.randomUUID();
-    const { error } = await supabase.from('sow_documents').insert({
-      id: agreementId,
-      user_id: user.id,
+    const retryKey = `mfh:create:${user.id}:${context?.projectId || 'standalone'}`;
+    const payload = pendingAgreementInsert(sessionStorage, retryKey, user.id, {
       client_name: formData.clientName,
       client_data: {
         name: formData.clientName,
@@ -604,8 +605,12 @@ If the Client cancels the project after work has begun, any deposit, completed w
       }
     });
 
-    if (!error) {
+    const saved = await confirmAgreementInsert(supabase, payload, isPro || projectCount < 3);
+    const agreementId = saved.id;
+    {
       skipDraftSave.current = true;
+      // Clear only after confirmation. If storage removal fails, replay stays safe.
+      try { sessionStorage.removeItem(retryKey); } catch { /* Retain confirmed identity. */ }
       trackAgreementEvent('agreement_saved');
       try {
         clearAgreementDraft(sessionStorage, context);
@@ -613,8 +618,13 @@ If the Client cancels the project after work has begun, any deposit, completed w
       if (!mounted.current) return;
       router.push(context ? '/workspace/agreements?project='+context.projectId+'&agreement='+agreementId : '/dashboard');
     }
-    else alert("Error saving: " + error.message);
-    setLoading(false);
+    } catch (error: any) {
+      if (error?.code === '23514') setShowPricingModal(true);
+      else alert('Save was not confirmed. Retry to recover the original submitted agreement before making another.');
+    } finally {
+      saveInFlight.current = false;
+      if (mounted.current) setLoading(false);
+    }
   };
 
   const renderHeader = () => (
