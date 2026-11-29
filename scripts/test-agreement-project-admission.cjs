@@ -59,6 +59,26 @@ do $$ declare d record; m public.workspace_agreements; v timestamptz; a uuid; n 
   perform public.mfh_set_agreement_project('${owner}',a,'${id(99)}',null);
   raise exception 'Unknown project accepted';
  exception when insufficient_privilege then null; end;
+ -- Existing FK restriction prevents project deletion from silently unlinking history.
+ begin
+  delete from public.workspace_projects where id='${id(3)}';
+  raise exception 'Linked project deletion accepted';
+ exception when foreign_key_violation then null; end;
+ -- Relink from terminal history to an active job consumes no extra standalone slot.
+ insert into public.workspace_projects(id,owner_id,client_id,stage_id,name)
+ values('${id(4)}','${owner}','${id(1)}','${id(2)}','Synthetic destination');
+ select * into m from public.workspace_agreements where project_id='${id(3)}' limit 1;
+ perform public.mfh_set_agreement_project('${owner}',m.agreement_id,'${id(4)}',m.updated_at);
+ select used_jobs into n from public.mfh_lock_job_capacity('${owner}');
+ if n<>2 then raise exception 'Relink changed usage'; end if;
+ if (select project_id from public.workspace_agreements where id=m.id) <> '${id(4)}'::uuid then raise exception 'Relink failed'; end if;
+ begin
+  perform public.mfh_set_agreement_project('${owner}',m.agreement_id,'${id(3)}',(select updated_at from public.workspace_agreements where id=m.id));
+  raise exception 'Relink to terminal accepted';
+ exception when sqlstate 'P0001' then if sqlerrm not like 'Reopen this project%' then raise; end if; end;
+ -- Restore fixture without introducing an additional admission assertion.
+ update public.workspace_agreements set project_id='${id(3)}' where id=m.id;
+ delete from public.workspace_projects where id='${id(4)}';
  -- Legacy state must not acquire a Starter restriction.
  update public.mfh_subscription_state set subscription_id='sub_SYNTHETICstale' where owner_id='${owner}';
  perform public.mfh_transition_project('${owner}','${id(3)}',(select updated_at from public.workspace_projects where id='${id(3)}'),'active');
@@ -85,6 +105,6 @@ end $$;
 rollback;`);
 assert.equal(sql("select pg_get_constraintdef(oid) from pg_constraint where conrelid='public.workspace_projects'::regclass and conname='workspace_projects_status_check'"),original);
 assert.equal(sql("select to_regprocedure('public.mfh_set_agreement_project(uuid,uuid,uuid,timestamptz)') is null"),'t');
-const result={at:new Date().toISOString(),status:'PASS',scope:'isolated restored-schema PostgreSQL; migration and fixtures rolled back',checks:['over-capacity linking reduces usage','grouped usage one','same-link replay preserves version','unlink at capacity refused','stale version refused','terminal existing replay allowed','terminal new link refused','unlink consumes free slot','unlinked replay no-op','deleted mapping stale version refused','unknown agreement/project denied','grandfathered access preserved','private grants','all document rows unchanged','authenticated foreign-owner denied','rollback restored schema'],hostedWrites:false,publicOperationEnabled:false};
+const result={at:new Date().toISOString(),status:'PASS',scope:'isolated restored-schema PostgreSQL; migration and fixtures rolled back',checks:['linked project deletion restricted by FK','cross-project relink preserves capacity','relink into terminal project refused','over-capacity linking reduces usage','grouped usage one','same-link replay preserves version','unlink at capacity refused','stale version refused','terminal existing replay allowed','terminal new link refused','unlink consumes free slot','unlinked replay no-op','deleted mapping stale version refused','unknown agreement/project denied','grandfathered access preserved','private grants','all document rows unchanged','authenticated foreign-owner denied','rollback restored schema'],hostedWrites:false,publicOperationEnabled:false};
 fs.writeFileSync('artifacts/agreement-project-admission-tests.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
 

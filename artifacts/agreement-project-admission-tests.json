@@ -1,8 +1,11 @@
 {
-  "at": "2026-11-29T04:06:16.917Z",
+  "at": "2026-11-29T04:30:50.100Z",
   "status": "PASS",
   "scope": "isolated restored-schema PostgreSQL; migration and fixtures rolled back",
   "checks": [
+    "linked project deletion restricted by FK",
+    "cross-project relink preserves capacity",
+    "relink into terminal project refused",
     "over-capacity linking reduces usage",
     "grouped usage one",
     "same-link replay preserves version",
