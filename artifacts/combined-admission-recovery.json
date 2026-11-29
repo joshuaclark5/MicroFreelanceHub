@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-29T06:31:53.760Z",
+  "status": "PASS",
+  "sourceRecovery": "2026-11-29T06:18:09.592Z",
+  "migrations": [
+    "20261129020000_saved_agreement_limit.sql",
+    "20261129033000_starter_plan_identity.sql",
+    "20261129035000_job_capacity_snapshot.sql",
+    "20261129041000_project_lifecycle.sql",
+    "20261129043000_agreement_project_admission.sql",
+    "20261129051000_workspace_job_guards.sql",
+    "20261129053000_agreement_job_admission.sql",
+    "20261129060000_atomic_project_agreement.sql"
+  ],
+  "matchedTables": 105,
+  "existingDataUnchanged": true,
+  "hostedMutations": false,
+  "scope": "Full migration installation on disposable clone of fresh data recovery; not hosted admission acceptance"
+}
