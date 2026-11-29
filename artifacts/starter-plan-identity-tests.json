@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "isolated full staging-schema PostgreSQL; synthetic rows; transaction rolled back",
+  "checks": [
+    "missing state preserves legacy access",
+    "stale subscription does not match",
+    "current paid Starter matches",
+    "existing paid grace state preserved",
+    "Free not Starter",
+    "legacy/pro/agency not restricted",
+    "null owner false",
+    "no browser or service-role execution privilege",
+    "candidate removed by rollback"
+  ],
+  "hostedWrites": false,
+  "capacityEnforcementEnabled": false
+}
