@@ -582,6 +582,7 @@ If the Client cancels the project after work has begun, any deposit, completed w
     setLoadingMessage('Saving...');
     const retryKey = `mfh:create:${user.id}:${context?.projectId || 'standalone'}`;
     const payload = pendingAgreementInsert(sessionStorage, retryKey, user.id, {
+      ...(context ? { _project_id: context.projectId, _client_id: context.clientId } : {}),
       client_name: formData.clientName,
       client_data: {
         name: formData.clientName,

@@ -307,6 +307,8 @@ test('cursor uses immutable scoped id order',async()=>{const f=fixture();assert.
 
 test('provider cap below requested page is not complete',async()=>{const f=fixture({data:[{id}],count:1005});const r=await f.invoke('GET');assert.equal(r.status,200);assert.equal(r.body.complete,false);assert.equal(r.body.nextCursor,id);});
 test('nonempty count with empty response fails closed',async()=>denied(await fixture({data:[],count:2}).invoke('GET'),503));
+for(const status of ['completed','cancelled'])test('project lifecycle '+status,async()=>{const f=fixture();const r=await f.invoke('PATCH','projects',{body:{status},query:'?id='+id});assert.equal(r.status,200);});
+for(const [code,message,expected] of [['40001','private lock detail','version_conflict'],['P0001','Starter supports one unfinished job','job_limit'],['P0001','Reopen this project before linking new work','project_closed']])test('job conflict '+expected,async()=>{const f=fixture({dbError:{code,message}});const r=await f.invoke('POST','projects',{body:specs.projects.valid});assert.equal(r.status,409);assert.equal(r.body.code,expected);});
 (async()=>{
   const results=[];
   for(const {name,fn} of tests) {
