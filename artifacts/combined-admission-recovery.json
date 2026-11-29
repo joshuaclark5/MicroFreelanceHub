@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-29T06:31:53.760Z",
+  "at": "2026-11-29T06:42:46.169Z",
   "status": "PASS",
   "sourceRecovery": "2026-11-29T06:18:09.592Z",
   "migrations": [
@@ -14,6 +14,7 @@
   ],
   "matchedTables": 105,
   "existingDataUnchanged": true,
+  "transactionRollbackCatalogAndDataUnchanged": true,
   "hostedMutations": false,
   "scope": "Full migration installation on disposable clone of fresh data recovery; not hosted admission acceptance"
 }
