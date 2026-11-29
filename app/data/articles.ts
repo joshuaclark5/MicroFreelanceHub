@@ -1,3 +1,4 @@
+import { colorContrast } from './colorContrast';
 import { redirectMap } from './redirectMap';
 import { websiteBugReport } from './websiteBugReport';
 import { csvImportCheck } from './csvImportCheck';
@@ -33,6 +34,7 @@ export type Article = {
 };
 
 export const articles: Article[] = [
+  colorContrast,
   redirectMap,
   websiteBugReport,
   csvImportCheck,
