@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-29T07:08:29.203Z",
+  "status": "PASS",
+  "project": "lfzaivnvoyvdmvvijnoq",
+  "batchHash": "6ab4c6da0d201f562d902b213cc26489cf167f56e1d95c45eec2eae99e3b705f",
+  "migrations": 8,
+  "exactHistoryVerified": true,
+  "existingTablesUnchanged": 105,
+  "rpcPrivilegesVerified": true,
+  "hostedStagingMutations": true,
+  "productionMutations": false,
+  "behavioralAcceptance": false
+}
