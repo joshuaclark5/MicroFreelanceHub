@@ -1,0 +1,29 @@
+{
+  "source": "eebbaf60179192d8c2cd7c977c9ae1647aa48967",
+  "checkedAt": "2026-11-29T01:39:07.723Z",
+  "environment": "local production build at http://localhost:3188; NOT preview/live",
+  "create": {
+    "price": 200,
+    "total": 200,
+    "surchargeDisabled": true,
+    "surchargeChecked": false,
+    "mobileWidth": 390,
+    "overflow": false,
+    "scope": "OpenClaw controlled browser, anonymous, no save"
+  },
+  "pricing": {
+    "refundPolicyVisible": true,
+    "supportRequestLink": true,
+    "scope": "OpenClaw controlled browser; mobile"
+  },
+  "checkout": {
+    "plan": "Starter",
+    "monthlyPrice": 31,
+    "refundPolicyVisible": true,
+    "existingSubscriptionsUnchangedDisclosure": true,
+    "scope": "OpenClaw controlled browser; no checkout submission"
+  },
+  "editorAndBilling": "surcharge-editor-browser.json: 8 PASS with mocked auth/database, zero writes",
+  "publication": "Managed publisher readiness timed out twice; no publish request submitted",
+  "productionChanged": false
+}

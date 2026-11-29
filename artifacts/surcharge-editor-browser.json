@@ -1,0 +1,53 @@
+{
+  "scope": "Local production build; synthetic mocked auth/database; all writes blocked; not hosted auth/payment acceptance",
+  "checks": [
+    {
+      "width": 390,
+      "mode": "ordinary",
+      "pass": true,
+      "writes": 0
+    },
+    {
+      "width": 390,
+      "mode": "legacy",
+      "pass": true,
+      "writes": 0
+    },
+    {
+      "width": 390,
+      "mode": "signed",
+      "pass": true,
+      "writes": 0
+    },
+    {
+      "width": 390,
+      "mode": "billing",
+      "pass": true,
+      "writes": 0
+    },
+    {
+      "width": 1440,
+      "mode": "ordinary",
+      "pass": true,
+      "writes": 0
+    },
+    {
+      "width": 1440,
+      "mode": "legacy",
+      "pass": true,
+      "writes": 0
+    },
+    {
+      "width": 1440,
+      "mode": "signed",
+      "pass": true,
+      "writes": 0
+    },
+    {
+      "width": 1440,
+      "mode": "billing",
+      "pass": true,
+      "writes": 0
+    }
+  ]
+}

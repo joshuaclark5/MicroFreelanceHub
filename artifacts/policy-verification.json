@@ -5,7 +5,7 @@
   "lifecycle": "11 actual handler/PGlite groups PASS",
   "supportSearch": "PASS",
   "staticHtml": "Terms and support disclosures PASS",
-  "browser": "Not verified. Pricing SSR intentionally shows loading; initial static-html expectation failed and was corrected, no product defect inferred. Billing and checkout client views need browser acceptance.",
+  "browser": "Local production-build create/pricing/checkout PASS in controlled browser; 8 isolated mocked-data edit/billing mobile+desktop checks PASS, zero writes. See policy-browser-acceptance.json and surcharge-editor-browser.json. No hosted authenticated/live payment claim.",
   "legalRiskScan": "No prohibited promise matches in changed non-legal surfaces",
   "productionChanged": false,
   "publication": false,
@@ -13,8 +13,7 @@
     "TEST Connect and client-job deposit/balance/fee refunds",
     "destination-charge processor-fee allocation",
     "surcharge eligibility safeguards",
-    "saved-agreement and active-job enforcement",
-    "new policy browser acceptance"
+    "saved-agreement and active-job enforcement"
   ],
   "types": "npx tsc --noEmit exit 0"
 }
