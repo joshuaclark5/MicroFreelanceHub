@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-29T04:06:16.917Z",
+  "status": "PASS",
+  "scope": "isolated restored-schema PostgreSQL; migration and fixtures rolled back",
+  "checks": [
+    "over-capacity linking reduces usage",
+    "grouped usage one",
+    "same-link replay preserves version",
+    "unlink at capacity refused",
+    "stale version refused",
+    "terminal existing replay allowed",
+    "terminal new link refused",
+    "unlink consumes free slot",
+    "unlinked replay no-op",
+    "deleted mapping stale version refused",
+    "unknown agreement/project denied",
+    "grandfathered access preserved",
+    "private grants",
+    "all document rows unchanged",
+    "authenticated foreign-owner denied",
+    "rollback restored schema"
+  ],
+  "hostedWrites": false,
+  "publicOperationEnabled": false
+}
