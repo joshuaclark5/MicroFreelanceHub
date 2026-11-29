@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { hasUnverifiedCardSurcharge, SURCHARGE_REVIEW_MESSAGE } from '../../../lib/transactionCosts';
 import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
 import { agreementBalance } from '../../../lib/agreementPayment';
@@ -45,6 +46,10 @@ export async function POST(request: Request) {
     }
     const balance = agreementBalance(sow);
     if (balance.due <= 0) return NextResponse.json({ error: 'This agreement is already paid.' }, { status: 409 });
+
+    if (hasUnverifiedCardSurcharge(sow.line_items)) {
+      return NextResponse.json({ error: SURCHARGE_REVIEW_MESSAGE }, { status: 409 });
+    }
 
     // 3. Get Freelancer's Stripe Connected ID
     const { data: profile } = await supabase

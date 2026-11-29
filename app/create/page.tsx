@@ -1,5 +1,7 @@
 'use client';
 
+import { CARD_SURCHARGE_AVAILABLE, TRANSACTION_COST_GUIDANCE, SURCHARGE_REVIEW_MESSAGE, hasUnverifiedCardSurcharge } from '../lib/transactionCosts';
+
 import {BrandMark} from '../components/Brand';
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
@@ -67,7 +69,7 @@ function CreateProjectContent() {
   const [manualPriceOverride, setManualPriceOverride] = useState(''); 
 
   // Financial Settings
-  const [includeFee, setIncludeFee] = useState(true);
+  const [includeFee, setIncludeFee] = useState(false);
   
   // Deposit & Terms State
   const [depositType, setDepositType] = useState<'none' | '50' | 'fixed'>('none');
@@ -507,6 +509,8 @@ If the Client cancels the project after work has begun, any deposit, completed w
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (paymentType !== 'none' && (includeFee || hasUnverifiedCardSurcharge(lineItems))) { alert(SURCHARGE_REVIEW_MESSAGE); return; }
+
     if (loading) return;
     trackAgreementEvent('agreement_save_requested');
     setLoading(true);
@@ -868,8 +872,8 @@ If the Client cancels the project after work has begun, any deposit, completed w
                                 <div className="relative"><input id="tax-rate" type="number" placeholder="0" className="w-full pl-4 pr-8 py-3 rounded-xl border border-gray-200 bg-white" value={formData.taxRate} onChange={(e) => setFormData({ ...formData, taxRate: e.target.value })} /><span className="absolute right-4 top-3.5 text-gray-500 font-bold">%</span></div>
                                 
                                 <div className="flex items-center gap-2 mt-4 select-none">
-                                    <input type="checkbox" id="fee-toggle" checked={includeFee} onChange={(e) => setIncludeFee(e.target.checked)} className="w-4 h-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500 cursor-pointer"/>
-                                    <label htmlFor="fee-toggle" className="text-sm font-bold text-gray-700 cursor-pointer">Optional 3.9% client surcharge <span className="block text-xs font-normal text-gray-500">Added to the client total. Actual processing and platform fees may differ.</span></label>
+                                    <input type="checkbox" id="fee-toggle" checked={includeFee} disabled={!includeFee && !CARD_SURCHARGE_AVAILABLE} onChange={(e) => setIncludeFee(e.target.checked && CARD_SURCHARGE_AVAILABLE)} className="w-4 h-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500 cursor-pointer"/>
+                                    <label htmlFor="fee-toggle" className="text-sm font-bold text-gray-700 cursor-pointer">Separate credit-card surcharge — not yet available <span className="block text-xs font-normal text-gray-500">{TRANSACTION_COST_GUIDANCE}</span></label>
                                 </div>
                             </div>
 
