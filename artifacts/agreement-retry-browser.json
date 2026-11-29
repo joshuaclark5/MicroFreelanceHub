@@ -1,0 +1,54 @@
+{
+  "at": "2026-11-29T03:04:15.122Z",
+  "scope": "Local production build; isolated synthetic auth/database routes, no hosted requests. Not hosted concurrency or auth proof.",
+  "checks": [
+    {
+      "width": 390,
+      "mode": "duplicate",
+      "lostResponseRecoveryAtQuota": true,
+      "stableIdentity": true,
+      "insertRequests": 1,
+      "hostedWrites": 0
+    },
+    {
+      "width": 390,
+      "mode": "legacy-import",
+      "lostResponseRecoveryAtQuota": true,
+      "stableIdentity": true,
+      "insertRequests": 1,
+      "hostedWrites": 0
+    },
+    {
+      "width": 390,
+      "mode": "v2-import",
+      "lostResponseRecoveryAtQuota": true,
+      "stableIdentity": true,
+      "insertRequests": 1,
+      "hostedWrites": 0
+    },
+    {
+      "width": 1440,
+      "mode": "duplicate",
+      "lostResponseRecoveryAtQuota": true,
+      "stableIdentity": true,
+      "insertRequests": 1,
+      "hostedWrites": 0
+    },
+    {
+      "width": 1440,
+      "mode": "legacy-import",
+      "lostResponseRecoveryAtQuota": true,
+      "stableIdentity": true,
+      "insertRequests": 1,
+      "hostedWrites": 0
+    },
+    {
+      "width": 1440,
+      "mode": "v2-import",
+      "lostResponseRecoveryAtQuota": true,
+      "stableIdentity": true,
+      "insertRequests": 1,
+      "hostedWrites": 0
+    }
+  ]
+}
