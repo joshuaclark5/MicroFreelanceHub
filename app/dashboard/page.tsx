@@ -1,5 +1,6 @@
 'use client';
 
+import { pendingAgreementInsert, confirmAgreementInsert } from '../lib/agreementInsertRetry';
 import {workspacePreferences} from '../lib/workspaceExperience';
 import {BrandMark} from '../components/Brand';
 import { Suspense, useEffect, useRef, useState } from 'react';
@@ -62,6 +63,7 @@ export default function Dashboard() {
 function DashboardContent() {
   const [detailId, setDetailId] = useState<string | null>(null);
   const initialLoadRunning = useRef(false);
+  const duplicateRunning = useRef(false);
   const [sows, setSows] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -225,24 +227,29 @@ function DashboardContent() {
   };
 
   const handleDuplicate = async (sow: any) => {
+    if (duplicateRunning.current || !userId) return;
+    duplicateRunning.current = true;
     setProcessing(true);
-    if (!isPro && sows.length >= 3) { setProcessing(false); setShowPricingModal(true); return; }
-    const { data: newDoc, error } = await supabase.from('sow_documents').insert({
-          user_id: userId,
-          title: `${sow.title} (Copy)`,
-          client_name: sow.client_name,
-          client_data: { name: sow.client_name || '', email: sow.client_data?.email || sow.email || '' },
-          price: sow.price,
-          deliverables: sow.deliverables,
-          status: 'Draft',
-          slug: null,
-          payment_type: sow.payment_type,
-          line_items: sow.line_items,
-          payment_schedule_structured: sow.payment_schedule_structured
-        }).select().single();
-    if (!error && newDoc) setSows([newDoc, ...sows]);
-    else alert('The copy could not be confirmed. Refresh the saved agreements before trying again. The original agreement is unchanged.');
-    setProcessing(false);
+    try {
+      // Persist before the request; a retry must not copy newer source contents.
+      const key = `mfh:duplicate:${userId}:${sow.id}`;
+      const payload = pendingAgreementInsert(sessionStorage, key, userId, {
+        title: `${sow.title} (Copy)`, client_name: sow.client_name,
+        client_data: { name: sow.client_name || '', email: sow.client_data?.email || sow.email || '' },
+        price: sow.price, deliverables: sow.deliverables, status: 'Draft', slug: null,
+        payment_type: sow.payment_type, line_items: sow.line_items,
+        payment_schedule_structured: sow.payment_schedule_structured
+      });
+      const newDoc = await confirmAgreementInsert(supabase, payload, isPro || sows.length < 3);
+      sessionStorage.removeItem(key);
+      setSows(current => [newDoc, ...current.filter(s => s.id !== newDoc.id)]);
+    } catch (error: any) {
+      if (error?.code === '23514' && error?.message?.includes('Free includes three')) setShowPricingModal(true);
+      else alert('The copy could not be confirmed. Retry Duplicate from this same tab to check the same copy; its original contents are retained. The original agreement is unchanged.');
+    } finally {
+      duplicateRunning.current = false;
+      setProcessing(false);
+    }
   };
 
   const handleBulkDelete = async () => {
