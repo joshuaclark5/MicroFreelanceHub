@@ -6,6 +6,7 @@ import { agreementBalance } from '../../../lib/agreementPayment';
 import { createHash } from 'node:crypto';
 import { createRouteHandlerClient } from '@supabase/auth-helpers-nextjs';
 import { cookies } from 'next/headers';
+import { AgreementCheckoutConflict, directAgreementEnabled, ownedDirectAgreementCheckout } from '../../../lib/server/directAgreementPayments';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2023-10-16' as any,
@@ -57,11 +58,11 @@ export async function POST(request: Request) {
       .select('stripe_account_id')
       .eq('id', sow.user_id)
       .single();
-    
+
     // STOP if the freelancer hasn't connected Stripe yet
     if (!profile?.stripe_account_id) {
        return NextResponse.json(
-         { error: 'This freelancer has not set up payouts yet.' }, 
+         { error: 'This freelancer has not set up payouts yet.' },
          { status: 400 }
        );
     }
@@ -72,8 +73,8 @@ export async function POST(request: Request) {
 
     // 4. Determine Mode & Price
     const isSubscription = sow.payment_type === 'monthly';
-    
-    // ⚡ MAGIC FIX: Use the specific amount from frontend if provided (for deposits/splits),
+
+    // âš¡ MAGIC FIX: Use the specific amount from frontend if provided (for deposits/splits),
     // otherwise fallback to the full database price.
     const priceInCents = balance.due;
     const chargeAmount = priceInCents / 100;
@@ -90,14 +91,14 @@ export async function POST(request: Request) {
       line_items: [{
         price_data: {
           currency: 'usd',
-          product_data: { 
+          product_data: {
             name: isSubscription ? `Retainer: ${sow.title}` : `Payment: ${sow.title}`,
-            description: isSubscription 
-                ? `Monthly recurring payment for ${sow.client_name}` 
+            description: isSubscription
+                ? `Monthly recurring payment for ${sow.client_name}`
                 : `Payment of $${chargeAmount.toLocaleString()} for ${sow.client_name}`,
           },
           unit_amount: priceInCents,
-          // 🔄 THE MAGIC SWITCH: If monthly, add recurring interval
+          // ðŸ”„ THE MAGIC SWITCH: If monthly, add recurring interval
           ...(isSubscription && { recurring: { interval: 'month' } }),
         },
         quantity: 1,
@@ -109,17 +110,17 @@ export async function POST(request: Request) {
 
     // 6. Handle Fees & Transfers (Logic differs for Subscriptions vs Payments)
     if (isSubscription) {
-      // 🔄 SUBSCRIPTION MODE
+      // ðŸ”„ SUBSCRIPTION MODE
       sessionConfig.mode = 'subscription';
       sessionConfig.subscription_data = {
-        application_fee_percent: 1, // You get 1% of every monthly payment automatically 💸
+        application_fee_percent: 1, // You get 1% of every monthly payment automatically ðŸ’¸
         transfer_data: {
           destination: profile.stripe_account_id,
         },
       };
     } else {
-      // 💳 ONE-TIME PAYMENT MODE
-      const platformFee = Math.round(priceInCents * 0.01); 
+      // ðŸ’³ ONE-TIME PAYMENT MODE
+      const platformFee = Math.round(priceInCents * 0.01);
       sessionConfig.mode = 'payment';
       sessionConfig.payment_intent_data = {
         application_fee_amount: platformFee, // You get 1% of the total once
@@ -129,7 +130,14 @@ export async function POST(request: Request) {
       };
     }
 
-    // 7. Create the Session
+    // Direct collection is rollout-gated until scoped webhook/config acceptance.
+    // Preserve existing destination sessions and subscriptions; never migrate them.
+    if (!isSubscription && directAgreementEnabled()) {
+      const session = await ownedDirectAgreementCheckout(stripe, supabase, sow, merchant, sessionConfig);
+      return NextResponse.json({ url: session.url });
+    }
+
+    // 7. Legacy destination checkout (unchanged until the verified rollout switch).
     const key = 'agreement-' + createHash('sha256').update(JSON.stringify({ sessionConfig, received: balance.received })).digest('hex');
     let session = await stripe.checkout.sessions.create(sessionConfig, { idempotencyKey: key });
     if (session.status === 'expired') {
@@ -142,6 +150,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ url: session.url });
 
   } catch (err: any) {
+    if (err instanceof AgreementCheckoutConflict) return NextResponse.json({ error: err.message }, { status: 409 });
     console.warn('agreement_checkout_unavailable');
     return NextResponse.json({ error: 'Unable to start payment. Please try again or contact the agreement owner.' }, { status: 500 });
   }

@@ -6,7 +6,7 @@ function load(file, imports = {}) {
   const exports = {};
   vm.runInNewContext(ts.transpileModule(fs.readFileSync(file, 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true },
-  }).outputText, { exports, process: { env: { ...process.env, STRIPE_SECRET_KEY: 'sk_test_fixture' } }, console, require: key => imports[key] || require(key) });
+  }).outputText, { exports, process: { env: { ...process.env, STRIPE_SECRET_KEY: 'sk_test_fixture', MFH_DIRECT_AGREEMENT_PAYMENTS: '' } }, console, require: key => imports[key] || require(key) });
   return exports;
 }
 const payment = load('app/lib/agreementPayment.ts');
@@ -62,6 +62,7 @@ const imports = {
   '@supabase/auth-helpers-nextjs': {createRouteHandlerClient:()=>({auth:{getUser:async()=>({data:{user:signedInUser}})},from:()=>({select(){return this},eq(){return this},single:async()=>({data:documentVisible?doc:null,error:documentVisible?null:{code:'PGRST116'}})})})},
   '@supabase/supabase-js': { createClient: () => database }, stripe: Stripe,
   '../../../lib/agreementPayment': payment,
+  '../../../lib/server/directAgreementPayments': load('app/lib/server/directAgreementPayments.ts', {'server-only':{},'../agreementPayment':payment}),
   '../../../lib/transactionCosts': load('app/lib/transactionCosts.ts'),
   '../../../lib/recordAgreementPayment': record,
   '../../lib/recordAgreementPayment': record,
