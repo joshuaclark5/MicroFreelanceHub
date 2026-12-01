@@ -1,3 +1,4 @@
+import { websiteImageExports } from './websiteImageExports';
 import { colorContrast } from './colorContrast';
 import { redirectMap } from './redirectMap';
 import { websiteBugReport } from './websiteBugReport';
@@ -34,6 +35,7 @@ export type Article = {
 };
 
 export const articles: Article[] = [
+  websiteImageExports,
   colorContrast,
   redirectMap,
   websiteBugReport,
