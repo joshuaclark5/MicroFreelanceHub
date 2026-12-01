@@ -1,4 +1,6 @@
 import Brand from '../../components/Brand';
+import { adLandingCopy } from '../../lib/adLandingCopy';
+import { planMonthly } from '../../lib/planPricing';
 import { templatePublicCopy } from '../../lib/templatePublicCopy';
 import { createClient } from '@supabase/supabase-js';
 import Link from 'next/link';
@@ -155,12 +157,13 @@ export default async function TemplatePage({ params }: { params: { slug: string 
   const isDepositAgreement = !isEmail && docType === 'Deposit Agreement';
   const isProposal = isEstimate || isQuote;
   const trade = tradeWorkflows[params.slug];
+  const landing = adLandingCopy(params.slug);
   const ctaHref = isReference ? '#template-content' : `/create?template=${params.slug}${trade ? '&source=trade-workflow' : ''}`;
   const primaryCta = isReference
     ? isChecklist ? 'Read the Checklist' : 'View Email Template'
     : isInvoice
       ? 'Customize this invoice'
-      : 'Customize this template';
+      : landing ? 'Start my free draft' : 'Customize this template';
   const secondaryCta = isReference
     ? 'Review and customize for your client'
     : isInvoice
@@ -263,13 +266,16 @@ export default async function TemplatePage({ params }: { params: { slug: string 
             </div>
 
             {/* 🚀 FIXED: Removed hard break, added text-balance for perfect responsive wrapping */}
+            {landing && <p className="text-xs font-semibold tracking-widest text-gray-600 mb-3">{landing.audience}</p>}
             <h1 className="text-3xl sm:text-4xl font-semibold mb-5 leading-tight break-words">
-              {title}{/template$/i.test(title.trim()) ? '' : ' template'}
+              {landing ? landing.headline : <>{title}{/template$/i.test(title.trim()) ? '' : ' template'}</>}
             </h1>
             
             <p className="text-lg text-gray-600 mb-7 leading-relaxed max-w-3xl">
-              {isReference ? 'Review this free template and adapt it to your project. ' : 'Start with a draft, then review the terms and payment settings. '}{softenLegalClaims(doc.pain_point_hook) || 'Keep client expectations and next steps clear.'}
+              {landing ? landing.intro : <>{isReference ? 'Review this free template and adapt it to your project. ' : 'Start with a draft, then review the terms and payment settings. '}{softenLegalClaims(doc.pain_point_hook) || 'Keep client expectations and next steps clear.'}</>}
             </p>
+
+            {landing && <ul className="mb-6 space-y-2 text-sm text-gray-700">{landing.benefits.map(benefit => <li key={benefit} className="flex items-start gap-2"><ClipboardCheck className="h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true"/>{benefit}</li>)}</ul>}
 
             <Link href={ctaHref} className={`w-full sm:w-fit font-semibold px-6 py-3 rounded-md text-base text-white flex items-center justify-center gap-2 ${themeColors} hover:opacity-90`}>
                  {primaryCta} -&gt;
@@ -277,6 +283,12 @@ export default async function TemplatePage({ params }: { params: { slug: string 
             <p className="text-sm text-gray-500 mt-4 flex items-center gap-2">
               <Shield className="w-4 h-4" /> No credit card required to get started.
             </p>
+            {landing && <div className="mt-4 max-w-xl text-sm text-gray-700 space-y-3">
+              <p><strong>Try drafting before signup.</strong> Create a free account when you are ready to save. Free includes up to three saved agreements; drafts and archived agreements count toward that limit.</p>
+              <p>Need more? Starter is ${planMonthly('starter')} USD/month for one active client project. Professional is ${planMonthly('pro')} USD/month for unlimited active projects. Paid plans renew until canceled. <Link href="/pricing" className="underline">Compare plans and current offers</Link>.</p>
+              <p>No Stripe connection is needed to draft. Client payment collection is optional, requires an eligible connected Stripe account and has separate fees; review payment settings before using it.</p>
+              <p><a href="mailto:admin@microfreelancehub.com" className="underline">Questions? Contact support</a>.</p>
+            </div>}
             {!isReference && (
               <p className="text-sm text-gray-600 mt-3 max-w-xl">
                 Build the agreement and review your payment terms before sharing. Payment collection requires an eligible Stripe account; plan limits apply.
@@ -284,6 +296,12 @@ export default async function TemplatePage({ params }: { params: { slug: string 
             )}
           </div>
 
+          {landing && <section aria-label="Example project scope" className="d4-trade border-y border-gray-300 py-7">
+            <p className="text-xs font-semibold tracking-widest text-gray-600">FICTIONAL EXAMPLE — EDIT FOR YOUR OWN WORK</p>
+            <h2 className="mt-3 text-xl font-semibold">See what a clearer scope looks like</h2>
+            <p className="mt-3 max-w-3xl text-gray-700 leading-relaxed">{landing.example}</p>
+            <p className="mt-3 text-sm text-gray-600">Add your own price, dates and payment terms in the editor. Review the full {title.toLowerCase()} template below before sharing.</p>
+          </section>}
           {trade && (
             <section aria-label={`${trade.name} project details`} className="d4-trade border-y border-gray-300 py-7">
               <h2 className="text-xl font-semibold text-gray-950">From job details to an approved scope</h2>
