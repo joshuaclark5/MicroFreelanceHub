@@ -1,3 +1,4 @@
+import { keyboardWebsiteReview } from './keyboardWebsiteReview';
 import { websiteImageExports } from './websiteImageExports';
 import { colorContrast } from './colorContrast';
 import { redirectMap } from './redirectMap';
@@ -35,6 +36,7 @@ export type Article = {
 };
 
 export const articles: Article[] = [
+  keyboardWebsiteReview,
   websiteImageExports,
   colorContrast,
   redirectMap,
