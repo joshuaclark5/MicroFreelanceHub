@@ -1,3 +1,4 @@
+import { videoCaptionReview } from './videoCaptionReview';
 import { servicePageOutline } from './servicePageOutline';
 import { keyboardWebsiteReview } from './keyboardWebsiteReview';
 import { websiteImageExports } from './websiteImageExports';
@@ -37,6 +38,7 @@ export type Article = {
 };
 
 export const articles: Article[] = [
+  videoCaptionReview,
   servicePageOutline,
   keyboardWebsiteReview,
   websiteImageExports,
