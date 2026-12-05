@@ -20,10 +20,17 @@ async function handle(req:Request){
   if(writing){
    let payload;try{payload=inquiryCommand(await boundedJson(req,4096));}catch{return reply({error:'Invalid inquiry operation.'},400);}
    if(payload.expectedActorId!==user.id)return reply({error:'Account changed. Reload your workspace.'},409);
-   if(payload.action==='publish'){
-    const source=await db.from('workspace_scheduling_intakes').select('title,consent,fields').eq('owner_id',user.id).eq('id',payload.intakeId).maybeSingle();
+   if(payload.action==='preview'||payload.action==='publish'){
+    const source=await db.rpc('workspace_inquiry_preview',{intake_id:payload.intakeId});
+    if(source.error?.code==='P0002')return reply({error:'Question set unavailable.'},404);
     if(source.error)throw Error('Unavailable');
-    if(!publishableInquiryForm(source.data))return reply({error:'Choose a saved form with plain-text questions and consent specific to this project inquiry.'},409);
+    const form=source.data;
+    if(!publishableInquiryForm(form))return reply({error:'Choose a question set with plain-text project questions and current inquiry consent.'},409);
+    if(payload.action==='preview'){
+      const {title,version,consentVersion,consent}=form;
+      return reply({actorId:user.id,preview:{title,version,consentVersion,consent,fields:form.fields.map(({id,label,required})=>({id,label,required}))}});
+    }
+    if(payload.expectedVersion!==form.version||payload.consentVersion!==form.consentVersion)return reply({error:'The form changed. Preview again before publishing.'},409);
    }
    const r=await db.rpc('workspace_inquiry_manage',{payload});
    if(r.error){

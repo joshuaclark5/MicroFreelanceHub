@@ -38,7 +38,7 @@ async function handle(req:Request,{params}:{params:{token:string}}){
   if(writing)return result.data?.received===true?reply({received:true}):reply({error:'Receipt unavailable.'},503);
   const form=result.data;
   if(!publishableInquiryForm(form)||!Number.isInteger(form.version))return unavailable();
-  return reply({title:form.title,consent:form.consent,version:form.version,fields:form.fields.map(({id,label,required}:{id:string,label:string,required:boolean})=>({id,label,required})),challenge:bookingChallenge(key,namespace)});
+  return reply({title:form.title,consent:form.consent,consentVersion:form.consentVersion,version:form.version,fields:form.fields.map(({id,label,required}:{id:string,label:string,required:boolean})=>({id,label,required})),challenge:bookingChallenge(key,namespace)});
  }catch{return reply({error:'Inquiry temporarily unavailable. If you submitted, retry the same inquiry.'},503);}
 }
 export const GET=handle;

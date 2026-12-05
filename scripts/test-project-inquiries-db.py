@@ -75,18 +75,34 @@ def run(root):
                           "20261118050000_workspace_crm.sql","20261205010000_project_inquiries.sql"):
             sql((MIG/migration).read_text(encoding="utf-8-sig"))
         fields=[{"id":"q1","label":"Requested service","required":True}]
+        booking_policies={A:"I agree to receive promotional emails.", B:"I agree to attend the booked appointment."}
+        inquiry_policy="I agree to share my name, reply email and project details with the business that shared this form so it can review and respond to this inquiry."
         for owner,client,intake in ((A,CA,IA),(B,CB,IB)):
             sql(f"insert into auth.users values('{owner}'); insert into workspace_clients(id,owner_id,name) values('{client}','{owner}','Synthetic client');"
-                f"insert into workspace_scheduling_intakes(id,owner_id,title,consent,fields,version) values('{intake}','{owner}','Project inquiry','I agree to share this request.',{js(fields)},1);")
-        command=dict(action="publish",intakeId=IA,operationId=ID())
+                f"insert into workspace_scheduling_intakes(id,owner_id,title,consent,fields,version) values('{intake}','{owner}','Project inquiry',{literal(booking_policies[owner])},{js(fields)},1);")
+        preview=lambda intake:f"select public.workspace_inquiry_preview('{intake}');"
+        expected={"title":"Project inquiry","fields":fields,"version":1,"consentVersion":1,"consent":inquiry_policy}
+        for owner,intake in ((A,IA),(B,IB)):
+            assert json.loads(sql(actor(owner)+preview(intake)))==expected
+        sql(actor(B)+preview(IA),"P0002")
+        for role in ("anon","service_role"):
+            sql("set role "+role+"; "+preview(IA),"42501")
+        command=dict(action="publish",intakeId=IA,operationId=ID(),expectedVersion=1,consentVersion=1)
+        for key in ("expectedVersion","consentVersion"):
+            sql(actor(A)+manage(A,dict(command,**{key:2})),"40001")
+            sql(actor(A)+manage(A,dict(command,**{key:"1"})),"22023")
+            sql(actor(A)+manage(A,{k:v for k,v in command.items() if k!=key}),"22023")
+
         sql(actor(B)+manage(B,command),"P0002")
         link=json.loads(sql(actor(A)+manage(A,command)))
         assert json.loads(sql(actor(A)+manage(A,command)))==link
         sql(actor(A)+manage(A,dict(command,intakeId=IB)),"40001")
+        sql(actor(A)+manage(A,dict(command,consentVersion=2)),"40001")
+        sql("update workspace_inquiry_links set form_snapshot='{}';","23514")
         h=link["handle"]; assert len(h)==64
         svc="set role service_role; "
         definition=json.loads(sql(svc+public(h,None)))
-        assert set(definition)=={"title","consent","fields","version"} and definition["fields"]==fields
+        assert definition==expected
         sql("set role anon; "+public(h,None),"42501")
         sql(actor(A)+public(h,None),"42501")
         for role in ("anon","authenticated","service_role"):
@@ -94,8 +110,9 @@ def run(root):
         sql("set role anon; select * from workspace_inquiries;","42501")
         sql(svc+"select * from workspace_inquiries;","42501")
         print("PASS explicit publication, owner role/operation constraints, service-only public schema",flush=True)
-        sub=dict(operationId=ID(),version=1,name="Example requester",email="synthetic@example.invalid",brief="Design an illustrated sign",answers={"q1":"Illustration"},consented=True)
-        for patch,err in [({"answers":{}},"22023"),({"answers":{"q2":"No"}},"22023"),({"consented":False},"22023"),
+        sub=dict(operationId=ID(),version=1,consentVersion=1,name="Example requester",email="synthetic@example.invalid",brief="Design an illustrated sign",answers={"q1":"Illustration"},consented=True)
+        sql(svc+public(h,{k:v for k,v in sub.items() if k!="consentVersion"}),"22023")
+        for patch,err in [({"consentVersion":2},"40001"),({"consentVersion":"1"},"40001"),({"answers":{}},"22023"),({"answers":{"q2":"No"}},"22023"),({"consented":False},"22023"),
                           ({"version":2},"40001"),({"brief":"\t\n"},"22023"),({"email":"not-email"},"22023"),
                           ({"ownerId":B},"22023"),({"operationId":None},"22023"),({"answers":{"q1":None}},"22023")]:
             sql(svc+public(h,dict(sub,**patch)),err)
@@ -119,6 +136,7 @@ def run(root):
         assert sql(actor(A)+"select count(*) from workspace_inquiries;")=="1"
         receipt=json.loads(sql(actor(A)+"select to_jsonb(i) from workspace_inquiries i;"))
         assert receipt["form_snapshot"]==definition and receipt["status"]=="new" and receipt["answers"]==sub["answers"]
+        sql("update workspace_inquiries set form_snapshot='{}';","23514")
         assert sql("select count(*) from workspace_crm_opportunities;")=="0"
         accept=dict(action="accept",clientId=CA,title="Illustrated sign inquiry",inquiryId=receipt["id"])
         sql(actor(B)+manage(B,accept),"P0002"); sql(actor(A)+manage(A,dict(accept,clientId=CB)),"23503")
@@ -145,6 +163,30 @@ def run(root):
         sql(svc+public(h,None),"P0002");sql(svc+public(h,dict(sub,operationId=ID())),"P0002")
         assert sql(actor(A)+"select count(*) from workspace_inquiries;")=="30"
         print("PASS identity/link rate caps, recover at capacity, owner-only disable and preserved receipts",flush=True)
+        # A new ACTIVE link in the second workspace tests the other booking policy and a simulated subsequent policy revision.
+        bcmd=dict(command,intakeId=IB,operationId=ID())
+        second=json.loads(sql(actor(B)+manage(B,bcmd)))
+        bh=second["handle"]
+        assert json.loads(sql(svc+public(bh,None)))==expected
+        assert json.loads(sql(svc+public(bh,sub)))=={"received":True}
+        # Simulate a later inquiry-policy migration in this disposable DB only: published
+        # links and receipts must not silently adopt new preview terms, even on a lost-response retry.
+        migration=(MIG/"20261205010000_project_inquiries.sql").read_text(encoding="utf-8-sig")
+        start=migration.index("create function public.workspace_inquiry_preview")
+        preview_sql=migration[start:migration.index("end $$;",start)+len("end $$;")]
+        revised=preview_sql.replace("create function","create or replace function",1).replace("'consentVersion',1","'consentVersion',2").replace(inquiry_policy,"Synthetic revised inquiry consent.")
+        sql(revised)
+        assert json.loads(sql(actor(B)+preview(IB)))["consentVersion"]==2
+        assert json.loads(sql(actor(B)+manage(B,bcmd)))==second
+        sql(actor(B)+manage(B,dict(bcmd,operationId=ID())),"40001")
+        assert json.loads(sql(svc+public(bh,None)))==expected
+        assert json.loads(sql(svc+public(bh,sub)))=={"received":True}
+        sql(svc+public(bh,dict(sub,operationId=ID(),consentVersion=2)),"40001")
+        assert sql(actor(B)+"select count(*) from workspace_inquiries;")=="1"
+        assert json.loads(sql(actor(B)+"select form_snapshot from workspace_inquiries;"))==expected
+        for owner,intake in ((A,IA),(B,IB)):
+            assert sql(actor(owner)+f"select consent from workspace_scheduling_intakes where id='{intake}';")==booking_policies[owner]
+        print("PASS divergent booking consent never reused, unchanged original forms, preview/link/receipt equality, immutable historical replay after policy change",flush=True)
     finally:
         if (data/"postmaster.pid").exists():
             proc("pg_ctl",["stop","-D",str(data),"-w","-t","20","-m","fast"])
