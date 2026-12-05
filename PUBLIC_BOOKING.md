@@ -16,6 +16,10 @@ The API reveals only the selected title, timezone, duration, questions, consent,
 
 Existing scheduling rules are enforced by the existing mutation: weekday/grid, notice/horizon, duration, buffer, daily cap, DST-transition restrictions and all-rule overlap. The public RPC uses the identical owner advisory transaction lock as private bookings and configuration, then re-reads the handle. The existing calendar trigger enforces freshness and coverage at insertion. Availability listing also fails closed for stale, connecting, reconnect-required or uncovered mirrors. No connection/disconnected means local-only scheduling. Calendar snapshots currently expire after five minutes; owners must refresh their existing connector before accepting bookings. No automatic refresh or provider availability claim is implied.
 
+## Guest calendar download
+
+After the server confirms a booking, the guest can download a static `.ics` file and import it into their calendar. The browser creates the file locally from the confirmed start and end times, expressed in UTC, with a generic appointment title. It contains no guest name, intake answers, booking link or account identifiers. Nothing is emailed, and subsequent changes are not synced. A failed or unconfirmed submission does not offer a download.
+
 ## Abuse and retries
 
 Closed schemas, bounded streaming JSON (22 KB public / 2 KB owner), canonical UTC dates, bounded questions/answers, consent, exact same-origin JSON POST, honeypot, and token-bound HMAC challenge (2 seconds–15 minutes) protect submission paths. These controls reduce abuse; they do not identify a human.
