@@ -1,3 +1,4 @@
+import { printFlyerProof } from './printFlyerProof';
 import { videoCaptionReview } from './videoCaptionReview';
 import { servicePageOutline } from './servicePageOutline';
 import { keyboardWebsiteReview } from './keyboardWebsiteReview';
@@ -38,6 +39,7 @@ export type Article = {
 };
 
 export const articles: Article[] = [
+  printFlyerProof,
   videoCaptionReview,
   servicePageOutline,
   keyboardWebsiteReview,
