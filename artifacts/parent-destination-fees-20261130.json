@@ -1,0 +1,45 @@
+{
+  "at": "2026-11-30T19:28:52.707Z",
+  "testOnly": true,
+  "realMoney": false,
+  "hostedAppAcceptance": false,
+  "checks": [
+    "USD200 obligation modeled as USD50 deposit + USD150 balance; both real TEST destination payments succeeded with 1% application fee; provider retry deduped",
+    "Deposit refunded in two equal parts with proportional application-fee refunds; balance fully refunded; exact refund retries deduped; all original fees returned"
+  ],
+  "payments": [
+    {
+      "amountCents": 5000,
+      "applicationFeeCents": 50,
+      "platformProcessorFeeCents": 175,
+      "platformChargeNetCents": 4825,
+      "transferCents": 5000,
+      "feeDetails": [
+        {
+          "amount": 175,
+          "type": "stripe_fee",
+          "currency": "usd"
+        }
+      ]
+    },
+    {
+      "amountCents": 15000,
+      "applicationFeeCents": 150,
+      "platformProcessorFeeCents": 465,
+      "platformChargeNetCents": 14535,
+      "transferCents": 15000,
+      "feeDetails": [
+        {
+          "amount": 465,
+          "type": "stripe_fee",
+          "currency": "usd"
+        }
+      ]
+    }
+  ],
+  "status": "PASS_PROVIDER_PROOF_POLICY_MISMATCH",
+  "applicationFeeTotalCents": 200,
+  "processorFeeTotalCents": 640,
+  "platformContributionBeforeOtherCostsCents": -440,
+  "verdict": "Current destination-charge configuration charges processor fees to the PLATFORM, not merchant. Do not claim 1% net margin or corrected merchant-absorbs policy."
+}

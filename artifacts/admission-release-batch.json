@@ -1,0 +1,60 @@
+{
+  "at": "2026-11-29T06:59:29.479Z",
+  "status": "PASS",
+  "project": "lfzaivnvoyvdmvvijnoq",
+  "privateRoot": "C:/Users/joshu/mfh-private-backups/time-off-staging-1795932628000",
+  "batchHash": "6ab4c6da0d201f562d902b213cc26489cf167f56e1d95c45eec2eae99e3b705f",
+  "migrations": [
+    {
+      "file": "20261129020000_saved_agreement_limit.sql",
+      "version": "20261129020000",
+      "name": "saved_agreement_limit",
+      "sha256": "891bff340732a578c06e39772a5f8dbd781bea239090edbb8707dd3bc0d0fe3c"
+    },
+    {
+      "file": "20261129033000_starter_plan_identity.sql",
+      "version": "20261129033000",
+      "name": "starter_plan_identity",
+      "sha256": "87411afb207e3ef36ae2c34dc9c66085a381a5a69f6154ee4bd59f033e3782a5"
+    },
+    {
+      "file": "20261129035000_job_capacity_snapshot.sql",
+      "version": "20261129035000",
+      "name": "job_capacity_snapshot",
+      "sha256": "2d815bcb469a83bfab7aed1289fc9c0b5c13883702adbf9560c38ece5c4f6873"
+    },
+    {
+      "file": "20261129041000_project_lifecycle.sql",
+      "version": "20261129041000",
+      "name": "project_lifecycle",
+      "sha256": "9b7b567cf9c2fb56f457ed7bba29967316fb9416938c98db38c14f063d0f8963"
+    },
+    {
+      "file": "20261129043000_agreement_project_admission.sql",
+      "version": "20261129043000",
+      "name": "agreement_project_admission",
+      "sha256": "8daa7a9978aea3f2ba8d5b001d26d025ddccf912247fd5736f689f4f728c3df8"
+    },
+    {
+      "file": "20261129051000_workspace_job_guards.sql",
+      "version": "20261129051000",
+      "name": "workspace_job_guards",
+      "sha256": "5d144656212e6231b9cc6214ae0bfbfc28106e16e8c46ed30ba3cc093468d42d"
+    },
+    {
+      "file": "20261129053000_agreement_job_admission.sql",
+      "version": "20261129053000",
+      "name": "agreement_job_admission",
+      "sha256": "589c61905749ae6f9b12e68dbc11758dd09fb8a661b4d200b16251c7e717d713"
+    },
+    {
+      "file": "20261129060000_atomic_project_agreement.sql",
+      "version": "20261129060000",
+      "name": "atomic_project_agreement",
+      "sha256": "7e79616feb8789cf2c73b09c664a2f788f9af367be1464ac25480ef93ef7f2c4"
+    }
+  ],
+  "historyVerified": true,
+  "existingDataUnchanged": true,
+  "hostedMutations": false
+}

@@ -1,5 +1,9 @@
 'use client';
 
+import { CARD_SURCHARGE_AVAILABLE, TRANSACTION_COST_GUIDANCE, SURCHARGE_REVIEW_MESSAGE, hasUnverifiedCardSurcharge } from '../lib/transactionCosts';
+
+import { pendingAgreementInsert, confirmAgreementInsert } from '../lib/agreementInsertRetry';
+
 import {BrandMark} from '../components/Brand';
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
@@ -45,6 +49,7 @@ interface LineItem {
 
 function CreateProjectContent() {
   const [context, setContext] = useState<HandoffContext | null>(null);
+  const saveInFlight = useRef(false);
   const mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const skipDraftSave = useRef(false);
@@ -67,7 +72,7 @@ function CreateProjectContent() {
   const [manualPriceOverride, setManualPriceOverride] = useState(''); 
 
   // Financial Settings
-  const [includeFee, setIncludeFee] = useState(true);
+  const [includeFee, setIncludeFee] = useState(false);
   
   // Deposit & Terms State
   const [depositType, setDepositType] = useState<'none' | '50' | 'fixed'>('none');
@@ -507,7 +512,11 @@ If the Client cancels the project after work has begun, any deposit, completed w
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (loading) return;
+    if (paymentType !== 'none' && (includeFee || hasUnverifiedCardSurcharge(lineItems))) { alert(SURCHARGE_REVIEW_MESSAGE); return; }
+
+    if (loading || saveInFlight.current) return;
+    saveInFlight.current = true;
+    try {
     trackAgreementEvent('agreement_save_requested');
     setLoading(true);
     const { data: { user } } = await supabase.auth.getUser();
@@ -571,12 +580,9 @@ If the Client cancels the project after work has begun, any deposit, completed w
     }
     if (!mounted.current) return;
     setLoadingMessage('Saving...');
-    if (!isPro && projectCount >= 3) { setLoading(false); setShowPricingModal(true); return; }
-
-    const agreementId = crypto.randomUUID();
-    const { error } = await supabase.from('sow_documents').insert({
-      id: agreementId,
-      user_id: user.id,
+    const retryKey = `mfh:create:${user.id}:${context?.projectId || 'standalone'}`;
+    const payload = pendingAgreementInsert(sessionStorage, retryKey, user.id, {
+      ...(context ? { _project_id: context.projectId, _client_id: context.clientId } : {}),
       client_name: formData.clientName,
       client_data: {
         name: formData.clientName,
@@ -600,8 +606,12 @@ If the Client cancels the project after work has begun, any deposit, completed w
       }
     });
 
-    if (!error) {
+    const saved = await confirmAgreementInsert(supabase, payload, isPro || projectCount < 3);
+    const agreementId = saved.id;
+    {
       skipDraftSave.current = true;
+      // Clear only after confirmation. If storage removal fails, replay stays safe.
+      try { sessionStorage.removeItem(retryKey); } catch { /* Retain confirmed identity. */ }
       trackAgreementEvent('agreement_saved');
       try {
         clearAgreementDraft(sessionStorage, context);
@@ -609,8 +619,13 @@ If the Client cancels the project after work has begun, any deposit, completed w
       if (!mounted.current) return;
       router.push(context ? '/workspace/agreements?project='+context.projectId+'&agreement='+agreementId : '/dashboard');
     }
-    else alert("Error saving: " + error.message);
-    setLoading(false);
+    } catch (error: any) {
+      if (error?.code === '23514') setShowPricingModal(true);
+      else alert('Save was not confirmed. Retry to recover the original submitted agreement before making another.');
+    } finally {
+      saveInFlight.current = false;
+      if (mounted.current) setLoading(false);
+    }
   };
 
   const renderHeader = () => (
@@ -868,8 +883,8 @@ If the Client cancels the project after work has begun, any deposit, completed w
                                 <div className="relative"><input id="tax-rate" type="number" placeholder="0" className="w-full pl-4 pr-8 py-3 rounded-xl border border-gray-200 bg-white" value={formData.taxRate} onChange={(e) => setFormData({ ...formData, taxRate: e.target.value })} /><span className="absolute right-4 top-3.5 text-gray-500 font-bold">%</span></div>
                                 
                                 <div className="flex items-center gap-2 mt-4 select-none">
-                                    <input type="checkbox" id="fee-toggle" checked={includeFee} onChange={(e) => setIncludeFee(e.target.checked)} className="w-4 h-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500 cursor-pointer"/>
-                                    <label htmlFor="fee-toggle" className="text-sm font-bold text-gray-700 cursor-pointer">Optional 3.9% client surcharge <span className="block text-xs font-normal text-gray-500">Added to the client total. Actual processing and platform fees may differ.</span></label>
+                                    <input type="checkbox" id="fee-toggle" checked={includeFee} disabled={!includeFee && !CARD_SURCHARGE_AVAILABLE} onChange={(e) => setIncludeFee(e.target.checked && CARD_SURCHARGE_AVAILABLE)} className="w-4 h-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500 cursor-pointer"/>
+                                    <label htmlFor="fee-toggle" className="text-sm font-bold text-gray-700 cursor-pointer">Separate credit-card surcharge — not yet available <span className="block text-xs font-normal text-gray-500">{TRANSACTION_COST_GUIDANCE}</span></label>
                                 </div>
                             </div>
 

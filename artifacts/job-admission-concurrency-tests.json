@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-29T04:52:29.792Z",
+  "status": "PASS",
+  "scope": "isolated schema clone, independent PostgreSQL backends, real overlapping transactions",
+  "checks": [
+    "concurrent reopen: one succeeds, waiter recounts committed usage",
+    "reopen versus unlink: losing unlink rolls back mapping",
+    "unlink versus reopen: losing reopen preserves completed status",
+    "completion versus relink: waiting new link rejects terminal destination",
+    "all agreement documents remain byte-equivalent as JSON"
+  ],
+  "hostedWrites": false,
+  "publicEnforcementEnabled": false,
+  "remaining": "Direct project/agreement/mapping writes and atomic project-bound saves are not integrated; this proves private operation serialization only."
+}

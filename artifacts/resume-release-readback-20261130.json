@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-01T00:42:39.609302+00:00",
+  "prHeadObserved": "c66662fb4ad6f300d229d9e01cf7584fa0954281",
+  "prDraft": true,
+  "checks": "both green",
+  "stagingCustodyTable": false,
+  "stagingCustodyMigration": false,
+  "browserBlocker": "Browser navigation authority fence is no longer admitting targets",
+  "configurationChanges": false,
+  "productionChanges": false,
+  "completedActionsRepeated": false,
+  "newEvidence": "direct-payment-postgres-concurrency.json"
+}

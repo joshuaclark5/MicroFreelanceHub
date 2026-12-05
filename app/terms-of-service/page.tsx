@@ -1,3 +1,5 @@
+
+import SubscriptionRefundPolicy from '../components/SubscriptionRefundPolicy';
 import Navbar from '../components/Navbar';
 import React from 'react';
 
@@ -13,7 +15,7 @@ export default function TermsPage() {
       <div className="public-design public-legal max-w-4xl mx-auto px-6 py-16 bg-white min-h-screen">
       <div className="mb-10 border-b border-gray-200 pb-6">
         <h1 className="text-4xl font-extrabold text-gray-900 mb-4">Terms of Service</h1>
-        <p className="text-gray-500">Last Updated: {new Date().toLocaleDateString()}</p>
+        <p className="text-gray-500">Last Updated: November 28, 2026</p>
       </div>
 
       <div className="prose prose-slate max-w-none space-y-8 text-gray-700 leading-relaxed">
@@ -49,15 +51,18 @@ export default function TermsPage() {
           <div className="p-4 bg-gray-50 border-l-4 border-indigo-500">
             <h3 className="font-bold text-gray-900">Transaction Fees</h3>
             <p className="mt-1">
-              A processing fee of <span className="font-bold text-black">3.9% + $0.30</span> is applied to all transactions processed through the Platform. This fee is deducted automatically at the time of payment.
+              MicroFreelanceHub charges a <strong>1% platform fee on successful client-job payments</strong>, separate from software subscriptions and Stripe processing fees. Stripe's applicable rate varies; a typical standard domestic online card rate of 2.9% + $0.30 plus our 1% equals 3.9% + $0.30 in combined transaction costs. The entire 3.9% is not revenue retained by MicroFreelanceHub. Review the applicable payment and provider disclosures; this example is not a universal rate.
             </p>
           </div>
           <ul className="list-disc pl-5 mt-4 space-y-2">
-            <li><strong>Non-Refundable Fees:</strong> The 3.9% platform fee is non-refundable, even if the project is cancelled or the principal amount is refunded to the Client.</li>
+            <li><strong>Client-payment fee refunds:</strong> When a client-job payment is successfully refunded, the corresponding MFH platform fee is returned to the service business in full, or proportionally for a partial refund. Cumulative fee refunds cannot exceed the original fee. Contact support to reconcile a missing fee refund. Stripe processing-fee refunds are separate and depend on Stripe's applicable terms; do not assume the original processing fee is returned.</li>
+            <li><strong>Recovering transaction costs:</strong> A business can absorb costs or incorporate operating costs into its agreed service price regardless of payment method. A separate credit-card surcharge requires provider support, applicable legal and card-network eligibility, required disclosures and an appropriate cost limit. No blanket 3.9% surcharge is authorized. Prohibited debit or prepaid surcharges must not be charged or renamed to disguise them.</li>
             <li><strong>Stripe Connect:</strong> All payments are processed via Stripe. By using this service, you also agree to <a href="https://stripe.com/legal" className="text-indigo-600 hover:underline" target="_blank" rel="noreferrer">Stripe's Terms of Service</a>.</li>
             <li><strong>Taxes:</strong> Users are solely responsible for determining, collecting, reporting, and paying all applicable taxes related to their income.</li>
           </ul>
         </section>
+
+        <section id="subscription-refunds" className="scroll-mt-24"><SubscriptionRefundPolicy /></section>
 
         {/* 4. DISPUTES & REFUNDS */}
         <section>
