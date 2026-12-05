@@ -88,6 +88,7 @@ export default function ClientMessageGenerator({
   const selectedScenario = useMemo(() => getScenarioMeta(scenario), [scenario]);
 
   const changeScenario = (nextScenario: Scenario) => {
+    if (nextScenario === scenario) return;
     setScenario(nextScenario);
     setContext(exampleContext[nextScenario]);
     setMessage(defaultMessages[nextScenario]);
@@ -234,12 +235,15 @@ export default function ClientMessageGenerator({
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-slate-500">{selectedScenario.label}</p>
-              <h3 className="mt-1 text-2xl font-extrabold text-slate-900">Your draft reply</h3>
+              <h3 className="mt-1 text-2xl font-extrabold text-slate-900">
+                <label htmlFor="client-reply">Your draft reply</label>
+              </h3>
             </div>
             <button
               type="button"
               onClick={copyMessage}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
+              disabled={isLoading || !message.trim()}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Clipboard className="h-4 w-4" />
               {copied ? 'Copied' : 'Copy'}
@@ -248,9 +252,22 @@ export default function ClientMessageGenerator({
 
           {toolError && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-800">{toolError}</p>}
           {copyError && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-800">{copyError}</p>}
-          <div className="min-h-[320px] flex-1 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-            <pre className="whitespace-pre-wrap font-sans text-base leading-relaxed text-slate-800">{message}</pre>
-          </div>
+          <p id="client-reply-help" className="mb-3 text-sm text-slate-600">
+            Edit your reply here before copying. Generating a new reply or choosing another situation replaces this draft.
+          </p>
+          <textarea
+            id="client-reply"
+            aria-describedby="client-reply-help"
+            rows={10}
+            readOnly={isLoading}
+            value={message}
+            onChange={(event) => {
+              setMessage(event.target.value);
+              setCopied(false);
+              setCopyError('');
+            }}
+            className="min-h-[320px] w-full flex-1 resize-y rounded-2xl border border-slate-200 bg-slate-50 p-5 text-base leading-relaxed text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-100"
+          />
 
           <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-5">
             {emailCaptured ? (
