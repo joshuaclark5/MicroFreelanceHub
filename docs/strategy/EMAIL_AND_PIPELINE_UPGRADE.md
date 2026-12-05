@@ -25,3 +25,13 @@ Document/invoice editor redesign, custom pipeline views and automation are not i
 - Targeted board/email browser tests passed with fictional API fixtures at 320, 390 and 1440 pixels; mobile and desktop screenshots visually inspected.
 - Broader workspace regression passed across 320, 390, 768 and 1440: create/edit/delete, task completion, keyboard use, failed/uncertain saves, expired sessions, owner mismatch, stale-edit recovery and 1005+ records. Loading fixtures now hold their response until the loading-state capture completes instead of racing a timer.
 - Browser email previews are not Gmail/Outlook delivery evidence.
+
+## Projects table and next-action worklist
+
+Alongside the existing List and Pipeline layouts, **View table** on `/workspace/projects` brings the next open task for each project into a single worklist. Filter by status, your own pipeline stages, and next action (earliest open task overdue, due today, or no open task). Sort by earliest deadline, project name or client name. Project and task links open existing record views; this table does not change records or send reminders.
+
+Layout, filters and sort are URL state: bookmark the address to reopen the view. No local customer-data cache or server-stored named views are added. Read access and workspace loading limits are unchanged. The table pages through 25 matching projects; the existing CSV export downloads the matching **project records** across those pages, not extra task details. It stays disabled on incomplete loads. A partial load cannot establish that a project has no open task.
+
+Comparison source: [HoneyBook project pipeline documentation](https://help.honeybook.com/en/articles/2463528-customize-your-pipeline-in-honeybook) describes a projects table and custom views. This addition is a focused next-task worklist, not a claim of parity with HoneyBook automations or saved account views.
+
+Validation: `node scripts/test-project-worklist.cjs` tests selection/sorting with synthetic records. For `scripts/test-project-worklist-browser.cjs`, set `QA_BASE_URL` to a local synthetic-config build and `PLAYWRIGHT_MODULE` to the installed Playwright Core path. Browser tests use fixture reads and assert zero workspace writes.

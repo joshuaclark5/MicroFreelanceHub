@@ -9,3 +9,20 @@
 .suite-export-note{font-size:13px;line-height:1.6;color:#415c4e;max-width:72ch;margin:12px 0}
 
 .suite-breadcrumb ol{display:flex;flex-wrap:wrap;gap:.4rem .65rem;list-style:none;padding:0;margin:0 0 1rem;font-size:.875rem}.suite-breadcrumb li{min-width:0;overflow-wrap:anywhere}.suite-breadcrumb li+li::before{content:"/";margin-right:.65rem;color:#64748b}.suite-breadcrumb [aria-current="page"]{font-weight:600}
+
+.project-view-switch {display:flex; flex-wrap:wrap; gap:4px}
+.project-view-switch [aria-pressed="true"] {background:#184c39; color:white}
+.project-table-panel {min-width:0; margin:24px 0; padding:clamp(14px,2.5vw,28px); border:1px solid #bccdc3; border-radius:14px; background:#fff}
+.project-table-panel h2 {font-size:1.45rem; font-weight:700}
+.project-table-panel p {max-width:76ch; margin:.5rem 0 1rem}
+.project-table-controls {display:flex; flex-wrap:wrap; align-items:end; gap:12px}
+.project-table-controls label {flex:1 1 140px; min-width:0}
+.project-table-count {font-weight:600}
+.project-table-scroll {overflow:auto; max-width:100%; margin:12px 0}
+.project-table-scroll:focus-visible {outline:2px solid #185c43;outline-offset:2px}
+.project-table-scroll table {border-collapse:collapse; width:100%; min-width:600px; text-align:left}
+.project-table-scroll caption {text-align:left; padding:0 0 8px; font-weight:600}
+.project-table-scroll :is(th,td) {border-bottom:1px solid #cbd8d0; padding:10px 8px; vertical-align:top; max-width:22rem; overflow-wrap:anywhere}
+.project-table-scroll thead {background:#edf4ee}
+.project-table-scroll small {display:block; color:#425d50}
+@media(max-width:480px){.project-view-switch button {flex:1;padding-inline:6px}.project-table-controls label{flex:1 1 100%}}
