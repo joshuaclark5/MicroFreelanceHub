@@ -1,0 +1,11 @@
+.inq-main{min-width:0;max-width:62rem;width:100%;margin:0 auto;padding:clamp(1rem,3vw,3rem);color:#203830;overflow-wrap:anywhere}
+.inq-main h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;margin:.4em 0;font-weight:650}
+.inq-main h2{font-size:1.55rem;font-weight:650;margin:1.8rem 0 .5rem}
+.inq-main h3,.inq-main h4,.inq-main dt{font-weight:650}.inq-main h4{margin-top:.75rem}
+.inq-main p,.inq-main label{margin:.6em 0;line-height:1.5}.inq-kicker{letter-spacing:.12em;font-size:.75rem;font-weight:bold}
+.inq-main a{text-decoration:underline;color:#12533e}.inq-main button{padding:.55em 1em;border:1px solid #19533e;border-radius:.45em;color:white;background:#19533e;font-weight:600}.inq-main button:disabled{opacity:.55}
+.inq-card{margin:1rem 0;border:1px solid #c1ccc5;border-radius:.7rem;background:#fff;padding:clamp(.8rem,2vw,1.3rem)}
+.inq-card header{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.inq-badge{background:#edf4ed;padding:.25rem .6rem;border-radius:1rem}.inq-main dd,.inq-answer{white-space:pre-wrap}
+.inq-main fieldset{border:0;padding:0;min-width:0}.inq-main label{display:block}.inq-main input,.inq-main select{display:block;width:100%;max-width:35rem;padding:.6rem .75rem;background:white;color:#182e28;border:1px solid #71877b;border-radius:.4rem}
+.inq-main details{margin:.8rem 0}.inq-main summary{cursor:pointer;text-decoration:underline}.inq-main dl>div{margin:.5rem 0}.inq-main dd{margin:0 0 .5rem}

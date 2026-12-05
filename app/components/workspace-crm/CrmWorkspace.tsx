@@ -9,7 +9,7 @@ import './crm.css';
 type Data={actorId:string;records:Opportunity[];clients:{id:string;name:string}[];clientsTruncated:boolean;next:string|null};
 type Preview={records:Record<string,unknown>[];errors:{row:number;message:string}[];total:number};
 const blank=()=>({clientId:'',title:'',stage:'lead',amount:'',currency:'USD',expectedClose:'',followUp:'',reason:''});
-export default function CrmWorkspace(){
+export default function CrmWorkspace({inquiriesEnabled=false}:{inquiriesEnabled?:boolean}={}){
  const [data,setData]=useState<Data|null>(null),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
  const [draft,setDraft]=useState(blank),[editing,setEditing]=useState<Opportunity|null>(null),[selected,setSelected]=useState<Opportunity|null>(null),[activities,setActivities]=useState<Activity[]>([]),[activityTruncated,setActivityTruncated]=useState(false),[note,setNote]=useState('');
  const [stage,setStage]=useState(''),[search,setSearch]=useState(''),[csv,setCsv]=useState(''),[preview,setPreview]=useState<Preview|null>(null),[pending,setPending]=useState<Record<string,unknown>|null>(null);
@@ -43,6 +43,7 @@ export default function CrmWorkspace(){
  <header className="crm-top"><Link href="/workspace/clients">Your workspace / Clients</Link><span>OWNER WORKSPACE</span></header>
  <section className="crm-hero"><p className="crm-eyebrow">RELATIONSHIPS, WITH INTENTION</p><h1>A little clarity.<br/><em>A better next conversation.</em></h1><p>Keep opportunities, thoughtful notes and your next follow-up together.</p><div className="crm-hero-foot"><span>Private to your account</span><span>Opportunity values are not revenue</span></div></section>
  <div className="crm-heading"><div><p className="crm-eyebrow">YOUR OPPORTUNITIES</p><h2>Make room for what’s next.</h2></div><button type="button" onClick={()=>void load()} disabled={busy}>Reload saved opportunities</button></div>
+ {inquiriesEnabled&&<p><Link href="/workspace/inquiries">Review project inquiries</Link> · Share a form and review requests before adding a lead.</p>}
  {error&&<div role="alert" className="crm-alert">{error} <Link href="/login" target="_blank">Sign in in a new tab</Link></div>}{notice&&<p role="status" className="crm-notice">{notice}</p>}
  {pending&&<div className="crm-alert"><strong>Resolve the pending operation before making another change.</strong><p>The original details are retained even if a response was lost. Keep this tab open until recovery finishes.</p><button disabled={busy} onClick={()=>void send(pending)}>Retry same operation</button></div>}
  <div className="crm-grid"><section className="crm-panel"><p className="crm-eyebrow">{editing?'REVIEW & REFINE':'START A CONVERSATION'}</p><h2>{editing?'Edit opportunity':'New opportunity'}</h2><form onSubmit={e=>{e.preventDefault();save();}}><fieldset disabled={disabled}>
