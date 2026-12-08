@@ -1,3 +1,4 @@
+import { reportPercentages } from './reportPercentages';
 import { printFlyerProof } from './printFlyerProof';
 import { videoCaptionReview } from './videoCaptionReview';
 import { servicePageOutline } from './servicePageOutline';
@@ -39,6 +40,7 @@ export type Article = {
 };
 
 export const articles: Article[] = [
+  reportPercentages,
   printFlyerProof,
   videoCaptionReview,
   servicePageOutline,
