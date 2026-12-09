@@ -1,3 +1,4 @@
+import { documentDeliveryCopy } from './documentDeliveryCopy';
 import { reportPercentages } from './reportPercentages';
 import { printFlyerProof } from './printFlyerProof';
 import { videoCaptionReview } from './videoCaptionReview';
@@ -40,6 +41,7 @@ export type Article = {
 };
 
 export const articles: Article[] = [
+  documentDeliveryCopy,
   reportPercentages,
   printFlyerProof,
   videoCaptionReview,
