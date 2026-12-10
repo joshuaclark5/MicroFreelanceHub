@@ -25,7 +25,9 @@ export function projectBrief(projectId: string, records: ProjectRecords, partial
   });
   const key = encodeURIComponent(project.id);
   const draft = documents.find(doc => doc.status === 'Draft');
-  const action = partial ? null : project.status === 'archived'
+  const unavailable = links.length - documents.length;
+  // Linked records can change between page reads even if pagination completed.
+  const action = partial || !client || !stage || unavailable > 0 ? null : project.status === 'archived'
     ? { label: 'Review project tasks', href: '/workspace/tasks?project=' + key, reason: 'This project is archived. Review its records before planning more work.' }
     : open.length
       ? { label: 'Open next task', href: '/workspace/tasks?task=' + encodeURIComponent(open[0].id), reason: open[0].title }
@@ -35,5 +37,5 @@ export function projectBrief(projectId: string, records: ProjectRecords, partial
           ? { label: 'Review draft agreement', href: '/edit/' + encodeURIComponent(draft.id), reason: draft.title || 'Untitled agreement' }
           : { label: 'Plan a project task', href: '/workspace/tasks?project=' + key, reason: 'There is no open task. Choose what needs to happen next.' };
   return { action, project, client, stage, open, done: tasks.filter(task => task.status === 'done').length,
-    documents, unavailable: links.length - documents.length };
+    documents, unavailable };
 }

@@ -24,7 +24,10 @@ assert.equal(brief().documents.length,0); assert.equal(brief().client.name,'Clie
 assert.equal(brief().stage.name,'Delivery'); assert.equal(brief().action.href,'/workspace/agreements?project='+id(3));
 records.agreements.push({id:id(10),project_id:id(4),agreement_id:id(7)}, {id:id(11),project_id:id(3),agreement_id:id(9)});
 assert.equal(brief().unavailable,1); assert.equal(brief().documents.length,0);
+assert.equal(brief().action,null,'An unresolved agreement link must not recommend planning a task');
 records.agreements.push({id:id(12),project_id:id(3),agreement_id:id(7)});
+assert.equal(brief().documents.length,1); assert.equal(brief().action,null,'Keep known documents accessible, without guessing the next action');
+records.agreements=records.agreements.filter(link=>link.id!==id(11));
 assert.equal(brief().action.href,'/edit/'+id(7)); assert.equal(brief().documents.length,1);
 records.tasks.push({id:id(15),project_id:id(3),title:'Unscheduled',status:'open'},
   {id:id(14),project_id:id(3),title:'Due soon',due_date:'2026-12-10',status:'open'},
@@ -33,5 +36,6 @@ assert.equal(brief().done,1); assert.equal(brief().open.length,2);
 assert.equal(brief().action.href,'/workspace/tasks?task='+id(14)); assert.equal(brief().action.reason,'Due soon');
 assert.equal(projectBrief(id(3),records,true).action,null);
 records.projects[0].status='archived'; assert.equal(brief().action.label,'Review project tasks');
-records.clients=[]; assert.equal(brief().client,undefined);
+const stages=records.stages; records.stages=[]; assert.equal(brief().action,null);
+records.stages=stages; records.clients=[]; assert.equal(brief().client,undefined); assert.equal(brief().action,null);
 console.log('Project brief model passed: exact relations, missing records, task order, draft handoff, archive and partial-state behavior.');
