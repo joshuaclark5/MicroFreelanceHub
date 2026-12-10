@@ -1,3 +1,4 @@
+import { slideRehearsal } from './slideRehearsal';
 import { documentDeliveryCopy } from './documentDeliveryCopy';
 import { reportPercentages } from './reportPercentages';
 import { printFlyerProof } from './printFlyerProof';
@@ -41,6 +42,7 @@ export type Article = {
 };
 
 export const articles: Article[] = [
+  slideRehearsal,
   documentDeliveryCopy,
   reportPercentages,
   printFlyerProof,
