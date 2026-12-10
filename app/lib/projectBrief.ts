@@ -34,7 +34,7 @@ export function projectBrief(projectId: string, records: ProjectRecords, partial
       : !links.length
         ? { label: 'Set up a project agreement', href: '/workspace/agreements?project=' + key, reason: 'Link an existing agreement or start a new one for this project.' }
         : draft
-          ? { label: 'Review draft agreement', href: '/edit/' + encodeURIComponent(draft.id), reason: draft.title || 'Untitled agreement' }
+          ? { label: 'Review linked agreement', href: '/sow/' + encodeURIComponent(draft.id), reason: draft.title || 'Untitled agreement' }
           : { label: 'Plan a project task', href: '/workspace/tasks?project=' + key, reason: 'There is no open task. Choose what needs to happen next.' };
   return { action, project, client, stage, open, done: tasks.filter(task => task.status === 'done').length,
     documents, unavailable };

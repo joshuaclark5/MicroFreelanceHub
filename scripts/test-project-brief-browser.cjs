@@ -12,7 +12,7 @@ const id=n=>'aaaaaaaa-aaaa-4aaa-8aaa-'+String(n).padStart(12,'0'), owner=id(1), 
   const tasks=[{id:id(4),project_id:id(3),title:'Check updated proof',status:'open',due_date:'2026-12-12'}];
   const data={projects:[project],clients:[{id:id(2),name:'Demo client'}],stages:[{id:id(1),name:'In progress'}],tasks,
    agreements:[], 'available-agreements':[{id:id(8),title:'Unlinked document'}]};
-  let accountChanged=false, writes=0;
+  let accountChanged=false, writes=0, capped=false;
   await context.addCookies([{name:'sb-'+host.split('.')[0]+'-auth-token',value:encodeURIComponent(JSON.stringify({access_token:'fixture',refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+3600,user,token_type:'bearer'})),url:base}]);
   await context.route('**/*',r=>{
    const q=r.request(),u=new URL(q.url());
@@ -21,6 +21,10 @@ const id=n=>'aaaaaaaa-aaaa-4aaa-8aaa-'+String(n).padStart(12,'0'), owner=id(1), 
    if(!u.pathname.startsWith('/api/'))return r.continue();
    if(q.method()!=='GET'){writes++;return r.abort();}
    if(u.pathname==='/api/workspace/session')return accountChanged?r.fulfill({status:409,json:{code:'account_changed',error:'Account changed.'}}):r.fulfill({json:{ownerId:owner}});
+   if(u.pathname==='/api/workspace/tasks'&&capped){
+    const offset=Number((u.searchParams.get('after')||id(200)).slice(-12))+1, record={id:id(offset),project_id:project.id,title:'Loaded task',status:'open'};
+    return r.fulfill({json:{ownerId:owner,records:[record],complete:false,hasMore:true,nextCursor:record.id}});
+   }
    if(u.pathname.startsWith('/api/workspace/'))return r.fulfill({json:{ownerId:owner,records:data[u.pathname.split('/').pop()]||[],complete:true,hasMore:false}});
    return r.fulfill({status:401,json:{error:'Fixture only'}});
   });
@@ -33,6 +37,23 @@ const id=n=>'aaaaaaaa-aaaa-4aaa-8aaa-'+String(n).padStart(12,'0'), owner=id(1), 
   await page.getByRole('link',{name:'New agreement for this project'}).waitFor();
   assert.equal(await page.getByRole('link',{name:'New agreement for this project'}).getAttribute('href'),'/create?project='+id(3));
   await page.goBack(); await brief.waitFor();
+  const signedDraft={id:id(8),title:'Proposal awaiting client',status:'Draft',provider_sign:'fixture'};
+  // The real owner list projects only id, title and status for this UI, not provider_sign.
+  data['available-agreements']=[{id:signedDraft.id,title:signedDraft.title,status:signedDraft.status}];
+  data.agreements=[{id:id(10),project_id:project.id,agreement_id:signedDraft.id}];
+  await page.reload(); const review=brief.getByRole('link',{name:'Review linked agreement'});await review.waitFor();
+  assert.equal(await review.getAttribute('href'),'/sow/'+id(8));assert.equal(await page.locator('a[href^="/edit/"]').count(),0);
+  assert.equal(await page.getByText('Add a task or review your agreements',{exact:false}).count(),0);
+  data.agreements.push({id:id(11),project_id:project.id,agreement_id:id(12)});
+  await page.reload(); await brief.getByText('Some linked documents are unavailable in this view.').waitFor();
+  assert.equal(await brief.getByRole('heading',{name:'Next task',exact:true}).count(),0);
+  assert.equal(await brief.getByRole('heading',{name:'Suggested next step'}).count(),0);
+  data.agreements.pop(); capped=true; await page.goto(base+'/workspace/projects?project='+id(3)+'&view=pipeline');
+  await brief.getByText('Partial workspace: this brief includes only loaded records.').waitFor();
+  assert.equal(await page.locator('.suite-next').count(),0); assert.equal(await brief.getByRole('heading',{name:'Next task',exact:true}).count(),0);
+  assert.equal(await brief.getByRole('heading',{name:'Suggested next step'}).count(),0);
+  assert.equal(await brief.getByRole('link',{name:'Manage project tasks'}).getAttribute('href'),'/workspace/tasks?project='+project.id);
+  capped=false;
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.goto(base+'/workspace/projects?project='+id(9));await page.getByRole('alert').filter({hasText:'unavailable'}).waitFor();assert.equal(await brief.count(),0);
   accountChanged=true;await page.goto(base+'/workspace/projects?project='+id(3));await page.getByText('Account changed.',{exact:true}).waitFor();assert.equal(await brief.count(),0);

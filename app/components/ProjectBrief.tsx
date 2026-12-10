@@ -9,7 +9,10 @@ export default function ProjectBrief({ brief, limited }: { brief: Brief; limited
   const key = encodeURIComponent(project.id);
   const tasks = '/workspace/tasks?project=' + key;
   const agreements = '/workspace/agreements?project=' + key;
-  const next = open[0];
+  // Without a reliable recommendation, leave navigation available but do not
+  // present the first loaded row as the owner's next task.
+  const canRank = !!brief.action && project.status !== 'archived';
+  const next = canRank ? open[0] : undefined;
   const taskLink = (id: string) => '/workspace/tasks?task=' + encodeURIComponent(id);
   return <section className="project-brief" aria-labelledby="brief-title">
     <header><p className="suite-eyebrow">PROJECT BRIEF</p>
@@ -22,10 +25,10 @@ export default function ProjectBrief({ brief, limited }: { brief: Brief; limited
       <p>{brief.action.reason}</p><Link href={brief.action.href}>{brief.action.label}</Link>
     </div>}
     <div className="brief-cards">
-      <section><h3>Next task</h3>
+      <section><h3>{canRank ? 'Next task' : 'Project tasks'}</h3>
         {next ? <><Link href={taskLink(next.id)}>{next.title}</Link><p>{next.due_date ? 'Due ' + next.due_date : 'No due date'}</p></>
-          : <p>{limited ? 'No open task in the loaded records.' : 'No open tasks for this project.'}</p>}
-        <p>{open.length} open &middot; {done} done</p><Link href={tasks}>Manage project tasks</Link>
+          : canRank && <p>No open tasks for this project.</p>}
+        <p>{limited ? 'Loaded: ' : ''}{open.length} open &middot; {done} done</p><Link href={tasks}>Manage project tasks</Link>
       </section>
       <section><h3>Agreements</h3>
         {documents.length ? <ul>{documents.map(doc => <li key={doc.id}>

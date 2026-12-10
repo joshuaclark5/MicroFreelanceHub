@@ -28,7 +28,8 @@ assert.equal(brief().action,null,'An unresolved agreement link must not recommen
 records.agreements.push({id:id(12),project_id:id(3),agreement_id:id(7)});
 assert.equal(brief().documents.length,1); assert.equal(brief().action,null,'Keep known documents accessible, without guessing the next action');
 records.agreements=records.agreements.filter(link=>link.id!==id(11));
-assert.equal(brief().action.href,'/edit/'+id(7)); assert.equal(brief().documents.length,1);
+records['available-agreements'][0].provider_sign='fixture';
+assert.equal(brief().action.href,'/sow/'+id(7)); assert.equal(brief().action.label,'Review linked agreement'); assert.equal(brief().documents.length,1);
 records.tasks.push({id:id(15),project_id:id(3),title:'Unscheduled',status:'open'},
   {id:id(14),project_id:id(3),title:'Due soon',due_date:'2026-12-10',status:'open'},
   {id:id(13),project_id:id(3),title:'Done task',due_date:'2026-12-08',status:'done'});
