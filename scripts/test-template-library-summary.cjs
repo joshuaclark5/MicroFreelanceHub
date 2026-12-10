@@ -16,12 +16,19 @@ for (const input of [
   'A legal framework to protect the recruiter and client.',
   'It forces clients to prioritize the debt.',
   'Get paid reliably with this template.',
+  'Escalation steps necessary to force a delinquent client to settle their outstanding balance immediately.',
+  'This letter forces a client to settle the balance.',
+  'Ensure settlement of the outstanding balance.',
   'This NDA provides robust protection.',
   'An enforceable contract.',
 ]) assert.equal(summarize(input), fallback, input);
 for (const input of [
   'Outline scope, pricing, approvals, and payment details.',
   'Record invoice numbers, payment links, and deadlines.',
+  'Record the outstanding balance and discuss a repayment schedule.',
+  'Review a proposed settlement with the client.',
+  'Outline the project scope and balance due.',
+  'Ensure balanced responsibilities when planning the work.',
   'Review confidentiality responsibilities before sharing project files.',
 ]) assert.equal(summarize(input), input);
 assert.equal(summarize(null), summarize(undefined));
