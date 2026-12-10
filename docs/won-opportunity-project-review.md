@@ -1,0 +1,9 @@
+# Reviewing projects after a won opportunity
+
+On a saved won CRM row, **Review this client's projects** opens the existing Projects list filtered by the saved client's UUID, not a name, email, title, or estimated amount. An unresolved client (including one missing from a clipped client list), pending save, or known account change does not offer the handoff. On Projects, a missing or ambiguous client address never falls back to a different client's list or an unscoped Add button.
+
+Open a listed project to continue its work, or choose **Add project** to open the ordinary project form with the saved client selected. Only explicitly saving that form requests creation. Winning, reviewing, opening, double-clicking the review link, reloading and going back do not submit a creation request. No opportunity-to-project relationship is recorded. This is a client-wide list, not a guessed project match.
+
+This change adds no mutation endpoint, migration, quota calculation, or billing behavior. If an ordinary project save is unconfirmed, reload the saved records and inspect them before deciding whether another save is necessary. The existing project API does not promise exactly-once creation across independent manual submissions; durable opportunity conversion requires separate tenant-bound, transactional admission and idempotency acceptance.
+
+For the focused regression, run `scripts/test-won-project-handoff-browser.cjs` against the actual Next app on `QA_BASE_URL=http://127.0.0.1:<port>` built with a synthetic `https://fixture.invalid` Supabase URL. Set `PLAYWRIGHT_CORE` to the local Playwright Core installation if it is not available by package name. The regression uses Edge, intercepts all API traffic and blocks outside origins; its single lost-response create is a mock, not a database or entitlement acceptance test.
