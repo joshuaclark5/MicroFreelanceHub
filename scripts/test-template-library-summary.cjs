@@ -19,6 +19,9 @@ for (const input of [
   'Escalation steps necessary to force a delinquent client to settle their outstanding balance immediately.',
   'This letter forces a client to settle the balance.',
   'Ensure settlement of the outstanding balance.',
+  'This document formalizes the payment request for creative services while ensuring that intellectual property rights only transfer to the client once the balance is cleared.',
+  'This invoice ensures IP rights transfer after the balance clears.',
+  'This contract secures copyright ownership.',
   'This NDA provides robust protection.',
   'An enforceable contract.',
 ]) assert.equal(summarize(input), fallback, input);
@@ -30,6 +33,9 @@ for (const input of [
   'Outline the project scope and balance due.',
   'Ensure balanced responsibilities when planning the work.',
   'Review confidentiality responsibilities before sharing project files.',
+  'Discuss intellectual property rights and transfer timing with the client.',
+  'Record copyright ownership and licensing terms for review.',
+  'Outline IP rights alongside the project scope.',
 ]) assert.equal(summarize(input), input);
 assert.equal(summarize(null), summarize(undefined));
 assert.equal(summarize('  '), summarize(''));
