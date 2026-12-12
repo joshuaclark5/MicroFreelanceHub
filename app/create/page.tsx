@@ -92,6 +92,7 @@ function CreateProjectContent() {
   const [paymentType, setPaymentType] = useState<'one_time' | 'monthly' | 'none'>('one_time');
 
   // AI Refiner State
+  const [showDesignerOptions, setShowDesignerOptions] = useState(false);
   const [showAiRefiner, setShowAiRefiner] = useState(false);
   const [refineText, setRefineText] = useState('');
   const [isRefining, setIsRefining] = useState(false);
@@ -212,6 +213,7 @@ If the Client cancels the project after work has begun, any deposit, completed w
     let cancelled = false;
     let requestedTemplate = false;
     const init = async () => {
+      let hasAiAccess = false;
       const { data: { user } } = await supabase.auth.getUser();
       if (cancelled) return;
       if (user) {
@@ -221,7 +223,8 @@ If the Client cancels the project after work has begun, any deposit, completed w
             supabase.from('sow_documents').select('id', { count: 'exact', head: true }).eq('user_id', user.id)
         ]);
         if (cancelled) return;
-        setIsPro(profileRes.data?.is_pro || false);
+        hasAiAccess = profileRes.data?.is_pro === true;
+        setIsPro(hasAiAccess);
         setProjectCount(countRes.count || 0);
       }
 
@@ -331,6 +334,10 @@ If the Client cancels the project after work has begun, any deposit, completed w
              }
 
              setIsTemplateLoaded(true);
+             if (urlSlug === 'graphic-designer-service-agreement' && searchParams.get('mode') === 'designer-ai') {
+               setShowAiRefiner(hasAiAccess);
+               setShowDesignerOptions(!hasAiAccess);
+             }
              setStep('final'); 
         }
 
@@ -652,6 +659,15 @@ If the Client cancels the project after work has begun, any deposit, completed w
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
         {!initialized ? <div role="status" className="py-16 text-center text-gray-600">Loading your agreement...</div> : initializationError ? <div role="alert" className="py-16 text-center text-red-700">We could not load the editor or verify this project and client for your signed-in account. Return to your workspace or refresh to try again.</div> : <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
 
+          {showDesignerOptions && <section aria-label="AI editing options" className="space-y-3 border-b p-5">
+            <h2 className="text-xl font-semibold">AI editing requires a paid plan</h2>
+            <p>Your designer template is loaded. You can edit it manually without subscribing.</p>
+            <div className="flex flex-wrap items-center gap-4">
+              <button type="button" className="rounded-md border px-4 py-3 font-semibold" onClick={() => setShowDesignerOptions(false)}>Continue manually for free</button>
+              {!userId && <Link className="underline" href="/login?mode=signin&next=%2Fcreate%3Ftemplate%3Dgraphic-designer-service-agreement%26mode%3Ddesigner-ai">Already subscribed? Sign in</Link>}
+              <a className="underline" href="/pricing" target="_blank" rel="noopener noreferrer">Compare paid plans (new tab)</a>
+            </div>
+          </section>}
           {/* STEP 0: MODE SELECTION */}
           {step === 'select_mode' && <AgreementStarter initialBrief={context || undefined} storageKey={briefStorageKey(context)} onSkip={brief => {
             if (!brief.title && !brief.scope && !brief.price && !brief.client && !brief.email && !brief.timing && !brief.exclusions && !brief.revisions && brief.deposit === 'none') { handleStartManual(); return; }

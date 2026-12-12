@@ -1,3 +1,4 @@
+import DesignerAgreementChoice from '../../components/DesignerAgreementChoice';
 import Brand from '../../components/Brand';
 import { adLandingCopy } from '../../lib/adLandingCopy';
 import { planMonthly } from '../../lib/planPricing';
@@ -157,6 +158,7 @@ export default async function TemplatePage({ params }: { params: { slug: string 
   const isDepositAgreement = !isEmail && docType === 'Deposit Agreement';
   const isProposal = isEstimate || isQuote;
   const trade = tradeWorkflows[params.slug];
+  const designerPilot = params.slug === 'graphic-designer-service-agreement';
   const landing = adLandingCopy(params.slug);
   const ctaHref = isReference ? '#template-content' : `/create?template=${params.slug}${trade ? '&source=trade-workflow' : ''}`;
   const primaryCta = isReference
@@ -277,15 +279,15 @@ export default async function TemplatePage({ params }: { params: { slug: string 
 
             {landing && <ul className="mb-6 space-y-2 text-sm text-gray-700">{landing.benefits.map(benefit => <li key={benefit} className="flex items-start gap-2"><ClipboardCheck className="h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true"/>{benefit}</li>)}</ul>}
 
-            <Link href={ctaHref} className={`w-full sm:w-fit font-semibold px-6 py-3 rounded-md text-base text-white flex items-center justify-center gap-2 ${themeColors} hover:opacity-90`}>
+            {designerPilot ? <DesignerAgreementChoice editor={ctaHref} /> : <Link href={ctaHref} className={`w-full sm:w-fit font-semibold px-6 py-3 rounded-md text-base text-white flex items-center justify-center gap-2 ${themeColors} hover:opacity-90`}>
                  {primaryCta} -&gt;
-            </Link>
+            </Link>}
             <p className="text-sm text-gray-500 mt-4 flex items-center gap-2">
               <Shield className="w-4 h-4" /> No credit card required to get started.
             </p>
             {landing && <div className="mt-4 max-w-xl text-sm text-gray-700 space-y-3">
               <p><strong>Try drafting before signup.</strong> Create a free account when you are ready to save. Free includes up to three saved agreements; drafts and archived agreements count toward that limit.</p>
-              <p>Need more? Starter is ${planMonthly('starter')} USD/month for one active client project. Professional is ${planMonthly('pro')} USD/month for unlimited active projects. Paid plans renew until canceled. <Link href="/pricing" className="underline">Compare plans and current offers</Link>.</p>
+              <p>Need more? Starter is ${planMonthly('starter')} USD/month{designerPilot ? '' : ' for one active client project'}. Professional is ${planMonthly('pro')} USD/month for unlimited active projects. Paid plans renew until canceled. <Link href="/pricing" className="underline">Compare plans and current offers</Link>.</p>
               <p>No Stripe connection is needed to draft. Client payment collection is optional, requires an eligible connected Stripe account and has separate fees; review payment settings before using it.</p>
               <p><a href="mailto:admin@microfreelancehub.com" className="underline">Questions? Contact support</a>.</p>
             </div>}

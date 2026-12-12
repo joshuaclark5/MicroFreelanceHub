@@ -1,6 +1,6 @@
 'use client';
 
-type AgreementEvent = 'agreement_started' | 'agreement_scope_completed' | 'agreement_editor_opened' | 'agreement_save_requested' | 'agreement_saved';
+type AgreementEvent = 'designer_manual_selected' | 'designer_ai_selected' | 'agreement_started' | 'agreement_scope_completed' | 'agreement_editor_opened' | 'agreement_save_requested' | 'agreement_saved';
 
 // Fixed event names only: never forward agreement text, client data or prices.
 export function trackAgreementEvent(name: AgreementEvent) {

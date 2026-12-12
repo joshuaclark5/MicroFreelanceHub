@@ -15,6 +15,7 @@ function load(file) {
     if (name === '@supabase/supabase-js') return { createClient: () => db };
     if (name === 'next/navigation') return { notFound() { throw Error('not found'); }, redirect() { throw Error('redirect'); } };
     if (name === 'next/link') return { default: ({ children, ...props }) => React.createElement('a', props, children) };
+    if (name.endsWith('/DesignerAgreementChoice')) return load(path.resolve(path.dirname(file), name + '.tsx'));
     if (name.includes('/components/')) return { default: () => null };
     if (name.startsWith('.')) return load(path.resolve(path.dirname(file), `${name}.ts`));
     return require(name);
@@ -40,6 +41,10 @@ function load(file) {
     for (const phrase of ['not liable', 'shifts liability', 'contractually obligated', 'guarantee payment', 'guarantees payment', 'Guaranteed payment', 'ADA-compliant', 'protected boundaries', 'financial wash', 'Built from real freelance']) assert.ok(!searchable.includes(phrase), phrase);
     assert.ok(html.includes('Two revision rounds.'));
     assert.ok(html.includes(`/create?template=${slug}`));
+    const designer = slug === 'graphic-designer-service-agreement';
+    assert.equal(html.includes('Edit manually for free'), designer);
+    assert.equal(html.includes('Use paid AI assistance'), designer);
+    assert.equal(html.includes('/create?template=' + slug + '&amp;mode=designer-ai'), designer);
     assert.equal(metadata.alternates.canonical, `https://www.microfreelancehub.com/templates/${slug}`);
     assert.ok(html.includes('A starting point for your project'));
     assert.equal(JSON.stringify(document), before, 'presentation must not mutate stored input');
