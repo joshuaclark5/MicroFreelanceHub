@@ -664,7 +664,7 @@ If the Client cancels the project after work has begun, any deposit, completed w
             <p>Your designer template is loaded. You can edit it manually without subscribing.</p>
             <div className="flex flex-wrap items-center gap-4">
               <button type="button" className="rounded-md border px-4 py-3 font-semibold" onClick={() => setShowDesignerOptions(false)}>Continue manually for free</button>
-              {!userId && <Link className="underline" href="/login?mode=signin&template=graphic-designer-service-agreement">Already subscribed? Sign in</Link>}
+              {!userId && <Link className="underline" href="/login?mode=signin&next=%2Fcreate%3Ftemplate%3Dgraphic-designer-service-agreement%26mode%3Ddesigner-ai">Already subscribed? Sign in</Link>}
               <a className="underline" href="/pricing" target="_blank" rel="noopener noreferrer">Compare paid plans (new tab)</a>
             </div>
           </section>}
