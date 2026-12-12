@@ -78,7 +78,7 @@ export default function TemplatesLibraryClient({ templates, total }: { templates
   return (
     <>
       <Navbar />
-      <main className="public-design public-library min-h-screen bg-slate-50 text-slate-900">
+      <div className="public-design public-library min-h-screen bg-slate-50 text-slate-900">
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
@@ -202,7 +202,7 @@ export default function TemplatesLibraryClient({ templates, total }: { templates
           <button disabled={loading || !!error || page * 48 >= results.total} onClick={() => updateSearch({page: page + 1})} className="disabled:opacity-40">Next</button>
         </nav>
       </section>
-    </main>
+    </div>
     </>
   );
 }
