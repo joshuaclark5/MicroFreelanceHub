@@ -277,9 +277,7 @@ export default function HomePage() {
                      <li className="flex items-center gap-3 text-slate-700"><CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" /> Digital signature workflow</li>
                      <li className="flex items-center gap-3 text-slate-700"><CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" /> Preview Client Portal</li>
                   </ul>
-                  <Link href="/login">
-                     <button className="w-full py-4 rounded-xl border-2 border-slate-200 font-bold text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all">Start Free</button>
-                  </Link>
+                  <Link href="/login" className="block text-center w-full py-4 rounded-xl border-2 border-slate-200 font-bold text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500">Start Free</Link>
                </div>
 
                {/* Starter Tier */}
@@ -292,9 +290,7 @@ export default function HomePage() {
                      <li className="flex items-center gap-3 text-slate-300"><CheckCircle2 className="w-5 h-5 text-blue-400 shrink-0" /> Live Contract + Deposit Link</li>
                      <li className="flex items-center gap-3 text-slate-300"><CheckCircle2 className="w-5 h-5 text-blue-400 shrink-0" /> Stripe Payment Collection</li>
                   </ul>
-                  <Link href="/login?plan=starter">
-                     <button className="w-full py-4 rounded-xl bg-blue-600 font-bold text-white hover:bg-blue-500 transition-all shadow-lg shadow-blue-900/50">Get Started</button>
-                  </Link>
+                  <Link href="/login?plan=starter" className="block text-center w-full py-4 rounded-xl bg-blue-600 font-bold text-white hover:bg-blue-500 transition-all shadow-lg shadow-blue-900/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500">Get Started</Link>
                </div>
 
                {/* Pro Tier */}
@@ -306,9 +302,7 @@ export default function HomePage() {
                      <li className="flex items-center gap-3 text-slate-700"><CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" /> Automated Dunning Emails</li>
                      <li className="flex items-center gap-3 text-slate-700"><CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" /> Remove Watermarks</li>
                   </ul>
-                  <Link href="/login?plan=pro">
-                     <button className="w-full py-4 rounded-xl border-2 border-slate-200 font-bold text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all">Go Pro</button>
-                  </Link>
+                  <Link href="/login?plan=pro" className="block text-center w-full py-4 rounded-xl border-2 border-slate-200 font-bold text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500">Go Pro</Link>
                </div>
             </div>
          </div>
