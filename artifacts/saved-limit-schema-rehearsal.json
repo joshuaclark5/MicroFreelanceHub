@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-29T02:48:57.126Z",
+  "status": "PASS",
+  "sourceProject": "lfzaivnvoyvdmvvijnoq",
+  "schemaSha256": "ae5203530c3c2273395a060aed35dd55a3eec7d5945cd6aa0505678e04e66a75",
+  "localDatabase": "saved_limit_schema_1795920531654",
+  "scope": "Fresh full public/auth staging schema restored into network-isolated PostgreSQL; schema compatibility and exact trigger rollback only",
+  "checks": [
+    "schema restore",
+    "candidate migration installs",
+    "existing verified-field and signed-history definitions unchanged",
+    "trigger order verified",
+    "rollback restores original triggers/functions"
+  ],
+  "hostedMutations": false,
+  "customerRowsExported": false,
+  "dataRestoreVerified": false,
+  "hostedConcurrencyVerified": false
+}

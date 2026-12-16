@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-29T03:45:10.866Z",
+  "status": "PASS",
+  "scope": "isolated restored staging schema; synthetic fixtures rolled back; helpers removed",
+  "checks": [
+    "standalone agreements each count",
+    "empty unfinished project counts",
+    "four linked agreements share one slot",
+    "archive does not release slot",
+    "unlink consumes standalone slot",
+    "stale subscription has no Starter limit",
+    "private execution privileges",
+    "snapshot isolation refused",
+    "null/missing owner refused",
+    "shared agreement lock held until transaction end"
+  ],
+  "hostedWrites": false,
+  "enforcementEnabled": false
+}

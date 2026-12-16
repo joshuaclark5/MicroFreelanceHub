@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-29T05:53:44.967Z",
+  "status": "PASS",
+  "checks": [
+    "authenticated project-bound save at capacity creates one document/link; retry retains original payload",
+    "wrong client/project/owner rejected with no stranded document",
+    "signature and financial fields excluded from creation allowlist",
+    "overlapping authenticated same-request RPCs commit one original document and link without overwrite",
+    "terminal project permits original replay, rejects new save atomically",
+    "retry never silently restores a removed or changed link",
+    "anonymous denied; security invoker preserves RLS and existing triggers"
+  ],
+  "hostedWrites": false
+}

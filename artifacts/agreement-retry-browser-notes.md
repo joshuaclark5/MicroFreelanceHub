@@ -1,0 +1,7 @@
+# Agreement retry browser acceptance — 2026-11-28
+
+PASS: six isolated browser checks on the existing production build (application source 4a8227e), widths 390 and 1440. Duplicate, legacy pending import and version-two pending import each persist identity across a committed insert with lost response plus unavailable recovery lookup, then reload and recover at three saved agreements without a second insert. Version-two ID is preserved; each recovered agreement appears once; retained operation storage clears only after confirmation.
+
+Synthetic cookie/session and database responses only. All provider traffic intercepted; unexpected mutations denied; zero hosted writes. This is browser wiring/storage/recovery evidence, not hosted authorization/concurrency proof. The initial harness incorrectly targeted Duplicate inside closed More actions and expected rows while import recovery alert hides them; corrected harness follows the UI. Final run exit0, all six checks passed.
+
+Receipt: artifacts/agreement-retry-browser.json. Harness: scripts/test-agreement-retry-browser.cjs. App source unchanged; reuse settled full build/types and prior policy checks. No new deployment or migration. Signed-in Create browser acceptance remains pending, as do hosted staging data recovery/concurrency, Starter lifecycle and publisher/deployment gates. Launch remains 3/12. Cody billing/entitlements unchanged; no Stripe requests.

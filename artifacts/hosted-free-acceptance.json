@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-29T07:26:34.808Z",
+  "status": "PASS",
+  "project": "lfzaivnvoyvdmvvijnoq",
+  "checks": [
+    "authenticated three Free saves accepted",
+    "fourth Free save rejected with expected quota error",
+    "deferred constraints passed",
+    "synthetic user and all rows rolled back"
+  ],
+  "productionChanges": false,
+  "concurrencyVerified": false
+}

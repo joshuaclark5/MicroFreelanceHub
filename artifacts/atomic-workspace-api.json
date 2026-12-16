@@ -1,0 +1,3509 @@
+{
+  "generatedAt": "2026-11-29T05:52:50.550Z",
+  "suite": "connected-workspace-api",
+  "mode": "Actual TypeScript VM modules; mocked cookie Supabase SDK boundary; no network or live credentials",
+  "databaseRLSProven": false,
+  "files": [
+    {
+      "path": "app/lib/connectedWorkspace.ts",
+      "sha256": "2ed12bc8e4462e9ddb9ddb4a3ea3400af6985d84a37f66efde3fafc9e4d12e34"
+    },
+    {
+      "path": "app/api/workspace/[entity]/route.ts",
+      "sha256": "8aa407cd9b2286ce6e62cc47e484bc22b081a4f20752c3a7e5e85e3861c4be17"
+    }
+  ],
+  "total": 872,
+  "passed": 872,
+  "failed": 0,
+  "results": [
+    {
+      "name": "clients validator field schema and complete payload",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "clients missing required name",
+      "status": "passed"
+    },
+    {
+      "name": "clients minimal POST and partial PATCH",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects version",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects version",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects owner_id",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects owner_id",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects user_id",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects user_id",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects id",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects id",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects created_at",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects created_at",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects updated_at",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects updated_at",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects is_pro",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects is_pro",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects role",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects role",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects membership",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects membership",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects membership_id",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects membership_id",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects organization_id",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects organization_id",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects entitlement",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects entitlement",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects subscription_id",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects subscription_id",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects constructor",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects constructor",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects prototype",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects prototype",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects unknown",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects unknown",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects shape null",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects shape null",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects shape []",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects shape []",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects shape [\"name\"]",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects shape [\"name\"]",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects shape true",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects shape true",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects shape 42",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects shape 42",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects shape \"name\"",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects shape \"name\"",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST rejects shape {}",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH rejects shape {}",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET signed out",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET client throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST signed out",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST client throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH signed out",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH client throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE signed out",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE client throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET database throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET from throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST database throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST from throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH database throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH from throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE database throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE from throws",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "clients PATCH foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "clients DELETE foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "clients POST missing database result is failure",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET bounded results 0",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET bounded results 1000",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET bounded results 1001",
+      "status": "passed"
+    },
+    {
+      "name": "clients GET null data normalizes empty",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid name null",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid name 1",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid name [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid name ",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid name ",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid name   ",
+      "status": "passed"
+    },
+    {
+      "name": "clients name length boundary 160",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid email null",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid email 1",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid email [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid email ",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid email bad",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid email x@y",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid email x y@z.invalid",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid email a@@b.invalid",
+      "status": "passed"
+    },
+    {
+      "name": "clients email length boundary 254",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid phone null",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid phone 1",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid phone [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid phone ",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid notes null",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid notes 1",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid notes [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "clients invalid notes ",
+      "status": "passed"
+    },
+    {
+      "name": "clients notes length boundary 4000",
+      "status": "passed"
+    },
+    {
+      "name": "clients inherited required fields cannot satisfy validator",
+      "status": "passed"
+    },
+    {
+      "name": "clients inherited identity/entitlements never copied",
+      "status": "passed"
+    },
+    {
+      "name": "stages validator field schema and complete payload",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "stages missing required name",
+      "status": "passed"
+    },
+    {
+      "name": "stages minimal POST and partial PATCH",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects version",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects version",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects owner_id",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects owner_id",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects user_id",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects user_id",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects id",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects id",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects created_at",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects created_at",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects updated_at",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects updated_at",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects is_pro",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects is_pro",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects role",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects role",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects membership",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects membership",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects membership_id",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects membership_id",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects organization_id",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects organization_id",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects entitlement",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects entitlement",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects subscription_id",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects subscription_id",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects constructor",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects constructor",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects prototype",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects prototype",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects unknown",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects unknown",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects shape null",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects shape null",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects shape []",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects shape []",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects shape [\"name\"]",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects shape [\"name\"]",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects shape true",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects shape true",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects shape 42",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects shape 42",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects shape \"name\"",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects shape \"name\"",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST rejects shape {}",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH rejects shape {}",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET signed out",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET client throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST signed out",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST client throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH signed out",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH client throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE signed out",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE client throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET database throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET from throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST database throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST from throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH database throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH from throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE database throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE from throws",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "stages PATCH foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "stages DELETE foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "stages POST missing database result is failure",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET bounded results 0",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET bounded results 1000",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET bounded results 1001",
+      "status": "passed"
+    },
+    {
+      "name": "stages GET null data normalizes empty",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid name null",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid name 1",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid name [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid name ",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid name ",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid name   ",
+      "status": "passed"
+    },
+    {
+      "name": "stages name length boundary 80",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid position -1",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid position 1000",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid position 1.5",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid position 1",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid position null",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid position true",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid position NaN",
+      "status": "passed"
+    },
+    {
+      "name": "stages invalid position Infinity",
+      "status": "passed"
+    },
+    {
+      "name": "stages inherited required fields cannot satisfy validator",
+      "status": "passed"
+    },
+    {
+      "name": "stages inherited identity/entitlements never copied",
+      "status": "passed"
+    },
+    {
+      "name": "projects validator field schema and complete payload",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "projects missing required name",
+      "status": "passed"
+    },
+    {
+      "name": "projects missing required client_id",
+      "status": "passed"
+    },
+    {
+      "name": "projects missing required stage_id",
+      "status": "passed"
+    },
+    {
+      "name": "projects minimal POST and partial PATCH",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects version",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects version",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects owner_id",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects owner_id",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects user_id",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects user_id",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects id",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects id",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects created_at",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects created_at",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects updated_at",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects updated_at",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects is_pro",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects is_pro",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects role",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects role",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects membership",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects membership",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects membership_id",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects membership_id",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects organization_id",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects organization_id",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects entitlement",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects entitlement",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects subscription_id",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects subscription_id",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects constructor",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects constructor",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects prototype",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects prototype",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects unknown",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects unknown",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects shape null",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects shape null",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects shape []",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects shape []",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects shape [\"name\"]",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects shape [\"name\"]",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects shape true",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects shape true",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects shape 42",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects shape 42",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects shape \"name\"",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects shape \"name\"",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST rejects shape {}",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH rejects shape {}",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET signed out",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET client throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST signed out",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST client throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH signed out",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH client throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE signed out",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE client throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET database throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET from throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST database throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST from throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH database throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH from throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE database throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE from throws",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "projects PATCH foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "projects DELETE foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "projects POST missing database result is failure",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET bounded results 0",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET bounded results 1000",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET bounded results 1001",
+      "status": "passed"
+    },
+    {
+      "name": "projects GET null data normalizes empty",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid name null",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid name 1",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid name [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid name ",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid name ",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid name   ",
+      "status": "passed"
+    },
+    {
+      "name": "projects name length boundary 160",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid client_id null",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid client_id undefined",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid client_id ",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid client_id 22222222-2222-4222-8222-222222222222/path",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid client_id 1",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid client_id [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid client_id gggggggggggggggggggggggggggggggggggg",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid client_id 33333333-3333-4333-8333-333333333333\n",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid stage_id null",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid stage_id undefined",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid stage_id ",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid stage_id 22222222-2222-4222-8222-222222222222/path",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid stage_id 1",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid stage_id [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid stage_id gggggggggggggggggggggggggggggggggggg",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid stage_id 33333333-3333-4333-8333-333333333333\n",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid notes null",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid notes 1",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid notes [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid notes ",
+      "status": "passed"
+    },
+    {
+      "name": "projects notes length boundary 4000",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid status other",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid status ACTIVE",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid status ",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid status null",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid status 1",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid status [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid status open",
+      "status": "passed"
+    },
+    {
+      "name": "projects invalid status done",
+      "status": "passed"
+    },
+    {
+      "name": "projects inherited required fields cannot satisfy validator",
+      "status": "passed"
+    },
+    {
+      "name": "projects inherited identity/entitlements never copied",
+      "status": "passed"
+    },
+    {
+      "name": "tasks validator field schema and complete payload",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "tasks missing required title",
+      "status": "passed"
+    },
+    {
+      "name": "tasks missing required project_id",
+      "status": "passed"
+    },
+    {
+      "name": "tasks minimal POST and partial PATCH",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects version",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects version",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects owner_id",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects owner_id",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects user_id",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects user_id",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects id",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects id",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects created_at",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects created_at",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects updated_at",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects updated_at",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects is_pro",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects is_pro",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects role",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects role",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects membership",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects membership",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects membership_id",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects membership_id",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects organization_id",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects organization_id",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects entitlement",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects entitlement",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects subscription_id",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects subscription_id",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects constructor",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects constructor",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects prototype",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects prototype",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects unknown",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects unknown",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects shape null",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects shape null",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects shape []",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects shape []",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects shape [\"name\"]",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects shape [\"name\"]",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects shape true",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects shape true",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects shape 42",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects shape 42",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects shape \"name\"",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects shape \"name\"",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST rejects shape {}",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH rejects shape {}",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET signed out",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET client throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST signed out",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST client throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH signed out",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH client throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE signed out",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE client throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET database throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET from throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST database throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST from throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH database throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH from throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE database throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE from throws",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "tasks PATCH foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "tasks DELETE foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "tasks POST missing database result is failure",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET bounded results 0",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET bounded results 1000",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET bounded results 1001",
+      "status": "passed"
+    },
+    {
+      "name": "tasks GET null data normalizes empty",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid title null",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid title 1",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid title [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid title ",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid title ",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid title   ",
+      "status": "passed"
+    },
+    {
+      "name": "tasks title length boundary 160",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid project_id null",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid project_id undefined",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid project_id ",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid project_id 22222222-2222-4222-8222-222222222222/path",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid project_id 1",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid project_id [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid project_id gggggggggggggggggggggggggggggggggggg",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid project_id 33333333-3333-4333-8333-333333333333\n",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid notes null",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid notes 1",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid notes [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid notes ",
+      "status": "passed"
+    },
+    {
+      "name": "tasks notes length boundary 4000",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid due_date 2026-02-29",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid due_date 2026-04-31",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid due_date 2026-13-01",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid due_date 2026-00-01",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid due_date 2026-01-00",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid due_date 2026-01-32",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid due_date 26-01-01",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid due_date 2026-1-01",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid due_date 2026-01-01T00:00:00Z",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid due_date not-a-date",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid due_date 1",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid due_date [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid status other",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid status ACTIVE",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid status ",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid status null",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid status 1",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid status [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid status active",
+      "status": "passed"
+    },
+    {
+      "name": "tasks invalid status archived",
+      "status": "passed"
+    },
+    {
+      "name": "tasks inherited required fields cannot satisfy validator",
+      "status": "passed"
+    },
+    {
+      "name": "tasks inherited identity/entitlements never copied",
+      "status": "passed"
+    },
+    {
+      "name": "agreements validator field schema and complete payload",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE exact projection, cookie owner, repeated module calls",
+      "status": "passed"
+    },
+    {
+      "name": "agreements missing required project_id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements missing required agreement_id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements minimal POST and partial PATCH",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects version",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects version",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects owner_id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects owner_id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects user_id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects user_id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects created_at",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects created_at",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects updated_at",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects updated_at",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects is_pro",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects is_pro",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects role",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects role",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects membership",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects membership",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects membership_id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects membership_id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects organization_id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects organization_id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects entitlement",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects entitlement",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects subscription_id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects subscription_id",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects constructor",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects constructor",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects prototype",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects prototype",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects unknown",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects unknown",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects shape null",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects shape null",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects shape []",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects shape []",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects shape [\"name\"]",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects shape [\"name\"]",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects shape true",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects shape true",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects shape 42",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects shape 42",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects shape \"name\"",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects shape \"name\"",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST rejects shape {}",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH rejects shape {}",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET signed out",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET client throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST signed out",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST client throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH signed out",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH client throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE signed out",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE getUser error",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE getUser throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE client throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET database throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET from throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST database throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST from throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH database throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH from throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE database returned error",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE database throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE from throws",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE error plus data cannot succeed",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE foreign-key/uniqueness 23503",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE foreign-key/uniqueness 23505",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE foreign-key/uniqueness 23001",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "agreements PATCH foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE foreign/missing {\"rowOwner\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "agreements DELETE foreign/missing {\"notFound\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "agreements POST missing database result is failure",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET bounded results 0",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET bounded results 1000",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET bounded results 1001",
+      "status": "passed"
+    },
+    {
+      "name": "agreements GET null data normalizes empty",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid project_id null",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid project_id undefined",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid project_id ",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid project_id 22222222-2222-4222-8222-222222222222/path",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid project_id 1",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid project_id [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid project_id gggggggggggggggggggggggggggggggggggg",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid project_id 33333333-3333-4333-8333-333333333333\n",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid agreement_id null",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid agreement_id undefined",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid agreement_id ",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid agreement_id 22222222-2222-4222-8222-222222222222/path",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid agreement_id 1",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid agreement_id [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid agreement_id gggggggggggggggggggggggggggggggggggg",
+      "status": "passed"
+    },
+    {
+      "name": "agreements invalid agreement_id 33333333-3333-4333-8333-333333333333\n",
+      "status": "passed"
+    },
+    {
+      "name": "agreements inherited required fields cannot satisfy validator",
+      "status": "passed"
+    },
+    {
+      "name": "agreements inherited identity/entitlements never copied",
+      "status": "passed"
+    },
+    {
+      "name": "GET invalid entity nope",
+      "status": "passed"
+    },
+    {
+      "name": "GET invalid entity __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "GET invalid entity constructor",
+      "status": "passed"
+    },
+    {
+      "name": "GET invalid entity toString",
+      "status": "passed"
+    },
+    {
+      "name": "GET invalid entity ",
+      "status": "passed"
+    },
+    {
+      "name": "GET invalid entity CLIENTS",
+      "status": "passed"
+    },
+    {
+      "name": "GET invalid entity clients/../../profiles",
+      "status": "passed"
+    },
+    {
+      "name": "POST invalid entity nope",
+      "status": "passed"
+    },
+    {
+      "name": "POST invalid entity __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "POST invalid entity constructor",
+      "status": "passed"
+    },
+    {
+      "name": "POST invalid entity toString",
+      "status": "passed"
+    },
+    {
+      "name": "POST invalid entity ",
+      "status": "passed"
+    },
+    {
+      "name": "POST invalid entity CLIENTS",
+      "status": "passed"
+    },
+    {
+      "name": "POST invalid entity clients/../../profiles",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid entity nope",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid entity __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid entity constructor",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid entity toString",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid entity ",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid entity CLIENTS",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid entity clients/../../profiles",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid entity nope",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid entity __proto__",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid entity constructor",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid entity toString",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid entity ",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid entity CLIENTS",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid entity clients/../../profiles",
+      "status": "passed"
+    },
+    {
+      "name": "POST rejects origin null",
+      "status": "passed"
+    },
+    {
+      "name": "POST rejects origin ",
+      "status": "passed"
+    },
+    {
+      "name": "POST rejects origin https://evil.invalid",
+      "status": "passed"
+    },
+    {
+      "name": "POST rejects origin http://fixture.invalid",
+      "status": "passed"
+    },
+    {
+      "name": "POST rejects origin https://fixture.invalid.evil",
+      "status": "passed"
+    },
+    {
+      "name": "POST rejects origin https://fixture.invalid:444",
+      "status": "passed"
+    },
+    {
+      "name": "POST rejects origin null",
+      "status": "passed"
+    },
+    {
+      "name": "POST rejects content type null",
+      "status": "passed"
+    },
+    {
+      "name": "POST rejects content type ",
+      "status": "passed"
+    },
+    {
+      "name": "POST rejects content type text/plain",
+      "status": "passed"
+    },
+    {
+      "name": "POST rejects content type application/x-www-form-urlencoded",
+      "status": "passed"
+    },
+    {
+      "name": "POST rejects content type application/json-patch+json",
+      "status": "passed"
+    },
+    {
+      "name": "POST accepts JSON charset",
+      "status": "passed"
+    },
+    {
+      "name": "POST malformed/oversize 0",
+      "status": "passed"
+    },
+    {
+      "name": "POST malformed/oversize 1",
+      "status": "passed"
+    },
+    {
+      "name": "POST malformed/oversize 9",
+      "status": "passed"
+    },
+    {
+      "name": "POST malformed/oversize 8",
+      "status": "passed"
+    },
+    {
+      "name": "POST malformed/oversize 12001",
+      "status": "passed"
+    },
+    {
+      "name": "POST failed request body read",
+      "status": "passed"
+    },
+    {
+      "name": "POST raw body exact size boundary",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH rejects origin null",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH rejects origin ",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH rejects origin https://evil.invalid",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH rejects origin http://fixture.invalid",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH rejects origin https://fixture.invalid.evil",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH rejects origin https://fixture.invalid:444",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH rejects origin null",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH rejects content type null",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH rejects content type ",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH rejects content type text/plain",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH rejects content type application/x-www-form-urlencoded",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH rejects content type application/json-patch+json",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH accepts JSON charset",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH malformed/oversize 0",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH malformed/oversize 1",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH malformed/oversize 9",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH malformed/oversize 8",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH malformed/oversize 12001",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH failed request body read",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH raw body exact size boundary",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects origin null",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects origin ",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects origin https://evil.invalid",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects origin http://fixture.invalid",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects origin https://fixture.invalid.evil",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects origin https://fixture.invalid:444",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects origin null",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects content type null",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects content type ",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects content type text/plain",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects content type application/x-www-form-urlencoded",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects content type application/json-patch+json",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE accepts JSON charset",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE malformed/oversize 0",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE malformed/oversize 1",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE malformed/oversize 9",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE malformed/oversize 8",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE malformed/oversize 12001",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE failed request body read",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE raw body exact size boundary",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid target ID null",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid target ID ",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid target ID not-uuid",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid target ID 33333333-3333-4333-8333-333333333333/x",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid target ID gggggggggggggggggggggggggggggggggggg",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid target ID 33333333-3333-4333-8333-333333333333\n",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid target ID null",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid target ID ",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid target ID not-uuid",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid target ID 33333333-3333-4333-8333-333333333333/x",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid target ID gggggggggggggggggggggggggggggggggggg",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid target ID 33333333-3333-4333-8333-333333333333\n",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects nonempty/nonobject body null",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects nonempty/nonobject body []",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects nonempty/nonobject body 1",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects nonempty/nonobject body \"\"",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects nonempty/nonobject body true",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects nonempty/nonobject body {\"id\":\"33333333-3333-4333-8333-333333333333\"}",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects nonempty/nonobject body {\"owner_id\":\"22222222-2222-4222-8222-222222222222\"}",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects nonempty/nonobject body {\"is_pro\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE rejects nonempty/nonobject body {\"name\":\"Client\"}",
+      "status": "passed"
+    },
+    {
+      "name": "GET does not require write origin/content type or parse a body",
+      "status": "passed"
+    },
+    {
+      "name": "GET ignores client identity/role query and rechecks signed-out session",
+      "status": "passed"
+    },
+    {
+      "name": "POST cannot choose identity by query",
+      "status": "passed"
+    },
+    {
+      "name": "valid UUID shape 11111111-1111-4111-8111-111111111111",
+      "status": "passed"
+    },
+    {
+      "name": "valid UUID shape 11111111-1111-4111-8111-111111111111",
+      "status": "passed"
+    },
+    {
+      "name": "valid UUID shape 00000000-0000-0000-0000-000000000000",
+      "status": "passed"
+    },
+    {
+      "name": "invalid UUID shape null",
+      "status": "passed"
+    },
+    {
+      "name": "invalid UUID shape undefined",
+      "status": "passed"
+    },
+    {
+      "name": "invalid UUID shape [object Object]",
+      "status": "passed"
+    },
+    {
+      "name": "invalid UUID shape ",
+      "status": "passed"
+    },
+    {
+      "name": "invalid UUID shape 1",
+      "status": "passed"
+    },
+    {
+      "name": "invalid UUID shape ",
+      "status": "passed"
+    },
+    {
+      "name": "invalid UUID shape  33333333-3333-4333-8333-333333333333",
+      "status": "passed"
+    },
+    {
+      "name": "invalid UUID shape 33333333-3333-4333-8333-333333333333\n",
+      "status": "passed"
+    },
+    {
+      "name": "invalid UUID shape 33333333333343338333333333333333",
+      "status": "passed"
+    },
+    {
+      "name": "stage position boundary 0",
+      "status": "passed"
+    },
+    {
+      "name": "stage position boundary 999",
+      "status": "passed"
+    },
+    {
+      "name": "valid due date null",
+      "status": "passed"
+    },
+    {
+      "name": "valid due date ",
+      "status": "passed"
+    },
+    {
+      "name": "valid due date 2024-02-29",
+      "status": "passed"
+    },
+    {
+      "name": "valid due date 2026-02-28",
+      "status": "passed"
+    },
+    {
+      "name": "valid due date 2000-02-29",
+      "status": "passed"
+    },
+    {
+      "name": "valid due date 2026-12-31",
+      "status": "passed"
+    },
+    {
+      "name": "projects alternate status archived",
+      "status": "passed"
+    },
+    {
+      "name": "tasks alternate status done",
+      "status": "passed"
+    },
+    {
+      "name": "clients optional empty text accepted",
+      "status": "passed"
+    },
+    {
+      "name": "projects optional empty text accepted",
+      "status": "passed"
+    },
+    {
+      "name": "tasks optional empty text accepted",
+      "status": "passed"
+    },
+    {
+      "name": "available-agreements exact own projection and truncation 0",
+      "status": "passed"
+    },
+    {
+      "name": "available-agreements exact own projection and truncation 1",
+      "status": "passed"
+    },
+    {
+      "name": "available-agreements exact own projection and truncation 1000",
+      "status": "passed"
+    },
+    {
+      "name": "available-agreements exact own projection and truncation 1001",
+      "status": "passed"
+    },
+    {
+      "name": "available-agreements read only POST",
+      "status": "passed"
+    },
+    {
+      "name": "available-agreements read only PATCH",
+      "status": "passed"
+    },
+    {
+      "name": "available-agreements read only DELETE",
+      "status": "passed"
+    },
+    {
+      "name": "available-agreements failure {\"user\":null}",
+      "status": "passed"
+    },
+    {
+      "name": "available-agreements failure {\"authError\":{}}",
+      "status": "passed"
+    },
+    {
+      "name": "available-agreements failure {\"authThrows\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "available-agreements failure {\"dbThrows\":true}",
+      "status": "passed"
+    },
+    {
+      "name": "available-agreements failure {\"dbError\":{\"code\":\"42501\",\"message\":\"private\"}}",
+      "status": "passed"
+    },
+    {
+      "name": "available-agreements null data and foreign row",
+      "status": "passed"
+    },
+    {
+      "name": "task next action returns earliest open without mutation",
+      "status": "passed"
+    },
+    {
+      "name": "GET mismatched owner stops before database",
+      "status": "passed"
+    },
+    {
+      "name": "POST mismatched owner stops before database",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH mismatched owner stops before database",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE mismatched owner stops before database",
+      "status": "passed"
+    },
+    {
+      "name": "POST requires owner continuity",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH requires owner continuity",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE requires owner continuity",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid version null",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid version ",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid version 0",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid version -1",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid version 1.1",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid version 2147483647",
+      "status": "passed"
+    },
+    {
+      "name": "PATCH invalid version 1e2",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid version null",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid version ",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid version 0",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid version -1",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid version 1.1",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid version 2147483647",
+      "status": "passed"
+    },
+    {
+      "name": "DELETE invalid version 1e2",
+      "status": "passed"
+    },
+    {
+      "name": "unverified page count null",
+      "status": "passed"
+    },
+    {
+      "name": "unverified page count undefined",
+      "status": "passed"
+    },
+    {
+      "name": "unverified page count -1",
+      "status": "passed"
+    },
+    {
+      "name": "unverified page count 0",
+      "status": "passed"
+    },
+    {
+      "name": "unverified page count 1.5",
+      "status": "passed"
+    },
+    {
+      "name": "invalid page ?limit=0",
+      "status": "passed"
+    },
+    {
+      "name": "invalid page ?limit=201",
+      "status": "passed"
+    },
+    {
+      "name": "invalid page ?limit=-1",
+      "status": "passed"
+    },
+    {
+      "name": "invalid page ?limit=1e2",
+      "status": "passed"
+    },
+    {
+      "name": "invalid page ?after=not-uuid",
+      "status": "passed"
+    },
+    {
+      "name": "session identity only no record query",
+      "status": "passed"
+    },
+    {
+      "name": "cursor uses immutable scoped id order",
+      "status": "passed"
+    },
+    {
+      "name": "provider cap below requested page is not complete",
+      "status": "passed"
+    },
+    {
+      "name": "nonempty count with empty response fails closed",
+      "status": "passed"
+    },
+    {
+      "name": "project lifecycle completed",
+      "status": "passed"
+    },
+    {
+      "name": "project lifecycle cancelled",
+      "status": "passed"
+    },
+    {
+      "name": "job conflict version_conflict",
+      "status": "passed"
+    },
+    {
+      "name": "job conflict job_limit",
+      "status": "passed"
+    },
+    {
+      "name": "job conflict project_closed",
+      "status": "passed"
+    }
+  ]
+}

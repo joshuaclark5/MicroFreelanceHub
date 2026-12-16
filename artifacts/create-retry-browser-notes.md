@@ -1,0 +1,5 @@
+# Signed-in Create retry browser acceptance
+
+Two isolated production-build browser checks PASS at widths 390/1440. A synthetic insert commits but its response and recovery lookup fail; retry identity persists. After editor draft persistence and reload at three saved records, editing the title and retrying recovers the ORIGINAL submitted title/scope/ID, with one insert total and cleared retry storage. Dashboard shows the recovered original. No provider requests or hosted writes; mocked auth/database only, not hosted authorization/concurrency proof.
+
+Initial harness reloaded before the existing 250ms editor draft debounce; corrected to wait for persisted editor state rather than assuming synchronous persistence. Final harness exit0. Receipt: artifacts/create-retry-browser.json. No application edits; settled build/types and previous browser evidence reused. Hosted staging backup/recovery/concurrency, Starter lifecycle/allowance, managed release and exact deployment remain open. No customer, billing, entitlement or key changes. Launch3/12 unchanged.

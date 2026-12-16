@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-01T00:42:07.720Z",
+  "status": "PASS",
+  "source": "c66662fb4ad6f300d229d9e01cf7584fa0954281",
+  "scope": "network-isolated full-schema production recovery clone; four confirmed overlapping independent PostgreSQL backend pairs",
+  "checks": [
+    "Concurrent creation produces one operation",
+    "Concurrent expired-attempt replacement produces one active successor",
+    "Overlapping deposit receipt replay records once",
+    "Overlapping balance receipt replay totals20000 once and statusPaid",
+    "Conflicting amount denied",
+    "Browser role custody access denied"
+  ],
+  "providerCalls": false,
+  "hostedWrites": false,
+  "realFinancialActivity": false
+}

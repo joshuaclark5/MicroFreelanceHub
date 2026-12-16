@@ -6,10 +6,12 @@ function load(file, imports = {}) {
   const exports = {};
   vm.runInNewContext(ts.transpileModule(fs.readFileSync(file, 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true },
-  }).outputText, { exports, process: { env: { ...process.env, STRIPE_SECRET_KEY: 'sk_test_fixture' } }, console, require: key => imports[key] || require(key) });
+  }).outputText, { exports, process: { env: { ...process.env, STRIPE_SECRET_KEY: 'sk_test_fixture', STRIPE_WEBHOOK_SECRET: 'whsec_fixture', MFH_DIRECT_AGREEMENT_PAYMENTS: '' } }, console, require: key => imports[key] || require(key) });
   return exports;
 }
 const payment = load('app/lib/agreementPayment.ts');
+const direct = load('app/lib/server/directAgreementPayments.ts', { 'server-only': {}, '../agreementPayment': payment });
+const costs = load('app/lib/transactionCosts.ts');
 const record = load('app/lib/recordAgreementPayment.ts', { './agreementPayment': payment });
 const id = '00000000-0000-4000-8000-000000000001';
 let doc = { id, user_id: 'owner', price: 1000, payment_type: 'one_time', status: 'Signed', signed_by: 'Client', provider_sign: 'Owner', payment_received_cents: 0, payment_schedule_structured: { type: '50', depositAmount: 500 } };
@@ -62,6 +64,9 @@ const imports = {
   '@supabase/auth-helpers-nextjs': {createRouteHandlerClient:()=>({auth:{getUser:async()=>({data:{user:signedInUser}})},from:()=>({select(){return this},eq(){return this},single:async()=>({data:documentVisible?doc:null,error:documentVisible?null:{code:'PGRST116'}})})})},
   '@supabase/supabase-js': { createClient: () => database }, stripe: Stripe,
   '../../../lib/agreementPayment': payment,
+  '../../../lib/transactionCosts': costs,
+  '../../../lib/server/directAgreementPayments': direct,
+  '../../lib/server/directAgreementPayments': direct,
   '../../../lib/recordAgreementPayment': record,
   '../../lib/recordAgreementPayment': record,
   '../../lib/server/subscriptionLifecycle': { reconcileSubscriptionEvent: async event => { subscriptionEvents.push(event); } },
@@ -70,6 +75,7 @@ const checkout = load('app/api/stripe/checkout/route.ts', imports);
 const confirm = load('app/api/sow/mark-paid/route.ts', imports);
 const webhook = load('app/api/webhooks/route.ts', imports);
 const sign = load('app/actions/signSOW.ts', {
+  '../lib/server/agreementSession': {verifiedAgreementSession: async()=>null},
   '@supabase/supabase-js': { createClient: () => database },
   '@supabase/auth-helpers-nextjs': { createServerActionClient: () => ({ auth: { getUser: async () => ({ data: { user: signedInUser } }) } }) },
   'next/headers': { cookies: () => ({}) },

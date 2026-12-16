@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "width": 390,
+      "projectClientPrefilled": true,
+      "lostResponseRecovery": true,
+      "projectLifecycleOptions": true,
+      "saveReturnAndAtomicLink": true,
+      "linkReadBack": true,
+      "anonymousCustomerPreview": true,
+      "previewUsesSavedDocument": true,
+      "revokedProjectFailsClosed": true
+    },
+    {
+      "width": 1440,
+      "projectClientPrefilled": true,
+      "lostResponseRecovery": true,
+      "projectLifecycleOptions": true,
+      "saveReturnAndAtomicLink": true,
+      "linkReadBack": true,
+      "anonymousCustomerPreview": true,
+      "previewUsesSavedDocument": true,
+      "revokedProjectFailsClosed": true
+    }
+  ],
+  "bounds": [
+    "Production-rendered UI at http://localhost:3188 with fictional Supabase/session and API interception. No real client approvals, signatures, invoices or deployed RLS proof."
+  ]
+}

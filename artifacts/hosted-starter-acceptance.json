@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-29T07:34:07.949Z",
+  "status": "PASS",
+  "project": "lfzaivnvoyvdmvvijnoq",
+  "checks": [
+    "authenticated atomic linked save at capacity",
+    "retry preserves original and one link",
+    "second unfinished project rejected",
+    "completion releases capacity",
+    "terminal original retry accepted",
+    "deferred constraints and rollback cleanup passed"
+  ],
+  "productionChanges": false,
+  "concurrencyVerified": false
+}

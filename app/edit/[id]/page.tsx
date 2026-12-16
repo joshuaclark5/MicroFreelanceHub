@@ -1,5 +1,7 @@
 'use client';
 
+import { CARD_SURCHARGE_AVAILABLE, TRANSACTION_COST_GUIDANCE, SURCHARGE_REVIEW_MESSAGE, hasUnverifiedCardSurcharge } from '../../lib/transactionCosts';
+
 import {BrandMark} from '../../components/Brand';
 import { useState, useEffect, Suspense } from 'react';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
@@ -193,7 +195,7 @@ function EditProjectContent() {
             const cleanItems: LineItem[] = [];
             let foundFee = false;
             project.line_items.forEach((item: any) => {
-                if (item.id === 'fee-auto' || item.description.includes('Processing Fee (3.9%)')) {
+                if (hasUnverifiedCardSurcharge([item])) {
                     foundFee = true;
                 } else {
                     cleanItems.push({
@@ -325,6 +327,8 @@ function EditProjectContent() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (paymentType !== 'none' && (includeFee || hasUnverifiedCardSurcharge(lineItems))) { setSaveError(SURCHARGE_REVIEW_MESSAGE); return; }
+
     
     // 🚩 SMART SIGNATURE WARNING
     if(hasSignatures){setSaveError('Signed terms cannot be replaced. Use the separate change order.');return;}
@@ -668,8 +672,8 @@ function EditProjectContent() {
                                 <div className="relative"><input type="number" placeholder="0" className="w-full pl-4 pr-8 py-3 rounded-xl border border-gray-200 bg-white" aria-label="Tax rate" value={formData.taxRate} onChange={(e) => setFormData({ ...formData, taxRate: e.target.value })} /><span className="absolute right-4 top-3.5 text-gray-500 font-bold">%</span></div>
                                 
                                 <div className="flex items-center gap-2 mt-4 select-none">
-                                    <input type="checkbox" id="fee-toggle" checked={includeFee} onChange={(e) => setIncludeFee(e.target.checked)} className="w-4 h-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500 cursor-pointer"/>
-                                    <label htmlFor="fee-toggle" className="text-sm font-bold text-gray-700 cursor-pointer">3.9% Processing Fee <span className="text-xs font-normal text-gray-500">(Covers Stripe)</span></label>
+                                    <input type="checkbox" id="fee-toggle" checked={includeFee} disabled={!includeFee && !CARD_SURCHARGE_AVAILABLE} onChange={(e) => setIncludeFee(e.target.checked && CARD_SURCHARGE_AVAILABLE)} className="w-4 h-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500 cursor-pointer"/>
+                                    <label htmlFor="fee-toggle" className="text-sm font-bold text-gray-700 cursor-pointer">Separate credit-card surcharge — not yet available <span className="block text-xs font-normal text-gray-500">{TRANSACTION_COST_GUIDANCE}</span></label>
                                 </div>
                             </div>
 

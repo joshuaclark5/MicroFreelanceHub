@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-30T19:44:58.339Z",
+  "testOnly": true,
+  "actualHelper": true,
+  "actualLocalSql": true,
+  "hostedDatabase": false,
+  "checkoutCreateRetryRetrieveRotate": true,
+  "paymentSubmitted": false,
+  "sessions": [
+    "cs_test_a0XKwQsBvai2UVF0YS270cK52NXJqsPDXpHtAQlBCqBjKQ2fAkPOrFz4Fi",
+    "cs_test_a0dukQrJK3lDnUECCXKZ2n0axjZAFyrSwVTOBw6RS86cWFEnNehVDMi0ly"
+  ]
+}
