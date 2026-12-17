@@ -99,7 +99,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const metaDescription = `Start with a free, professional ${labeledTitle} template to outline scope, deliverables, approvals, and payment steps.`;
 
   return {
-    title: pageTitle,
+    // Stored SEO titles may already include the brand supplied by the root layout.
+    title: /\|\s*MicroFreelanceHub\s*$/i.test(pageTitle) ? { absolute: pageTitle } : pageTitle,
     description: metaDescription,
     keywords: [`${title} ${label}`, `Free ${title} template`, 'MicroFreelanceHub'],
     alternates: { canonical: `https://www.microfreelancehub.com/templates/${params.slug}` },

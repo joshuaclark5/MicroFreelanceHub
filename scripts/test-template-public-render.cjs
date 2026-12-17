@@ -52,5 +52,24 @@ function load(file) {
     assert.equal(structured.length, 2);
     for (const match of structured) JSON.parse(match[1]);
   }
+  const slug = 'graphic-designer-estimate-template';
+  for (const seoTitle of [
+    'Free Graphic Designer Estimate Template | MicroFreelanceHub',
+    'Free Graphic Designer Estimate Template',
+    'Free Graphic Designer Invoice Template & Generator',
+  ]) {
+    document = { job_title: 'Graphic Designer', document_type: 'Estimate', seo_title: seoTitle };
+    const before = JSON.stringify(document);
+    const metadata = await page.generateMetadata({ params: { slug } });
+    const branded = seoTitle.endsWith(' | MicroFreelanceHub');
+    assert.equal(typeof metadata.title, branded ? 'object' : 'string');
+    const resolvedTitle = typeof metadata.title === 'object'
+      ? metadata.title.absolute : `${metadata.title} | MicroFreelanceHub`;
+    assert.equal(resolvedTitle, branded ? seoTitle : `${seoTitle} | MicroFreelanceHub`);
+    assert.equal(resolvedTitle.split('MicroFreelanceHub').length - 1, 1);
+    assert.equal(metadata.openGraph.title, seoTitle, 'existing Open Graph title preserved');
+    assert.equal(metadata.alternates.canonical, `https://www.microfreelancehub.com/templates/${slug}`);
+    assert.equal(JSON.stringify(document), before, 'stored SEO data unchanged');
+  }
   console.log('PASS: actual async template page + metadata rendered for both cohorts; unsafe claims absent across HTML/schema/metadata, safe details/CTA/canonical retained, no document mutations. Mock DB, not hosted browser proof.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
