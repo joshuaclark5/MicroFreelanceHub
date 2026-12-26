@@ -17,7 +17,7 @@ import { clientDisplayOptions, parseClientFields, serializeClientFields } from '
 import { activeProjectCount, updatedDateLabel } from './clientDisplay';
 import { filterClients, clientSortOptions, openProjectOptions } from './clientList';
 import { filterProjects, projectStatusOptions, filterTasksByDueDate, duePeriodOptions } from './projectList';
-import { filterAndSortTasks, taskSortOptions, taskStatusOptions } from '../lib/taskListControls';
+import { browserCalendarDate, validTaskDate, filterAndSortTasks, taskListUrgency, taskSortOptions, taskStatusOptions } from '../lib/taskListControls';
 import './workspace.css';
 
 function selectedOption<T extends string>(params: Pick<URLSearchParams, 'getAll'>, key:string, options:readonly {value:T}[], fallback:T):T {
@@ -29,9 +29,42 @@ type Data = Record<Entity|'available-agreements',Row[]>;
 const empty:Data={clients:[],projects:[],stages:[],tasks:[],agreements:[],'available-agreements':[]};
 const titles:Record<Entity,string>={clients:'Clients',projects:'Projects',stages:'Pipeline stages',tasks:'Tasks',agreements:'Agreement links'};
 const labels:Record<string,string>={name:'Name',phone:'Phone (optional)',email:'Email (optional)',notes:'Notes (optional)',position:'Stage order',client_id:'Client',stage_id:'Pipeline stage',status:'Status',title:'Task title',project_id:'Project',agreement_id:'Agreement',due_date:'Due date (optional)'};
+type TaskDueLabelProps = {
+  dueDate?: string | null;
+  status?: string | null;
+  // Parent supplies null during SSR/initial hydration, then its shared
+  // browserCalendarDate(new Date()) value. No per-card clocks or timers.
+  today: string | null;
+};
+
+function TaskDueLabel({ dueDate, status, today }: TaskDueLabelProps) {
+  const label = taskListUrgency({ due_date: dueDate, status }, today);
+
+  return (
+    <span className="task-due-label">
+      {label}
+      {validTaskDate(dueDate) && (
+        <>: <time dateTime={dueDate}>{dueDate}</time></>
+      )}
+    </span>
+  );
+}
+
 export default function Workspace({section}:{section:Entity}) {
  const [data,setData]=useState<Data>(empty),[loading,setLoading]=useState(true),[error,setError]=useState(''),[notice,setNotice]=useState(''),[signedOut,setSignedOut]=useState(false),[limited,setLimited]=useState(false);
  const [editing,setEditing]=useState<Row|null>(null),[form,setForm]=useState<Record<string,any>|null>(null),[busy,setBusy]=useState(false);
+ const [taskToday,setTaskToday]=useState<string|null>(null);
+ // One local-calendar clock for the entire task view. Null is hydration-safe;
+ // refresh on focus/visibility and while open so labels do not freeze overnight.
+ useEffect(()=>{
+  if(section!=='tasks'||typeof window==='undefined')return;
+  const refresh=()=>{setTaskToday(browserCalendarDate(new Date()));};
+  refresh();
+  const timer=window.setInterval(refresh,30000);
+  window.addEventListener('focus',refresh);
+  document.addEventListener('visibilitychange',refresh);
+  return ()=>{window.clearInterval(timer);window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);};
+ },[section]);
  const [initialForm,setInitialForm]=useState('');
  const dirty=!!form&&JSON.stringify(form)!==initialForm;
  const [loaded,setLoaded]=useState(false),[exporting,setExporting]=useState(false);
@@ -214,7 +247,7 @@ export default function Workspace({section}:{section:Entity}) {
      {section==='clients'&&<><div className="suite-account-actions"><Link href={'/workspace/clients?client='+row.id}>Open customer</Link><Link href={'/workspace/projects?client='+row.id}>Projects for this customer</Link></div><div className="client-contact-header suite-client-details">{showClientField('email')&&<p data-client-field="email"><strong>Email: </strong>{row.email?<a href={'mailto:'+row.email}>{row.email}</a>:'Not added'}</p>}{showClientField('phone')&&<p data-client-field="phone"><strong>Phone: </strong>{row.phone?<a href={'tel:'+row.phone.replace(/[^+0-9]/g,'')}>{row.phone}</a>:'Not added'}</p>}{clientList&&showClientField('activeProjects')&&<p data-client-field="activeProjects"><strong>Active projects: </strong>{limited?'At least ':''}{activeProjectCount(row.id,data.projects)}</p>}{clientList&&showClientField('updated')&&<p data-client-field="updated"><strong>Updated: </strong>{updatedDateLabel(row.updated_at)}</p>}</div><p>{limited?'At least ':''}{data.projects.filter(p=>p.client_id===row.id).length} linked projects</p><ul>{data.projects.filter(p=>p.client_id===row.id).map(p=><li key={p.id}><Link href={'/workspace/projects?project='+p.id}>{p.name}</Link></li>)}</ul></>}
      {section==='stages'&&<p>Order {row.position} · {limited?'At least ':''}{data.projects.filter(p=>p.stage_id===row.id).length} projects</p>}
      {section==='projects'&&!brief&&<><Link href={'/workspace/projects?project='+encodeURIComponent(row.id)}>Open project brief</Link><p><Link href={'/workspace/clients?client='+row.client_id}>{name('clients',row.client_id)}</Link> · <strong>{name('stages',row.stage_id)}</strong> · {row.status}</p>{!projectFilter&&<p className="suite-next">{limited?'Next in loaded tasks: ':'Next: '}{next?next.title+(next.due_date?' · '+next.due_date:''):'Add a task or review your agreements'}</p>}<Link href={'/workspace/tasks?project='+row.id}>Manage tasks</Link><ul>{linked.map(a=><li key={a.id}><Link href={'/sow/'+a.agreement_id}>{name('available-agreements',a.agreement_id)}</Link></li>)}</ul>{!projectFilter&&!linked.length&&<p>No agreement linked. <Link href={'/workspace/agreements?project='+row.id}>Link an agreement</Link></p>}</>}
-     {section==='tasks'&&<><p>{name('projects',row.project_id)} · {row.status}</p><p>{row.due_date?'Due '+row.due_date:'No due date'}</p></>}
+     {section==='tasks'&&<><p>{name('projects',row.project_id)} · {row.status}</p><p><TaskDueLabel dueDate={row.due_date} status={row.status} today={taskToday}/></p></>}
      {section==='agreements'&&<><p>{name('projects',row.project_id)}</p><Link href={'/sow/'+row.agreement_id}>Review agreement</Link></>}
      {row.notes&&<p className="suite-notes">{row.notes}</p>}{section==='clients'&&owner.current&&<ClientTimeline key={owner.current+row.id} clientId={row.id} clientName={row.name} ownerId={owner.current} drafts={timelineDrafts.current} initiallyOpen={clientFilter===row.id}/>}</div><div className="suite-actions"><button disabled={busy||!!form||authExpired||conflict||uncertain||loading} onClick={()=>start(row)} aria-label={'Edit '+(row.name||row.title||'agreement link')}>Edit</button>{section==='tasks'&&<button disabled={busy||!!form||authExpired||conflict||uncertain||loading} onClick={()=>mutate('PATCH',{status:row.status==='done'?'open':'done'},row.id)}>{row.status==='done'?'Reopen':'Complete'}</button>}<button disabled={busy||!!form||authExpired||conflict||uncertain||loading} onClick={()=>setDeleteId(row.id)} aria-label={'Delete '+(row.name||row.title||'agreement link')}>{section==='agreements'?'Unlink':'Delete'}</button></div>
      {deleteId===row.id&&<div className="suite-confirm" role="group" aria-label="Confirm deletion"><p>{section==='agreements'?'Remove this link? The agreement itself is kept.':'Delete this record? Remove its dependent links first. This cannot be undone.'}</p><button disabled={busy||authExpired||conflict||uncertain||loading} onClick={()=>mutate('DELETE',{},row.id)}>Confirm {section==='agreements'?'unlink':'delete'}</button><button disabled={busy} onClick={()=>setDeleteId('')}>Keep record</button></div>}
