@@ -17,6 +17,7 @@ import { clientDisplayOptions, parseClientFields, serializeClientFields } from '
 import { activeProjectCount, updatedDateLabel } from './clientDisplay';
 import { filterClients, clientSortOptions, openProjectOptions } from './clientList';
 import { filterProjects, projectStatusOptions, filterTasksByDueDate, duePeriodOptions } from './projectList';
+import { filterAndSortTasks, taskSortOptions, taskStatusOptions } from '../lib/taskListControls';
 import './workspace.css';
 
 function selectedOption<T extends string>(params: Pick<URLSearchParams, 'getAll'>, key:string, options:readonly {value:T}[], fallback:T):T {
@@ -135,17 +136,19 @@ export default function Workspace({section}:{section:Entity}) {
  const openProject=selectedOption(searchParams,'openProject',openProjectOptions,'any');
  const projectStatus=selectedOption(searchParams,'projectStatus',projectStatusOptions,'any');
  const taskList=section==='tasks'&&!taskAddress;
+ const taskSort=selectedOption(searchParams,'taskSort',taskSortOptions,'existing');
+ const taskStatus=selectedOption(searchParams,'taskStatus',taskStatusOptions,'any');
  const period=selectedOption(searchParams,'due',duePeriodOptions,'any');
  const range={from:searchParams.get('from')||'',to:searchParams.get('to')||''};
- const filtered=(clientList&&!limited&&openProject!=='any')||(projectList&&includeArchived&&projectStatus!=='any')||(taskList&&period!=='any');
+ const filtered=(clientList&&!limited&&openProject!=='any')||(projectList&&includeArchived&&projectStatus!=='any')||(taskList&&(period!=='any'||taskStatus!=='any'));
  function clearListFilters(){
   const url=new URL(window.location.href);
-  for(const key of ['q','openProject','projectStatus','due','from','to'])url.searchParams.delete(key);
+  for(const key of ['q','openProject','projectStatus','taskStatus','due','from','to'])url.searchParams.delete(key);
   window.history.replaceState(null,'',url.pathname+url.search+url.hash);
  }
  const rows=clientList ? filterClients(scopedRows,data.projects,clientSort,limited?'any':openProject)
    : projectList && includeArchived ? filterProjects(scopedRows,projectStatus)
-   : taskList ? filterTasksByDueDate(scopedRows,period,new Date(),range) : scopedRows;
+   : taskList ? filterAndSortTasks(filterTasksByDueDate(scopedRows,period,new Date(),range),taskSort,taskStatus) : scopedRows;
  async function exportShown(){
   if(!loaded||loading||limited||authExpired||uncertain||conflict||busy||exporting||!rows.length)return;
   const generation=loadGeneration.current,records=[...rows],snapshot=data;setExporting(true);setError('');
@@ -185,6 +188,8 @@ export default function Workspace({section}:{section:Entity}) {
    {projectList&&!loading&&!limited&&!authExpired&&!signedOut&&!error&&owner.current&&<ProjectSavedViewControls key={owner.current} ownerId={owner.current} verifyOwner={checkSession}/>}
    {projectList&&includeArchived&&<FilterSelect label="Project status" value={projectStatus} options={projectStatusOptions} onChange={value=>updateListQuery('projectStatus',value==='any'?'':value)}/>}
    {taskList&&<>
+    <FilterSelect label="Task status" value={taskStatus} options={taskStatusOptions} onChange={value=>updateListQuery('taskStatus',value==='any'?'':value)}/>
+    <FilterSelect label="Sort tasks" value={taskSort} options={taskSortOptions} onChange={value=>updateListQuery('taskSort',value==='existing'?'':value)}/>
     <FilterSelect label="Due date" value={period} options={duePeriodOptions} onChange={value=>updateListQuery('due',value==='any'?'':value)}/>
     {period==='custom'&&<>
      <label>Due from<input type="date" value={range.from} onChange={e=>updateListQuery('from',e.target.value)}/></label>

@@ -11,6 +11,8 @@ async function fetch(url,opts){a.ok(!opts.method);const e=url.split('?')[0].spli
 function load(f){const exports={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('app/'+f,'utf8'),{fileName:f,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,fetch,URL:FakeURL,Blob,document,setTimeout:f=>f(),require:n=>{a.ok(Object.hasOwn(deps,n),n);return deps[n]}});return exports}
 deps['../lib/connectedWorkspace']=deps['./connectedWorkspace']=load('lib/connectedWorkspace.ts');deps['../lib/projectBrief']=load('lib/projectBrief.ts');deps['../components/ProjectBrief']=load('components/ProjectBrief.tsx');deps['./workspaceReports']=load('lib/workspaceReports.ts');deps['../lib/workspaceExport']=load('lib/workspaceExport.ts');
 for(const moduleName of ['clientList','projectList','clientDisplayFields','clientDisplay','FilterSelect','DisplayFields','clientSavedView','ClientSavedViewControls','projectSavedView','ProjectSavedViewControls'])deps['./'+moduleName]=load('workspace/'+moduleName+(['FilterSelect','DisplayFields','ClientSavedViewControls','ProjectSavedViewControls'].includes(moduleName)?'.tsx':'.ts'));
+deps['./overviewTasks']=load('lib/overviewTasks.ts');
+deps['../lib/taskListControls']=load('lib/taskListControls.ts');
 const Workspace=load('workspace/Workspace.tsx').default;
 async function view(section,q='',add=false){
  state=[];query=new URLSearchParams(q);const draw=()=>{idx=0;effects=[];return Workspace({section})};draw();effects.forEach(f=>f());await new Promise(r=>setImmediate(r));let tree=draw();
