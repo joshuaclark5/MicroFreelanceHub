@@ -9,8 +9,16 @@ import WorkspaceNav from '../components/WorkspaceNav';
 import UnsavedSetupGuard from '../components/UnsavedSetupGuard';
 import ClientTimeline, {TimelineDraft} from '../components/ClientTimeline';
 import { Entity, entities, fields, taskNextAction, workspaceInput, validId } from '../lib/connectedWorkspace';
+import { FilterSelect } from './FilterSelect';
+import { filterClients, clientSortOptions, openProjectOptions } from './clientList';
+import { filterProjects, projectStatusOptions, filterTasksByDueDate, duePeriodOptions } from './projectList';
 import './workspace.css';
-type Row = {id:string; [key:string]:any};
+
+function selectedOption<T extends string>(params: Pick<URLSearchParams, 'getAll'>, key:string, options:readonly {value:T}[], fallback:T):T {
+ const values=params.getAll(key);
+ return values.length===1 ? options.find(option=>option.value===values[0])?.value ?? fallback : fallback;
+}
+type Row = {id:string; name?:string; client_id?:string; status?:string; updated_at?:string; due_date?:string; [key:string]:any};
 type Data = Record<Entity|'available-agreements',Row[]>;
 const empty:Data={clients:[],projects:[],stages:[],tasks:[],agreements:[],'available-agreements':[]};
 const titles:Record<Entity,string>={clients:'Clients',projects:'Projects',stages:'Pipeline stages',tasks:'Tasks',agreements:'Agreement links'};
@@ -36,6 +44,8 @@ export default function Workspace({section}:{section:Entity}) {
  const directProject=searchParams.getAll('project').length===1&&validId(projectFilter);
  function updateListQuery(key:string,value:string){
   const url=new URL(window.location.href);
+  if(key==='due'&&value!=='custom'){url.searchParams.delete('from');url.searchParams.delete('to');}
+  if(key==='archived'&&!value)url.searchParams.delete('projectStatus');
   if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
   window.history.replaceState(null,'',url.pathname+url.search+url.hash);
  }
@@ -110,7 +120,25 @@ export default function Workspace({section}:{section:Entity}) {
   try{const values=workspaceInput(section,form);if(!formElement.current?.checkValidity()){setError('Check the highlighted form fields before saving.');return false;}return await mutate(editing?'PATCH':'POST',values,editing?.id);}catch(e){setError((e as Error).message);return false;}
  }
  const name=(entity:keyof Data,id:string)=>data[entity].find(r=>r.id===id)?.name||data[entity].find(r=>r.id===id)?.title||'Record unavailable';
- const rows=taskAddress?(selectedTask?[selectedTask]:[]):data[section].filter(r=>(section!=='projects'||includeArchived||directProject||r.status!=='archived')&&(!projectFilter||r.project_id===projectFilter||r.id===projectFilter)&&(!clientFilter||(section==='clients'?r.id===clientFilter:section==='projects'?r.client_id===clientFilter:true))&&[r.name,r.title,r.email,r.phone,r.notes,name('clients',r.client_id||''),name('stages',r.stage_id||''),name('projects',r.project_id||'')].join(' ').toLowerCase().includes(search.toLowerCase())).sort((a,b)=>section==='stages'?a.position-b.position:0);
+ const scopedRows=taskAddress?(selectedTask?[selectedTask]:[]):data[section].filter(r=>(section!=='projects'||includeArchived||directProject||r.status!=='archived')&&(!projectFilter||r.project_id===projectFilter||r.id===projectFilter)&&(!clientFilter||(section==='clients'?r.id===clientFilter:section==='projects'?r.client_id===clientFilter:true))&&[r.name,r.title,r.email,r.phone,r.notes,name('clients',r.client_id||''),name('stages',r.stage_id||''),name('projects',r.project_id||'')].join(' ').toLowerCase().includes(search.toLowerCase())).sort((a,b)=>section==='stages'?a.position-b.position:0);
+ // Narrow only collections. Never change an addressed record or override the archive opt-in.
+ const clientList=section==='clients' && !searchParams.has('client');
+ const projectList=section==='projects' && !searchParams.has('project');
+ const clientSort=selectedOption(searchParams,'sort',clientSortOptions,'recent');
+ const openProject=selectedOption(searchParams,'openProject',openProjectOptions,'any');
+ const projectStatus=selectedOption(searchParams,'projectStatus',projectStatusOptions,'any');
+ const taskList=section==='tasks'&&!taskAddress;
+ const period=selectedOption(searchParams,'due',duePeriodOptions,'any');
+ const range={from:searchParams.get('from')||'',to:searchParams.get('to')||''};
+ const filtered=(clientList&&!limited&&openProject!=='any')||(projectList&&includeArchived&&projectStatus!=='any')||(taskList&&period!=='any');
+ function clearListFilters(){
+  const url=new URL(window.location.href);
+  for(const key of ['q','openProject','projectStatus','due','from','to'])url.searchParams.delete(key);
+  window.history.replaceState(null,'',url.pathname+url.search+url.hash);
+ }
+ const rows=clientList ? filterClients(scopedRows,data.projects,clientSort,limited?'any':openProject)
+   : projectList && includeArchived ? filterProjects(scopedRows,projectStatus)
+   : taskList ? filterTasksByDueDate(scopedRows,period,new Date(),range) : scopedRows;
  async function exportShown(){
   if(!loaded||loading||limited||authExpired||uncertain||conflict||busy||exporting||!rows.length)return;
   const generation=loadGeneration.current,records=[...rows],snapshot=data;setExporting(true);setError('');
@@ -140,7 +168,22 @@ export default function Workspace({section}:{section:Entity}) {
   <p className="suite-export-note">Export shown CSV downloads saved records matching this view and its filters. It is not a complete account backup; conversations and attachments are not included.</p>
   {limited?<p role="status">Incomplete workspace: the bounded load stopped after 50 pages per category. Search, related counts and next actions cover loaded records only. Some related records may not be visible.</p>:loaded&&<p role="status">Loaded all pages. This is a live view, not a point-in-time snapshot; refresh after changes in another session.</p>}
   {(!loading||!!form)&&!signedOut&&loaded&&(!clientProjectAddress||!!focusedClient)&&<>
-   {!taskAddress&&<div className="suite-toolbar"><button type="button" onClick={()=>void exportShown()} disabled={!loaded||loading||limited||authExpired||uncertain||conflict||busy||exporting||!rows.length}>{exporting?'Preparing CSV...':'Export shown CSV'}</button>{section==='projects'&&<button type="button" aria-pressed={view==='pipeline'} onClick={()=>setView(view==='list'?'pipeline':'list')}>{view==='list'?'View pipeline':'View list'}</button>}{projectFilter&&section==='projects'&&<button type="button" onClick={()=>setProjectFilter('')}>Show all projects</button>}{section==='projects'&&!projectFilter&&<label className="suite-archive-toggle"><input type="checkbox" checked={includeArchived} onChange={e=>updateListQuery('archived',e.target.checked?'1':'')}/>Include archived projects</label>}<label>Search {titles[section].toLowerCase()}<input value={search} onChange={e=>setSearch(e.target.value)} type="search"/></label>{['tasks','agreements'].includes(section)&&<label>Filter by project<select value={projectFilter} onChange={e=>setProjectFilter(e.target.value)}><option value="">All projects</option>{data.projects.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select></label>}<button className="suite-primary" disabled={busy||!!form||authExpired||conflict||uncertain||loading} onClick={()=>start()}>{section==='agreements'?'Link agreement':'Add '+(section==='stages'?'stage':section.slice(0,-1))}</button></div>}
+   {!taskAddress&&<div className="suite-toolbar"><button type="button" onClick={()=>void exportShown()} disabled={!loaded||loading||limited||authExpired||uncertain||conflict||busy||exporting||!rows.length}>{exporting?'Preparing CSV...':'Export shown CSV'}</button>{section==='projects'&&<button type="button" aria-pressed={view==='pipeline'} onClick={()=>setView(view==='list'?'pipeline':'list')}>{view==='list'?'View pipeline':'View list'}</button>}{projectFilter&&section==='projects'&&<button type="button" onClick={()=>setProjectFilter('')}>Show all projects</button>}{section==='projects'&&!projectFilter&&<label className="suite-archive-toggle"><input type="checkbox" checked={includeArchived} onChange={e=>updateListQuery('archived',e.target.checked?'1':'')}/>Include archived projects</label>}
+   {clientList&&<>
+    <FilterSelect label="Sort clients" value={clientSort} options={clientSortOptions} onChange={value=>updateListQuery('sort',value==='recent'?'':value)}/>
+    <FilterSelect label="Has open project" value={limited?'any':openProject} options={openProjectOptions} disabled={limited} onChange={value=>updateListQuery('openProject',value==='any'?'':value)}/>
+   </>}
+   {projectList&&includeArchived&&<FilterSelect label="Project status" value={projectStatus} options={projectStatusOptions} onChange={value=>updateListQuery('projectStatus',value==='any'?'':value)}/>}
+   {taskList&&<>
+    <FilterSelect label="Due date" value={period} options={duePeriodOptions} onChange={value=>updateListQuery('due',value==='any'?'':value)}/>
+    {period==='custom'&&<>
+     <label>Due from<input type="date" value={range.from} onChange={e=>updateListQuery('from',e.target.value)}/></label>
+     <label>Due through<input type="date" value={range.to} onChange={e=>updateListQuery('to',e.target.value)}/></label>
+     {(!range.from||!range.to||range.from>range.to)&&<span role="status">Choose both dates with the end on or after the start.</span>}
+    </>}
+   </>}
+   {(clientList||projectList||taskList)&&(search||filtered)&&<button type="button" onClick={clearListFilters}>Clear filters</button>}
+   <label>Search {titles[section].toLowerCase()}<input value={search} onChange={e=>setSearch(e.target.value)} type="search"/></label>{['tasks','agreements'].includes(section)&&<label>Filter by project<select value={projectFilter} onChange={e=>setProjectFilter(e.target.value)}><option value="">All projects</option>{data.projects.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select></label>}<button className="suite-primary" disabled={busy||!!form||authExpired||conflict||uncertain||loading} onClick={()=>start()}>{section==='agreements'?'Link agreement':'Add '+(section==='stages'?'stage':section.slice(0,-1))}</button></div>}
    {form&&<form ref={formElement} className="suite-form" onSubmit={e=>{e.preventDefault();try{const values=workspaceInput(section,form);mutate(editing?'PATCH':'POST',values,editing?.id);}catch(e){setError((e as Error).message);}}}>
     <h2>{editing?'Edit':'New'} {section==='stages'?'stage':section==='agreements'?'agreement link':section.slice(0,-1)}</h2>
     {missingRelations.length>0&&<div className="suite-confirm" role="status"><p>Set up the missing records before saving. These links open a new tab so your draft stays here.</p><ul>{missingRelations.map(f=><li key={f}><Link href={prerequisiteLinks[f].href} target="_blank" rel="noopener noreferrer">{prerequisiteLinks[f].label} (new tab)</Link></li>)}</ul><p>After saving the missing records, refresh the choices here and select them.</p><button type="button" disabled={busy||loading||authExpired} onClick={load}>{loading?'Refreshing choices...':'Refresh choices'}</button></div>}
@@ -149,7 +192,7 @@ export default function Workspace({section}:{section:Entity}) {
     <div className="suite-actions"><button className="suite-primary" disabled={busy||uncertain||authExpired||conflict||loading||missingRelations.length>0}>{busy?'Saving…':'Save'}</button><button type="button" disabled={busy} onClick={()=>{setForm(null);setEditing(null);heading.current?.focus();}}>Cancel</button></div>
    </form>}
    {section==='projects'&&view==='pipeline'&&<section className="project-board" aria-label="Project pipeline">{!data.stages.length&&!rows.length&&<div className="suite-empty"><h2>Build your first pipeline</h2><p>Start with stages such as Inquiry, Proposal and In progress.</p><Link href="/workspace/stages">Set up stages</Link></div>}{[...data.stages].sort((a,b)=>a.position-b.position).concat(rows.some(p=>!data.stages.some(s=>s.id===p.stage_id))?[{id:'unavailable',name:'Stage unavailable'}]:[]).map(stage=>{const projects=rows.filter(p=>stage.id==='unavailable'?!data.stages.some(s=>s.id===p.stage_id):p.stage_id===stage.id);return <section className="project-lane" key={stage.id} aria-label={stage.name}><header><h2>{stage.name}</h2><span>{projects.length}</span></header>{!projects.length&&<p className="lane-empty">No matching projects in this stage.</p>}{projects.map(project=>{const tasks=data.tasks.filter(t=>t.project_id===project.id),next=taskNextAction(tasks as any);return <article className="project-tile" key={project.id}><p className="suite-eyebrow">{project.status}</p><h3><Link href={'/workspace/projects?project='+project.id}>{project.name}</Link></h3><Link href={'/workspace/clients?client='+project.client_id}>{name('clients',project.client_id)}</Link>{!projectFilter&&<p className="suite-next">{next?next.title:'Choose your next step'}{next?.due_date&&<small>Due {next.due_date}</small>}</p>}<p>{tasks.filter(t=>t.status==='done').length}/{tasks.length} tasks complete</p><div className="suite-actions"><Link href={'/workspace/tasks?project='+project.id}>Tasks</Link><Link href={'/workspace/agreements?project='+project.id}>Agreements</Link><button disabled={busy||!!form||authExpired||conflict||uncertain||loading} onClick={()=>start(project)} aria-label={'Edit '+project.name}>Edit project</button></div></article>})}</section>})}</section>}
-   {!(section==='projects'&&view==='pipeline')&&(!rows.length?taskAddress?null:<section className="suite-empty"><h2>{limited&&clientProjectAddress?'No matching projects in loaded records':search||projectFilter||clientFilter||(section==='projects'&&!includeArchived&&data.projects.some(p=>p.status==='archived'))?'No matching records':'No '+titles[section].toLowerCase()+' yet'}</h2><p>{clientProjectAddress&&limited?'More projects may exist. Check the client’s other records before starting another project.':section==='clients'?'Start with a client you know. Existing agreement names are not imported automatically.':section==='stages'?'Create your pipeline stages, such as Inquiry, Proposal and In progress.':section==='projects'?(!includeArchived&&data.projects.some(p=>p.status==='archived')?'Try including archived projects or adjusting your filters.':'Create a project after adding a client and a pipeline stage.'):section==='tasks'?'Add a task to a saved project to make the next action clear.':'Link an existing agreement to the project it belongs to.'}</p></section>:<ul className="suite-records">{(view==='pipeline'&&section==='projects'?[...rows].sort((a,b)=>(data.stages.find(s=>s.id===a.stage_id)?.position||0)-(data.stages.find(s=>s.id===b.stage_id)?.position||0)):rows).map(row=>{
+   {!(section==='projects'&&view==='pipeline')&&(!rows.length?taskAddress?null:<section className="suite-empty"><h2>{limited&&clientProjectAddress?'No matching projects in loaded records':filtered||search||projectFilter||clientFilter||(section==='projects'&&!includeArchived&&data.projects.some(p=>p.status==='archived'))?'No matching records':'No '+titles[section].toLowerCase()+' yet'}</h2><p>{filtered||search?'Try changing or clearing the filters.':clientProjectAddress&&limited?'More projects may exist. Check the client’s other records before starting another project.':section==='clients'?'Start with a client you know. Existing agreement names are not imported automatically.':section==='stages'?'Create your pipeline stages, such as Inquiry, Proposal and In progress.':section==='projects'?(!includeArchived&&data.projects.some(p=>p.status==='archived')?'Try including archived projects or adjusting your filters.':'Create a project after adding a client and a pipeline stage.'):section==='tasks'?'Add a task to a saved project to make the next action clear.':'Link an existing agreement to the project it belongs to.'}</p></section>:<ul className="suite-records">{(view==='pipeline'&&section==='projects'?[...rows].sort((a,b)=>(data.stages.find(s=>s.id===a.stage_id)?.position||0)-(data.stages.find(s=>s.id===b.stage_id)?.position||0)):rows).map(row=>{
     const next=section==='projects'?taskNextAction(data.tasks.filter(t=>t.project_id===row.id) as any):null;
     const linked=section==='projects'?data.agreements.filter(a=>a.project_id===row.id):[];
     return <li className="suite-card" key={row.id}><div>{view==='pipeline'&&section==='projects'&&<p className="suite-eyebrow">{name('stages',row.stage_id)}</p>}<h2 ref={taskAddress?taskHeading:undefined} tabIndex={taskAddress?-1:undefined}>{row.name||row.title||name('available-agreements',row.agreement_id)}</h2>

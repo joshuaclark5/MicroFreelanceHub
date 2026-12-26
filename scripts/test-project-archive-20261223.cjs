@@ -9,7 +9,9 @@ const deps={'react/jsx-runtime':require('react/jsx-runtime'),react:hooks,'next/l
 for(const f of ['ClientTimeline','WorkspaceNav','UnsavedSetupGuard'])deps['../components/'+f]={default:()=>null};
 async function fetch(url,opts){a.ok(!opts.method);const e=url.split('?')[0].split('/').pop();a.ok(e==='session'||data[e]);return {ok:true,status:200,json:async()=>({ownerId:id(10),complete:true,hasMore:false,records:data[e]})}}
 function load(f){const exports={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('app/'+f,'utf8'),{fileName:f,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,fetch,URL:FakeURL,Blob,document,setTimeout:f=>f(),require:n=>{a.ok(Object.hasOwn(deps,n),n);return deps[n]}});return exports}
-deps['../lib/connectedWorkspace']=deps['./connectedWorkspace']=load('lib/connectedWorkspace.ts');deps['../lib/projectBrief']=load('lib/projectBrief.ts');deps['../components/ProjectBrief']=load('components/ProjectBrief.tsx');deps['./workspaceReports']=load('lib/workspaceReports.ts');deps['../lib/workspaceExport']=load('lib/workspaceExport.ts');const Workspace=load('workspace/Workspace.tsx').default;
+deps['../lib/connectedWorkspace']=deps['./connectedWorkspace']=load('lib/connectedWorkspace.ts');deps['../lib/projectBrief']=load('lib/projectBrief.ts');deps['../components/ProjectBrief']=load('components/ProjectBrief.tsx');deps['./workspaceReports']=load('lib/workspaceReports.ts');deps['../lib/workspaceExport']=load('lib/workspaceExport.ts');
+for(const moduleName of ['clientList','projectList','FilterSelect'])deps['./'+moduleName]=load('workspace/'+moduleName+(moduleName==='FilterSelect'?'.tsx':'.ts'));
+const Workspace=load('workspace/Workspace.tsx').default;
 async function view(section,q='',add=false){
  state=[];query=new URLSearchParams(q);const draw=()=>{idx=0;effects=[];return Workspace({section})};draw();effects.forEach(f=>f());await new Promise(r=>setImmediate(r));let tree=draw();
  if(add){let found=false;function click(node){if(Array.isArray(node))node.forEach(click);else if(node?.props){if(node.type==='button'&&node.props.className==='suite-primary'){found=true;node.props.onClick()}else click(node.props.children)}}click(tree);a.ok(found);tree=draw()}
@@ -26,8 +28,16 @@ async function check(label,q,expected,blocked=false){
  results.push({label,query:q,visibleProjects:expected,export:blocked?'not offered':expected.length?'exact visible rows':'disabled'});
 }
 (async()=>{
+ const clients=await view('clients','openProject=yes');a.match(clients,/Studio/);a.doesNotMatch(clients,/Other/);
+ const inactive=await view('clients','openProject=no');a.match(inactive,/Other/);a.doesNotMatch(inactive,/Studio/);
+ const ordered=await view('clients','sort=za');a.ok(ordered.indexOf('Studio')<ordered.indexOf('Other'));
+ const addressed=await view('clients','client='+id(1)+'&openProject=no');a.match(addressed,/Studio/);
+ const due=await view('tasks','due=custom&from=2026-03-08&to=2026-03-08');a.match(due,/Task one/);a.doesNotMatch(due,/Task two/);
  for(const suffix of ['', '&view=pipeline']){
   await check('default hides archived'+suffix,suffix,['Active test']);
+  await check('archive only'+suffix,'archived=1&projectStatus=archived'+suffix,['Archived test']);
+  await check('status cannot opt in'+suffix,'projectStatus=archived'+suffix,['Active test']);
+  await check('active only'+suffix,'archived=1&projectStatus=active'+suffix,['Active test']);
   await check('explicit archive opt-in'+suffix,'archived=1'+suffix,['Active test','Archived test']);
   for(const value of ['', '0', 'true', '1&archived=1', '1&archived=0'])await check('strict archive opt-in '+value+suffix,'archived='+value+suffix,['Active test']);
   await check('archived client opt-in'+suffix,'client='+id(2)+'&archived=1'+suffix,['Archived test']);
