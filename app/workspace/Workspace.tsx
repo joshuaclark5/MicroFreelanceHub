@@ -12,6 +12,7 @@ import { Entity, entities, fields, taskNextAction, workspaceInput, validId } fro
 import { FilterSelect } from './FilterSelect';
 import { DisplayFields } from './DisplayFields';
 import { ClientSavedViewControls } from './ClientSavedViewControls';
+import { ProjectSavedViewControls } from './ProjectSavedViewControls';
 import { clientDisplayOptions, parseClientFields, serializeClientFields } from './clientDisplayFields';
 import { activeProjectCount, updatedDateLabel } from './clientDisplay';
 import { filterClients, clientSortOptions, openProjectOptions } from './clientList';
@@ -181,6 +182,7 @@ export default function Workspace({section}:{section:Entity}) {
     <FilterSelect label="Sort clients" value={clientSort} options={clientSortOptions} onChange={value=>updateListQuery('sort',value==='recent'?'':value)}/>
     <FilterSelect label="Has open project" value={limited?'any':openProject} options={openProjectOptions} disabled={limited} onChange={value=>updateListQuery('openProject',value==='any'?'':value)}/>
    </>}
+   {projectList&&!loading&&!limited&&!authExpired&&!signedOut&&!error&&owner.current&&<ProjectSavedViewControls key={owner.current} ownerId={owner.current} verifyOwner={checkSession}/>}
    {projectList&&includeArchived&&<FilterSelect label="Project status" value={projectStatus} options={projectStatusOptions} onChange={value=>updateListQuery('projectStatus',value==='any'?'':value)}/>}
    {taskList&&<>
     <FilterSelect label="Due date" value={period} options={duePeriodOptions} onChange={value=>updateListQuery('due',value==='any'?'':value)}/>
