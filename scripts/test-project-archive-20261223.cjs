@@ -10,7 +10,7 @@ for(const f of ['ClientTimeline','WorkspaceNav','UnsavedSetupGuard'])deps['../co
 async function fetch(url,opts){a.ok(!opts.method);const e=url.split('?')[0].split('/').pop();a.ok(e==='session'||data[e]);return {ok:true,status:200,json:async()=>({ownerId:id(10),complete:true,hasMore:false,records:data[e]})}}
 function load(f){const exports={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('app/'+f,'utf8'),{fileName:f,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,fetch,URL:FakeURL,Blob,document,setTimeout:f=>f(),require:n=>{a.ok(Object.hasOwn(deps,n),n);return deps[n]}});return exports}
 deps['../lib/connectedWorkspace']=deps['./connectedWorkspace']=load('lib/connectedWorkspace.ts');deps['../lib/projectBrief']=load('lib/projectBrief.ts');deps['../components/ProjectBrief']=load('components/ProjectBrief.tsx');deps['./workspaceReports']=load('lib/workspaceReports.ts');deps['../lib/workspaceExport']=load('lib/workspaceExport.ts');
-for(const moduleName of ['clientList','projectList','FilterSelect'])deps['./'+moduleName]=load('workspace/'+moduleName+(moduleName==='FilterSelect'?'.tsx':'.ts'));
+for(const moduleName of ['clientList','projectList','clientDisplayFields','clientDisplay','FilterSelect','DisplayFields'])deps['./'+moduleName]=load('workspace/'+moduleName+(['FilterSelect','DisplayFields'].includes(moduleName)?'.tsx':'.ts'));
 const Workspace=load('workspace/Workspace.tsx').default;
 async function view(section,q='',add=false){
  state=[];query=new URLSearchParams(q);const draw=()=>{idx=0;effects=[];return Workspace({section})};draw();effects.forEach(f=>f());await new Promise(r=>setImmediate(r));let tree=draw();
@@ -32,6 +32,10 @@ async function check(label,q,expected,blocked=false){
  const inactive=await view('clients','openProject=no');a.match(inactive,/Other/);a.doesNotMatch(inactive,/Studio/);
  const ordered=await view('clients','sort=za');a.ok(ordered.indexOf('Studio')<ordered.indexOf('Other'));
  const addressed=await view('clients','client='+id(1)+'&openProject=no');a.match(addressed,/Studio/);
+ const minimal=await view('clients','clientFields=none');a.doesNotMatch(minimal,/data-client-field=/);a.match(minimal,/Open customer/);a.match(minimal,/Projects for this customer/);
+ const selectedFields=await view('clients','clientFields=email,updated');a.match(selectedFields,/data-client-field="email"/);a.match(selectedFields,/data-client-field="updated"/);a.doesNotMatch(selectedFields,/data-client-field="phone"/);a.doesNotMatch(selectedFields,/data-client-field="activeProjects"/);
+ const directFields=await view('clients','client='+id(1)+'&clientFields=none');a.match(directFields,/data-client-field="email"/);a.match(directFields,/data-client-field="phone"/);a.doesNotMatch(directFields,/suite-display-fields/);
+ results.push({label:'client display none/subset and addressed contact invariants',result:'pass'});
  const due=await view('tasks','due=custom&from=2026-03-08&to=2026-03-08');a.match(due,/Task one/);a.doesNotMatch(due,/Task two/);
  for(const suffix of ['', '&view=pipeline']){
   await check('default hides archived'+suffix,suffix,['Active test']);

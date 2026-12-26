@@ -10,6 +10,9 @@ import UnsavedSetupGuard from '../components/UnsavedSetupGuard';
 import ClientTimeline, {TimelineDraft} from '../components/ClientTimeline';
 import { Entity, entities, fields, taskNextAction, workspaceInput, validId } from '../lib/connectedWorkspace';
 import { FilterSelect } from './FilterSelect';
+import { DisplayFields } from './DisplayFields';
+import { clientDisplayOptions, parseClientFields, serializeClientFields } from './clientDisplayFields';
+import { activeProjectCount, updatedDateLabel } from './clientDisplay';
 import { filterClients, clientSortOptions, openProjectOptions } from './clientList';
 import { filterProjects, projectStatusOptions, filterTasksByDueDate, duePeriodOptions } from './projectList';
 import './workspace.css';
@@ -37,6 +40,8 @@ export default function Workspace({section}:{section:Entity}) {
  const searchParams=useSearchParams();
  // Keep list controls in the current history entry so record navigation and Back
  // restore the same view. No browser storage or private record cache is added.
+ const clientFields=parseClientFields(searchParams);
+ const showClientField=(field:string)=>!!searchParams.get('client')||clientFields.includes(field);
  const search=searchParams.get('q')||'',projectFilter=searchParams.get('project')||'';
  const view=searchParams.get('view')==='pipeline'?'pipeline':'list';
  const includeArchived=searchParams.getAll('archived').length===1&&searchParams.get('archived')==='1';
@@ -170,6 +175,7 @@ export default function Workspace({section}:{section:Entity}) {
   {(!loading||!!form)&&!signedOut&&loaded&&(!clientProjectAddress||!!focusedClient)&&<>
    {!taskAddress&&<div className="suite-toolbar"><button type="button" onClick={()=>void exportShown()} disabled={!loaded||loading||limited||authExpired||uncertain||conflict||busy||exporting||!rows.length}>{exporting?'Preparing CSV...':'Export shown CSV'}</button>{section==='projects'&&<button type="button" aria-pressed={view==='pipeline'} onClick={()=>setView(view==='list'?'pipeline':'list')}>{view==='list'?'View pipeline':'View list'}</button>}{projectFilter&&section==='projects'&&<button type="button" onClick={()=>setProjectFilter('')}>Show all projects</button>}{section==='projects'&&!projectFilter&&<label className="suite-archive-toggle"><input type="checkbox" checked={includeArchived} onChange={e=>updateListQuery('archived',e.target.checked?'1':'')}/>Include archived projects</label>}
    {clientList&&<>
+    <DisplayFields options={clientDisplayOptions} value={clientFields} onChange={values=>updateListQuery('clientFields',serializeClientFields(values))}/>
     <FilterSelect label="Sort clients" value={clientSort} options={clientSortOptions} onChange={value=>updateListQuery('sort',value==='recent'?'':value)}/>
     <FilterSelect label="Has open project" value={limited?'any':openProject} options={openProjectOptions} disabled={limited} onChange={value=>updateListQuery('openProject',value==='any'?'':value)}/>
    </>}
@@ -196,7 +202,7 @@ export default function Workspace({section}:{section:Entity}) {
     const next=section==='projects'?taskNextAction(data.tasks.filter(t=>t.project_id===row.id) as any):null;
     const linked=section==='projects'?data.agreements.filter(a=>a.project_id===row.id):[];
     return <li className="suite-card" key={row.id}><div>{view==='pipeline'&&section==='projects'&&<p className="suite-eyebrow">{name('stages',row.stage_id)}</p>}<h2 ref={taskAddress?taskHeading:undefined} tabIndex={taskAddress?-1:undefined}>{row.name||row.title||name('available-agreements',row.agreement_id)}</h2>
-     {section==='clients'&&<><div className="suite-account-actions"><Link href={'/workspace/clients?client='+row.id}>Open customer</Link><Link href={'/workspace/projects?client='+row.id}>Projects for this customer</Link></div><div className="client-contact-header"><p><strong>Email: </strong>{row.email?<a href={'mailto:'+row.email}>{row.email}</a>:'Not added'}</p><p><strong>Phone: </strong>{row.phone?<a href={'tel:'+row.phone.replace(/[^+0-9]/g,'')}>{row.phone}</a>:'Not added'}</p></div><p>{limited?'At least ':''}{data.projects.filter(p=>p.client_id===row.id).length} linked projects</p><ul>{data.projects.filter(p=>p.client_id===row.id).map(p=><li key={p.id}><Link href={'/workspace/projects?project='+p.id}>{p.name}</Link></li>)}</ul></>}
+     {section==='clients'&&<><div className="suite-account-actions"><Link href={'/workspace/clients?client='+row.id}>Open customer</Link><Link href={'/workspace/projects?client='+row.id}>Projects for this customer</Link></div><div className="client-contact-header suite-client-details">{showClientField('email')&&<p data-client-field="email"><strong>Email: </strong>{row.email?<a href={'mailto:'+row.email}>{row.email}</a>:'Not added'}</p>}{showClientField('phone')&&<p data-client-field="phone"><strong>Phone: </strong>{row.phone?<a href={'tel:'+row.phone.replace(/[^+0-9]/g,'')}>{row.phone}</a>:'Not added'}</p>}{clientList&&showClientField('activeProjects')&&<p data-client-field="activeProjects"><strong>Active projects: </strong>{limited?'At least ':''}{activeProjectCount(row.id,data.projects)}</p>}{clientList&&showClientField('updated')&&<p data-client-field="updated"><strong>Updated: </strong>{updatedDateLabel(row.updated_at)}</p>}</div><p>{limited?'At least ':''}{data.projects.filter(p=>p.client_id===row.id).length} linked projects</p><ul>{data.projects.filter(p=>p.client_id===row.id).map(p=><li key={p.id}><Link href={'/workspace/projects?project='+p.id}>{p.name}</Link></li>)}</ul></>}
      {section==='stages'&&<p>Order {row.position} · {limited?'At least ':''}{data.projects.filter(p=>p.stage_id===row.id).length} projects</p>}
      {section==='projects'&&!brief&&<><Link href={'/workspace/projects?project='+encodeURIComponent(row.id)}>Open project brief</Link><p><Link href={'/workspace/clients?client='+row.client_id}>{name('clients',row.client_id)}</Link> · <strong>{name('stages',row.stage_id)}</strong> · {row.status}</p>{!projectFilter&&<p className="suite-next">{limited?'Next in loaded tasks: ':'Next: '}{next?next.title+(next.due_date?' · '+next.due_date:''):'Add a task or review your agreements'}</p>}<Link href={'/workspace/tasks?project='+row.id}>Manage tasks</Link><ul>{linked.map(a=><li key={a.id}><Link href={'/sow/'+a.agreement_id}>{name('available-agreements',a.agreement_id)}</Link></li>)}</ul>{!projectFilter&&!linked.length&&<p>No agreement linked. <Link href={'/workspace/agreements?project='+row.id}>Link an agreement</Link></p>}</>}
      {section==='tasks'&&<><p>{name('projects',row.project_id)} · {row.status}</p><p>{row.due_date?'Due '+row.due_date:'No due date'}</p></>}
