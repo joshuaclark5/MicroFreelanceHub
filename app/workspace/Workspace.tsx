@@ -11,6 +11,7 @@ import ClientTimeline, {TimelineDraft} from '../components/ClientTimeline';
 import { Entity, entities, fields, taskNextAction, workspaceInput, validId } from '../lib/connectedWorkspace';
 import { FilterSelect } from './FilterSelect';
 import { DisplayFields } from './DisplayFields';
+import { ClientSavedViewControls } from './ClientSavedViewControls';
 import { clientDisplayOptions, parseClientFields, serializeClientFields } from './clientDisplayFields';
 import { activeProjectCount, updatedDateLabel } from './clientDisplay';
 import { filterClients, clientSortOptions, openProjectOptions } from './clientList';
@@ -39,7 +40,7 @@ export default function Workspace({section}:{section:Entity}) {
  const [uncertain,setUncertain]=useState(false),[authExpired,setAuthExpired]=useState(false);
  const searchParams=useSearchParams();
  // Keep list controls in the current history entry so record navigation and Back
- // restore the same view. No browser storage or private record cache is added.
+ // restore the same view. Device-saved preferences store only presentation enums.
  const clientFields=parseClientFields(searchParams);
  const showClientField=(field:string)=>!!searchParams.get('client')||clientFields.includes(field);
  const search=searchParams.get('q')||'',projectFilter=searchParams.get('project')||'';
@@ -175,6 +176,7 @@ export default function Workspace({section}:{section:Entity}) {
   {(!loading||!!form)&&!signedOut&&loaded&&(!clientProjectAddress||!!focusedClient)&&<>
    {!taskAddress&&<div className="suite-toolbar"><button type="button" onClick={()=>void exportShown()} disabled={!loaded||loading||limited||authExpired||uncertain||conflict||busy||exporting||!rows.length}>{exporting?'Preparing CSV...':'Export shown CSV'}</button>{section==='projects'&&<button type="button" aria-pressed={view==='pipeline'} onClick={()=>setView(view==='list'?'pipeline':'list')}>{view==='list'?'View pipeline':'View list'}</button>}{projectFilter&&section==='projects'&&<button type="button" onClick={()=>setProjectFilter('')}>Show all projects</button>}{section==='projects'&&!projectFilter&&<label className="suite-archive-toggle"><input type="checkbox" checked={includeArchived} onChange={e=>updateListQuery('archived',e.target.checked?'1':'')}/>Include archived projects</label>}
    {clientList&&<>
+    {!loading&&!limited&&!authExpired&&!signedOut&&!error&&owner.current&&<ClientSavedViewControls key={owner.current} ownerId={owner.current} verifyOwner={checkSession}/>}
     <DisplayFields options={clientDisplayOptions} value={clientFields} onChange={values=>updateListQuery('clientFields',serializeClientFields(values))}/>
     <FilterSelect label="Sort clients" value={clientSort} options={clientSortOptions} onChange={value=>updateListQuery('sort',value==='recent'?'':value)}/>
     <FilterSelect label="Has open project" value={limited?'any':openProject} options={openProjectOptions} disabled={limited} onChange={value=>updateListQuery('openProject',value==='any'?'':value)}/>
