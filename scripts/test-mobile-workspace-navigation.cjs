@@ -255,6 +255,21 @@ async function noOverflow(page) {
   await context.close();
  }
  checks.push({ suspenseFallbackDoesNotConsumeFocus: true, busyAttributeReadinessObserved: true });
+ for(const userMoved of [false,true]) {
+  const {context,page,summary} = await fixture(390);
+  await summary.click();
+  await page.getByRole('navigation',{name:'Mobile workspace',exact:true}).getByRole('link',{name:'Tasks',exact:true}).click();
+  await page.waitForFunction(()=>document.activeElement?.tagName==='H1');
+  if(userMoved) await summary.focus();
+  await page.evaluate(()=>{document.querySelector('main').innerHTML='<h1>Replacement destination</h1>'});
+  if(userMoved) {
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   assert.ok(await summary.evaluate(el=>el===document.activeElement),'User focus movement cancels recovery');
+  } else await page.waitForFunction(()=>document.activeElement?.textContent==='Replacement destination');
+  await context.close();
+ }
+ checks.push({ replacedFocusedHeadingRecovered: true, userFocusMovementCancelsRecovery: true });
+
 
  {
   const {context,page,summary} = await fixture(390);

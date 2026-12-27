@@ -18,6 +18,14 @@ export default function WorkspaceNavigationFocus() {
     const focusHeading = () => {
       cleanup.current();
       let frame = 0;
+      let focusedHeading: HTMLElement | null = null;
+      let transferringFocus = false;
+      // Keep a bounded handoff when loaded content replaces the focused heading.
+      // Any deliberate focus movement ends it; never pull the user back.
+      const onFocusMove = () => {
+        if (focusedHeading && !transferringFocus) cancel();
+      };
+      document.addEventListener('focusin', onFocusMove);
       const observer = new MutationObserver(() => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(attempt);
@@ -34,11 +42,15 @@ export default function WorkspaceNavigationFocus() {
         const selector = pending.current === '/dashboard' ? 'main [data-workspace-heading]' : 'main h1';
         const heading = Array.from(document.querySelectorAll<HTMLElement>(selector))
           .find(element => element.getClientRects().length > 0 && !element.closest('[inert], [hidden], [aria-busy="true"]'));
+        if (focusedHeading?.isConnected) return;
+        if (focusedHeading && document.activeElement !== document.body && document.activeElement !== document.documentElement) { cancel(); return; }
         if (!heading) return;
         // Do not add the heading to the normal Tab order or override its tab index.
         const temporaryTabIndex = !heading.hasAttribute('tabindex');
         if (temporaryTabIndex) heading.setAttribute('tabindex', '-1');
+        transferringFocus = true;
         heading.focus();
+        transferringFocus = false;
         if (document.activeElement !== heading) {
           if (temporaryTabIndex) heading.removeAttribute('tabindex');
           return; // A rejected focus call is not a successful handoff.
@@ -46,10 +58,11 @@ export default function WorkspaceNavigationFocus() {
         if (temporaryTabIndex) {
           heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), { once: true });
         }
-        cancel();
+        focusedHeading = heading;
       }
       cleanup.current = () => {
         observer.disconnect();
+        document.removeEventListener('focusin', onFocusMove);
         clearTimeout(timer);
         cancelAnimationFrame(frame);
       };
