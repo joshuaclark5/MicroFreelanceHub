@@ -72,5 +72,6 @@ await test('actual component controls reset calendar on custom/rolling ranges an
  state[3]={proven:true,complete:true,readAt:'2024-04-01T00:00:00Z',consistency:'Current',nextCursor:null};state[4]=[row(1)];state[5]=1;state[6]=false;state[10]='old-key';state[12]='same-length';state[13]=[row(1)];render();
  assert.ok(!find(n=>n.type==='section'&&n.props['aria-labelledby']==='comparison-title'));
 });
+assert.match(fs.readFileSync(path.join(root,'app/components/workspace-reports/ReportsWorkspace.tsx'),'utf8'),/comparisonError&&!dateError&&/, 'Date validation must have only one visible error');
 console.log('PASS '+checks+' comparison test groups; actual TS/TSX source, synthetic data only.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
