@@ -96,7 +96,7 @@ for(const [file,pattern] of [
  ['app/workspace/scheduling/calendar/page.tsx',/SchedulingCalendar actorId=\{!busy&&!error\?data\?\.actorId\|\|'' :''\}/]
 ]){
  const source=fs.readFileSync(file,'utf8');
- if(file.includes('/calendar/'))assert.ok(source.includes("actorId={!busy&&!error?data?.actorId||'':''}"));
+ if(file.includes('/calendar/'))assert.ok(source.includes("actorId={actor.current}"),"retain the verified actor during reload so temporary display preferences survive");
  else assert.match(source,pattern);
 }
 for(const file of ['app/lib/calendarDisplayPreference.ts','app/components/SchedulingCalendar.tsx'])assert.doesNotMatch(fs.readFileSync(file,'utf8'),/\bfetch\s*\(|XMLHttpRequest|sendBeacon/);
