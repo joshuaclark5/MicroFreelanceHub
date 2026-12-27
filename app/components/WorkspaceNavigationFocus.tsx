@@ -59,13 +59,19 @@ export default function WorkspaceNavigationFocus() {
       });
       frame = requestAnimationFrame(attempt);
     };
+    const visibleModal = () => Array.from(document.querySelectorAll<HTMLElement>('dialog[open], [aria-modal="true"]'))
+      .find(element => element.getClientRects().length > 0);
     const closeMenu = (details: HTMLDetailsElement) => {
       details.open = false;
-      details.querySelector<HTMLElement>('summary')?.focus();
+      // A subsequently opened modal owns focus, even during pointer dismissal.
+      if (!visibleModal()) details.querySelector<HTMLElement>('summary')?.focus();
     };
     const onClick = (event: MouseEvent) => {
       const target = event.target instanceof Element ? event.target : null;
       const details = target?.closest<HTMLDetailsElement>('.suite-mobile-header details');
+      const openMenu = document.querySelector<HTMLDetailsElement>('.suite-workspace-menu[open]');
+      // Non-modal disclosure: preserve ordinary Tab order and outside actions.
+      if (openMenu && !openMenu.contains(target)) closeMenu(openMenu);
       if (!details || !details.open) return;
       if (target?.closest('[data-workspace-menu-close]')) {
         cancel();
@@ -76,9 +82,13 @@ export default function WorkspaceNavigationFocus() {
       if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey ||
           event.altKey || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
       const destination = new URL(link.href);
-      if (destination.origin !== window.location.origin) return;
+      if (destination.origin !== window.location.origin) {
+        closeMenu(details);
+        return;
+      }
       cancel();
-      details.open = false;
+      // Restore the trigger first, then hand off to the committed route heading.
+      closeMenu(details);
       pending.current = destination.pathname;
       // Wait for the route commit below; same-route links have no pathname change.
       if (destination.pathname === window.location.pathname) focusHeading();
@@ -88,14 +98,26 @@ export default function WorkspaceNavigationFocus() {
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      const details = document.querySelector<HTMLDetailsElement>('.suite-mobile-header details[open]');
+      if (event.key !== 'Escape' || event.defaultPrevented || visibleModal()) return;
+      const focusedDetails = document.activeElement?.closest<HTMLDetailsElement>('.suite-mobile-header details[open]');
+      const details = focusedDetails || document.querySelector<HTMLDetailsElement>('.suite-mobile-header details[open]');
       if (details) {
         cancel();
         closeMenu(details);
         event.preventDefault();
       }
     };
+    const desktop = window.matchMedia('(min-width: 901px)');
+    const onBreakpoint = () => {
+      if (!desktop.matches) return;
+      const header = document.querySelector<HTMLElement>('.suite-mobile-header');
+      const hadFocus = !!header?.contains(document.activeElement);
+      header?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(details => { details.open = false; });
+      if (hadFocus) {
+        document.querySelector<HTMLElement>('.d4-sidebar nav a[aria-current="page"]')?.focus();
+      }
+    };
+    desktop.addEventListener('change', onBreakpoint);
     routeReady.current = () => {
       if (pending.current === window.location.pathname) focusHeading();
       else if (pending.current) cancel();
@@ -108,6 +130,7 @@ export default function WorkspaceNavigationFocus() {
       document.removeEventListener('click', onClick);
       document.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('popstate', cancel);
+      desktop.removeEventListener('change', onBreakpoint);
       routeReady.current = () => {};
     };
   }, []);
