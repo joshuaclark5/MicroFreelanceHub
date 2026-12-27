@@ -238,6 +238,24 @@ async function noOverflow(page) {
   await context.close();
  }
  checks.push({ sameRouteAndDelayedRouteHeadingHandoffPreserved: true });
+ for(const replaceFallback of [true,false]) {
+  const {context,page,summary} = await fixture(390);
+  await page.evaluate(()=>{window.delayHeading=true});
+  await summary.click();
+  await page.getByRole('navigation',{name:'Mobile workspace',exact:true}).getByRole('link',{name:'Tasks',exact:true}).click();
+  await page.evaluate(()=>{document.querySelector('main').innerHTML='<section aria-busy="true"><h1>Loading destination</h1></section>'});
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.ok(await summary.evaluate(el=>el===document.activeElement),'Loading fallback must not consume focus handoff');
+  assert.equal(await page.locator('main h1').getAttribute('tabindex'),null);
+  await page.evaluate(replace=>{
+   if(replace) document.querySelector('main').innerHTML='<h1>Final destination</h1>';
+   else {document.querySelector('main h1').textContent='Final destination';document.querySelector('main section').setAttribute('aria-busy','false');}
+  },replaceFallback);
+  await page.waitForFunction(()=>document.activeElement?.tagName==='H1'&&document.activeElement.textContent==='Final destination');
+  await context.close();
+ }
+ checks.push({ suspenseFallbackDoesNotConsumeFocus: true, busyAttributeReadinessObserved: true });
+
  {
   const {context,page,summary} = await fixture(390);
   await page.evaluate(()=>{window.delayHeading=true});

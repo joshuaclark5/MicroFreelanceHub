@@ -33,7 +33,7 @@ export default function WorkspaceNavigationFocus() {
         // The dashboard's first h1 is its brand, not its destination title.
         const selector = pending.current === '/dashboard' ? 'main [data-workspace-heading]' : 'main h1';
         const heading = Array.from(document.querySelectorAll<HTMLElement>(selector))
-          .find(element => element.getClientRects().length > 0 && !element.closest('[inert], [hidden]'));
+          .find(element => element.getClientRects().length > 0 && !element.closest('[inert], [hidden], [aria-busy="true"]'));
         if (!heading) return;
         // Do not add the heading to the normal Tab order or override its tab index.
         const temporaryTabIndex = !heading.hasAttribute('tabindex');
@@ -55,7 +55,7 @@ export default function WorkspaceNavigationFocus() {
       };
       observer.observe(document.body, {
         childList: true, subtree: true, attributes: true,
-        attributeFilter: ['hidden', 'style', 'class', 'open', 'aria-modal', 'inert'],
+        attributeFilter: ['hidden', 'style', 'class', 'open', 'aria-modal', 'inert', 'aria-busy'],
       });
       frame = requestAnimationFrame(attempt);
     };
