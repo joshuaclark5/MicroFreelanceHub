@@ -3,3 +3,5 @@
 .editorial-shell .wr-shell{font-family:inherit;background:transparent;max-width:1320px;padding:48px 40px 72px}.wr-heading h1{font-family:inherit;font-size:clamp(2rem,3.6vw,3.3rem);font-weight:500;letter-spacing:-.045em}.wr-heading h1 em{font-family:Georgia,serif;color:#365d45}.wr-panel{border-color:#dce4d7;border-radius:14px}.wr-shell button{background:#194d41;border-color:#194d41}.wr-records .wr-record-id{font-size:.75rem}@media(max-width:900px){.editorial-shell .wr-shell{padding:32px 24px 56px}}@media(max-width:600px){.editorial-shell .wr-shell{padding:28px 16px 48px}}
 
 .wr-periods{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.wr-periods button{background:#fff;color:#194d41;border-color:#819987}
+
+.wr-comparison-controls{margin-top:20px;max-width:480px}

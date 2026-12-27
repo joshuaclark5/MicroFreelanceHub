@@ -37,7 +37,7 @@ export default function CalendarPage(){
   </div>
   {error&&<p role="alert">{error}</p>}
   {busy&&<p role="status">Loading private calendar records...</p>}
-  <div hidden={busy||!!error||!data}><SchedulingCalendar bookings={data?.bookings||[]} availability={data?.availability||[]} managementPath="/workspace/scheduling" displayMonth={month} onMonthChange={changeMonth}/></div>
+  <div hidden={busy||!!error||!data}><SchedulingCalendar actorId={!busy&&!error?data?.actorId||'':''} bookings={data?.bookings||[]} availability={data?.availability||[]} managementPath="/workspace/scheduling" displayMonth={month} onMonthChange={changeMonth}/></div>
   <CalendarDueNext key={data?.actorId||'none'} actorId={!busy&&!error?data?.actorId||'':''}/>
  </main></div>;
 }
