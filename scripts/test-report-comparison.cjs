@@ -71,6 +71,7 @@ await test('actual component controls reset calendar on custom/rolling ranges an
  // Seed a prior result from a different request. It must never display under the new dates.
  state[3]={proven:true,complete:true,readAt:'2024-04-01T00:00:00Z',consistency:'Current',nextCursor:null};state[4]=[row(1)];state[5]=1;state[6]=false;state[10]='old-key';state[12]='same-length';state[13]=[row(1)];render();
  assert.ok(!find(n=>n.type==='section'&&n.props['aria-labelledby']==='comparison-title'));
+ state[1]='2026-11-22';state[2]='2026-11-01';for(const mode of ['none','same-length','calendar']){state[12]=mode;render();const alerts=nodes(tree).filter(n=>n.props?.role==='alert');assert.equal(alerts.length,1,'Exactly one invalid-date alert: '+mode);assert.match(text(alerts[0]),/End date/);assert.ok(!find(n=>n.type==='section'&&n.props['aria-labelledby']==='comparison-title'));}
 });
 assert.match(fs.readFileSync(path.join(root,'app/components/workspace-reports/ReportsWorkspace.tsx'),'utf8'),/comparisonError&&!dateError&&/, 'Date validation must have only one visible error');
 console.log('PASS '+checks+' comparison test groups; actual TS/TSX source, synthetic data only.');
