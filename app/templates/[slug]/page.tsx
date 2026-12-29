@@ -1,3 +1,4 @@
+import { SEPTIC_TEMPLATE_SLUG, septicTemplateEditorial } from '../../lib/septicTemplateEditorial';
 import DesignerAgreementChoice from '../../components/DesignerAgreementChoice';
 import Brand from '../../components/Brand';
 import { adLandingCopy } from '../../lib/adLandingCopy';
@@ -112,7 +113,8 @@ export default async function TemplatePage({ params }: { params: { slug: string 
   const result = await findDoc(params.slug);
   if (!result) return notFound();
 
-  const { doc } = result;
+  const isSepticEditorial = params.slug === SEPTIC_TEMPLATE_SLUG;
+  const doc = isSepticEditorial ? { ...result.doc, ...septicTemplateEditorial } : result.doc;
 
   if (doc.document_type === 'Comparison') {
       redirect(`/alternatives/${params.slug}`);
@@ -422,6 +424,7 @@ export default async function TemplatePage({ params }: { params: { slug: string 
             </div>
 
             <div className="bg-white text-slate-900 rounded-2xl p-5 shadow-lg border border-white/10">
+              {isSepticEditorial && <p className="mb-3 text-sm text-slate-600">Fictional workflow amounts — not a quote or deposit recommendation.</p>}
               <div className="space-y-3">
                 <label className="block">
                   <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Scope of work</span>
@@ -493,7 +496,7 @@ export default async function TemplatePage({ params }: { params: { slug: string 
           <section className="mb-12 bg-slate-900 text-white rounded-2xl p-8 shadow-lg">
             <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
                <Shield className="w-6 h-6 text-emerald-400" />
-               Real-world scenario
+               {isSepticEditorial ? 'Hypothetical change-scope example' : 'Real-world scenario'}
             </h2>
             <p className="text-slate-300 leading-relaxed text-lg">
               {softenLegalClaims(doc.real_world_scenario)}
@@ -530,6 +533,16 @@ export default async function TemplatePage({ params }: { params: { slug: string 
             </div>
           </section>
         )}
+
+        {isSepticEditorial && <section className="mb-12 rounded-xl border border-slate-200 p-6" aria-label="Sources and project scope worksheet">
+          <h2 className="text-xl font-bold text-slate-900">Copy this scope review record</h2>
+          <p className="mt-3 text-slate-700">Item / plan reference / included or excluded / price basis / responsible person / open question / review date. Use one line per task; keep unconfirmed details visible.</p>
+          <p className="mt-3 text-slate-700">Hypothetical entry: final lawn seeding / restoration quote R1 / not included in installation price / separate quote pending / customer to review supplier quote / confirm area and timing / review before scheduling.</p>
+          <h3 className="mt-5 font-semibold">Source and limits</h3>
+          <p className="mt-2 text-sm text-slate-600">Permit and record-drawing information: <a className="underline" href="https://www.epa.gov/septic/frequent-questions-septic-systems">EPA: Frequent Questions on Septic Systems</a>, reviewed December 29, 2026. Local requirements control; the worksheet and examples are editorial planning aids, not engineering instructions or jurisdiction-specific terms.</p>
+          <Link className="mt-5 inline-block font-semibold text-blue-700 underline" href={ctaHref}>Customize the septic installation draft</Link>
+          <p className="mt-2 text-sm text-slate-600">Transfer the confirmed details into the editor and review the resulting draft before saving or sharing. This page does not change an existing agreement.</p>
+        </section>}
 
         <div className="mt-8 bg-slate-50 border border-slate-200 rounded-xl p-4 flex gap-3 text-left">
           <AlertTriangle className="w-5 h-5 text-slate-600 shrink-0" />
