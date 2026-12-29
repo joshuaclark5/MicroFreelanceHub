@@ -328,7 +328,7 @@ export default async function TemplatePage({ params }: { params: { slug: string 
               
               <div className="d4-paper-caption"><span>Document preview</span><span>Template / Edit before sharing</span></div>
               {/* The Document Area - SCROLL LOCKED (overflow-hidden) */}
-              <div tabIndex={0} aria-label="Template preview" className="p-6 md:p-10 text-sm leading-7 overflow-auto min-h-0 flex-1 max-w-none text-gray-700 whitespace-pre-wrap relative">
+              <div tabIndex={0} role={isSepticEditorial ? "region" : undefined} aria-label="Template preview" className="p-6 md:p-10 text-sm leading-7 overflow-auto min-h-0 flex-1 max-w-none text-gray-700 whitespace-pre-wrap relative">
                  
                  {/* 🚀 FIXED: Professional Header without liability */}
                  <div className="text-center mb-8 border-b-2 border-slate-800 pb-6">
@@ -416,11 +416,15 @@ export default async function TemplatePage({ params }: { params: { slug: string 
               <p className="text-slate-300 leading-relaxed mb-6">
                 Start with this template, add the project scope and deposit amount, then send one link your client can review, sign, and pay through Stripe.
               </p>
-              <Link href={ctaHref}>
+              {isSepticEditorial ? (
+                <Link href={ctaHref} className={`inline-flex w-full sm:w-auto justify-center font-bold px-6 py-3 rounded-xl text-white shadow-lg ${themeColors}`}>
+                  {primaryCta}
+                </Link>
+              ) : <Link href={ctaHref}>
                 <button className={`w-full sm:w-auto font-bold px-6 py-3 rounded-xl text-white shadow-lg ${themeColors}`}>
                   {primaryCta}
                 </button>
-              </Link>
+              </Link>}
             </div>
 
             <div className="bg-white text-slate-900 rounded-2xl p-5 shadow-lg border border-white/10">
@@ -506,7 +510,7 @@ export default async function TemplatePage({ params }: { params: { slug: string 
         
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 mb-12">
           <h3 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-            <span className={textColors}>{isEmail ? '📬' : isInvoice ? '💸' : isProposal ? '📈' : '🛡️'}</span> What this {docType.toLowerCase()} covers:
+            <span className={textColors}>{isEmail ? '📬' : isInvoice ? '💸' : isProposal ? '📈' : '🛡️'}</span> {isSepticEditorial ? 'What to review and include in your draft:' : <>What this {docType.toLowerCase()} covers:</>}
           </h3>
           <ul className="space-y-4">
              {listItems.map((item: string, i: number) => (
