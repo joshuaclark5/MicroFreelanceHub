@@ -21,6 +21,7 @@ export default function QuickDesk(){
   const router=useRouter()
   const transfer=useDraftTransfer()
   const [packet,setPacket]=useState<Record<number,string>>({})
+  const [reference,setReference]=useState('')
   const [tool,setTool]=useState(initial)
   const [values,setValues]=useState<Values>({})
   const [query,setQuery]=useState('')
@@ -38,7 +39,8 @@ export default function QuickDesk(){
     setValues(old=>({...old,...patch}))
   }
   function invalidate(){transfer.current=null;setError('');setResult('');setReset(false)}
-  function change(t:Tool,focus=false){
+  function change(t:Tool,focus=false,context=''){
+    setReference(context)
     invalidate();setTool(t);setQuery('')
     if(focus)requestAnimationFrame(()=>title.current?.focus())
   }
@@ -57,12 +59,18 @@ export default function QuickDesk(){
         </select>
       </label>
       <a href="#qd-directory">Browse all {tools.length} tools ↓</a>
-      {reset?<div className="qd-action"><button onClick={()=>{setPacket({});setValues({});setQuery('');invalidate();title.current?.focus()}}>Yes, clear everything</button><button onClick={()=>setReset(false)}>Keep entries</button></div>
+      {reset?<div className="qd-action"><button onClick={()=>{setReference('');setPacket({});setValues({});setQuery('');invalidate();title.current?.focus()}}>Yes, clear everything</button><button onClick={()=>setReset(false)}>Keep entries</button></div>
       :<button onClick={()=>setReset(true)}>Clear all entries</button>}
     </div>
     <div className="qd-pair">
       <section>
         <h2 tabIndex={-1} ref={title}>{tool.title}</h2><p>{tool.hint}</p>
+        {reference&&<aside className="qd-reference">
+          <strong>From the previous tool</strong>
+          <pre>{reference}</pre>
+          <p className="qd-fine">For reference only. Not included in the result. Cleared when you switch tools.</p>
+          <button onClick={()=>{setReference('');title.current?.focus()}}>Dismiss reference</button>
+        </aside>}
         <form method="dialog" key={tool.id} autoComplete="off" onSubmit={e=>{
           e.preventDefault()
           invalidate()
@@ -97,13 +105,13 @@ export default function QuickDesk(){
           </button>
           <h3>Continue with this work</h3>
           <div className="qd-links">
-            {steps(tool.id,values).map(({to,copy,note})=>{
+            {steps(tool.id,values,result).map(({to,copy,note,reference:context})=>{
               const target=tools.find(t=>t.id===to)!
               const replace=copy&&Object.keys(copy).some(k=>values[k]&&values[k]!==copy[k])
-              return <button key={to} onClick={()=>{
-                if(replace&&!window.confirm('Replace the existing entry in '+target.title+'? This also updates tools sharing that field.'))return
+              return <button key={to+":"+(note||"")} onClick={()=>{
+                if(replace&&!window.confirm('Replace the matching entries in '+target.title+'? This also updates tools sharing those fields.'))return
                 if(copy)update(copy)
-                change(target,true)
+                change(target,true,context)
               }}>{target.title}{note?' — '+note:''}</button>
             })}
           </div>
