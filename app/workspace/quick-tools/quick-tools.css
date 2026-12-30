@@ -29,3 +29,8 @@
 .quickdesk [role=alert]{color:#8a2c18}
 .quickdesk h2{scroll-margin-top:100px}
 @media(max-width:760px){.quickdesk .qd-pair{grid-template-columns:minmax(0,1fr)}.quickdesk .qd-switch{gap:10px}.quickdesk .qd-switch label{flex-basis:100%}.quickdesk .qd-action{gap:6px}.quickdesk .qd-top{font-size:13px}.quickdesk .qd-links button{flex-grow:1}}
+
+.quickdesk .qd-packet{margin-top:22px}
+.quickdesk .qd-packet summary{cursor:pointer;font-weight:650;padding:12px 0}
+.quickdesk .qd-paper>button,.quickdesk .qd-packet>button{margin:8px 8px 0 0}
+.quickdesk button:disabled{cursor:default;background:#edf4e6}

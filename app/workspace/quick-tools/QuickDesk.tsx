@@ -1,6 +1,9 @@
 'use client'
 
 import {useRef,useState} from 'react'
+import {useRouter} from 'next/navigation'
+import {useDraftTransfer} from '../DraftTransfer'
+import {draftLines,steps} from './flow'
 import {client} from './client'
 import {moneyTools} from './moneyTools'
 import {schedule} from './schedule'
@@ -15,6 +18,9 @@ const tools=groups.flatMap(([,items])=>items)
 const initial=tools.find(t=>t.id===8) || tools[0]
 
 export default function QuickDesk(){
+  const router=useRouter()
+  const transfer=useDraftTransfer()
+  const [packet,setPacket]=useState<Record<number,string>>({})
   const [tool,setTool]=useState(initial)
   const [values,setValues]=useState<Values>({})
   const [query,setQuery]=useState('')
@@ -24,15 +30,22 @@ export default function QuickDesk(){
   const title=useRef<HTMLHeadingElement>(null)
   const resultHeading=useRef<HTMLHeadingElement>(null)
   const matches=tools.filter(t=>(t.title+' '+t.hint).toLowerCase().includes(query.trim().toLowerCase()))
-  function invalidate(){setError('');setResult('');setReset(false)}
+  function update(patch:Values){
+    // Drop every affected result, even if it is not currently visible.
+    setPacket(old=>Object.fromEntries(Object.entries(old).filter(([id])=>
+      !tools.find(t=>t.id===Number(id))!.fields.some(([key])=>key in patch && patch[key]!==values[key])
+    )))
+    setValues(old=>({...old,...patch}))
+  }
+  function invalidate(){transfer.current=null;setError('');setResult('');setReset(false)}
   function change(t:Tool,focus=false){
     invalidate();setTool(t);setQuery('')
     if(focus)requestAnimationFrame(()=>title.current?.focus())
   }
-  function download(){
+  function download(text=tool.title+'\n\n'+result+'\n',file='MFH-worksheet-'+tool.id+'.txt'){
     const a=document.createElement('a')
-    const url=URL.createObjectURL(new Blob([tool.title+'\n\n'+result+'\n'],{type:'text/plain;charset=utf-8'}))
-    a.href=url;a.download='MFH-worksheet-'+tool.id+'.txt'
+    const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}))
+    a.href=url;a.download=file
     a.click()
     setTimeout(()=>URL.revokeObjectURL(url),30000)
   }
@@ -44,7 +57,7 @@ export default function QuickDesk(){
         </select>
       </label>
       <a href="#qd-directory">Browse all {tools.length} tools ↓</a>
-      {reset?<div className="qd-action"><button onClick={()=>{setValues({});setQuery('');invalidate();title.current?.focus()}}>Yes, clear everything</button><button onClick={()=>setReset(false)}>Keep entries</button></div>
+      {reset?<div className="qd-action"><button onClick={()=>{setPacket({});setValues({});setQuery('');invalidate();title.current?.focus()}}>Yes, clear everything</button><button onClick={()=>setReset(false)}>Keep entries</button></div>
       :<button onClick={()=>setReset(true)}>Clear all entries</button>}
     </div>
     <div className="qd-pair">
@@ -62,7 +75,7 @@ export default function QuickDesk(){
             const props={name:key,required:true,placeholder:hint,value:values[key]??'',autoComplete:'off',
               onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>{
                 const value=e.currentTarget.value
-                invalidate();setValues(old=>({...old,[key]:value}))
+                invalidate();update({[key]:value})
               }}
             return <label key={key}>{label}
               {kind==='lines'?<textarea rows={3} maxLength={1600} {...props}/>:
@@ -78,11 +91,44 @@ export default function QuickDesk(){
       <section className="qd-paper">
         <span>WORKSHEET</span>
         <h2 tabIndex={-1} ref={resultHeading}>{result?'Your result':'Ready when you are'}</h2>
-        {result?<><pre id="qd-result">{result}</pre><button onClick={download}>Download text file</button>
-          <p className="qd-fine">Check the details before using this result. Editing a field clears this output.</p></>:
+        {result?<><pre id="qd-result">{result}</pre><button onClick={()=>download()}>Download text file</button>
+          <button disabled={!!packet[tool.id]} onClick={()=>setPacket(old=>({...old,[tool.id]:result}))}>
+            {packet[tool.id]?'Added to project packet':'Add to project packet'}
+          </button>
+          <h3>Continue with this work</h3>
+          <div className="qd-links">
+            {steps(tool.id,values).map(({to,copy,note})=>{
+              const target=tools.find(t=>t.id===to)!
+              const replace=copy&&Object.keys(copy).some(k=>values[k]&&values[k]!==copy[k])
+              return <button key={to} onClick={()=>{
+                if(replace&&!window.confirm('Replace the existing entry in '+target.title+'? This also updates tools sharing that field.'))return
+                if(copy)update(copy)
+                change(target,true)
+              }}>{target.title}{note?' — '+note:''}</button>
+            })}
+          </div>
+          {tool.id===11&&<>
+            <p className="qd-fine">Signed in? Review the project label, price and any tax as fixed USD lines in Invoices. Download your work first. Other worksheet entries will be lost when you leave.</p>
+            <button className="qd-primary" onClick={()=>{
+              transfer.current={lines:draftLines(values),expires:Date.now()+60000}
+              router.push('/workspace/invoices')
+            }}>Review in invoice editor</button>
+          </>}</>:
           <p>Fill in the fields and choose Get result. You can then download a text file.</p>}
       </section>
     </div>
+    {Object.keys(packet).length>0&&<section className="qd-packet">
+      <h2>Project packet</h2>
+      <p>For your own review. Changing a field removes results that use it. Clear all entries before starting another project.</p>
+      {tools.filter(t=>packet[t.id]).map(t=><details key={t.id}>
+        <summary>{t.title}</summary>
+        <pre>{packet[t.id]}</pre>
+        <button onClick={()=>setPacket(old=>{
+          const rest={...old};delete rest[t.id];return rest
+        })}>Remove {t.title}</button>
+      </details>)}
+      <button onClick={()=>download(tools.filter(t=>packet[t.id]).map(t=>t.title+'\n\n'+packet[t.id]).join('\n\n---\n\n'),'MFH-project-packet.txt')}>Download project packet ({Object.keys(packet).length})</button>
+    </section>}
     <section id="qd-directory">
       <h2>All quick tools</h2>
       <label>Search tools<input type="search" placeholder="Try invoice or meeting" value={query} onChange={e=>setQuery(e.target.value)}/></label>

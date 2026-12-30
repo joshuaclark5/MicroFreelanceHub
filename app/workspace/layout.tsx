@@ -1,3 +1,4 @@
+import DraftTransfer from './DraftTransfer';
 import type { Metadata } from 'next';
 
 // Workspace tools are account-specific and should not appear in search results.
@@ -15,5 +16,5 @@ export default function WorkspaceLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <DraftTransfer>{children}</DraftTransfer>;
 }

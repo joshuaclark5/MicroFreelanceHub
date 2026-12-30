@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { useDraftTransfer } from '../DraftTransfer';
 import { currencies, documentInput, InvoiceDocument, totalMinor } from '../../lib/workspaceInvoices';
 import WorkspaceNav from '../../components/WorkspaceNav';
 import '../../components/workspace-editorial.css';
@@ -9,6 +10,13 @@ type Schedule={id:string;version:number;frequency:string;anchor:string;paused:bo
 type Ref={id:string;name:string;client_id?:string};
 const fresh=():InvoiceDocument=>({clientId:'',projectId:null,seller:'',currency:'USD',issueDate:new Date().toISOString().slice(0,10),dueDate:new Date().toISOString().slice(0,10),memo:'',lines:[{description:'',quantity:1,unitMinor:0}]});
 export default function Invoices(){
+ const transfer=useDraftTransfer();
+ const [offer,setOffer]=useState<InvoiceDocument['lines']|null>(null);
+ useEffect(()=>{
+   const item=transfer.current;
+   transfer.current=null;
+   if(item && item.expires>Date.now())setOffer(item.lines);
+ },[transfer]);
  const [actor,setActor]=useState(''),baseline=useRef(''),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true);
  const [doc,setDoc]=useState<InvoiceDocument>(()=>({...fresh(),issueDate:'',dueDate:''})),[editing,setEditing]=useState<Invoice|null>(null),[review,setReview]=useState<Invoice|null>(null),[checked,setChecked]=useState(false);
  const [invoices,setInvoices]=useState<Invoice[]>([]),[schedules,setSchedules]=useState<Schedule[]>([]),[clients,setClients]=useState<Ref[]>([]),[projects,setProjects]=useState<Ref[]>([]),[balances,setBalances]=useState<{currency:string;balance_minor:number}[]>([]),[entries,setEntries]=useState<{id:string;currency:string;amount_minor:number;reason:string}[]>([]),[audit,setAudit]=useState<{id:string;invoice_id:string;action:string;reason:string}[]>([]);
@@ -16,7 +24,7 @@ export default function Invoices(){
  const [rates,setRates]=useState<string[]>(['0.00']);
  const pending=useRef<{key:string;body:Record<string,unknown>}|null>(null);
  const [accountBlocked,setAccountBlocked]=useState(false),accountEpoch=useRef(0),loadEpoch=useRef(0);
- function fenceAccount(){accountEpoch.current++;loadEpoch.current++;setLoading(false);setAccountBlocked(true);setActor('');setInvoices([]);setSchedules([]);setClients([]);setProjects([]);setBalances([]);setEntries([]);setAudit([]);setEditing(null);setReview(null);setChecked(false);setDoc(fresh());setRates(['0.00']);setFrequency('monthly');setAnchor('');setOccurrences({});setVoidReason('');setAllowCurrency('USD');setAmount('');setReason('');setNotice('');}
+ function fenceAccount(){setOffer(null);accountEpoch.current++;loadEpoch.current++;setLoading(false);setAccountBlocked(true);setActor('');setInvoices([]);setSchedules([]);setClients([]);setProjects([]);setBalances([]);setEntries([]);setAudit([]);setEditing(null);setReview(null);setChecked(false);setDoc(fresh());setRates(['0.00']);setFrequency('monthly');setAnchor('');setOccurrences({});setVoidReason('');setAllowCurrency('USD');setAmount('');setReason('');setNotice('');}
  async function load(){const requestEpoch=++loadEpoch.current;setLoading(true);setError('');try{
  const kinds=['invoices','schedules','clients','projects','allowances','entries','audit'];const output:unknown[][]=[];let observed='';
  for(const kind of kinds){const rows:unknown[]=[];let after='';do{const r=await fetch('/api/workspace-invoices?kind='+kind+(after?'&after='+after:''),{cache:'no-store'});if(requestEpoch!==loadEpoch.current)return false;if(r.status===401||r.status===403){fenceAccount();setError('Sign in to the original account and refresh to continue.');return false;}const b=await r.json();if(requestEpoch!==loadEpoch.current)return false;if(!r.ok)throw Error(b.error);if((observed&&observed!==b.actorId)||(baseline.current&&baseline.current!==b.actorId)){fenceAccount();setError('Account changed. Return to the original account and refresh to continue.');return false;}observed=b.actorId;rows.push(...b.records);after=b.nextCursor||'';if(rows.length>=1000&&after)throw Error('This view supports up to 1,000 records per section. API pagination remains available; narrow-workspace UI required for larger accounts.');}while(after);output.push(rows);}
@@ -31,12 +39,25 @@ export default function Invoices(){
  function readyDocument(){const next={...doc,lines:doc.lines.map((l,i)=>({...l,unitMinor:parseMajorToMinor(rates[i],doc.currency)}))};documentInput(next);return next;}
  function previewTotal(){try{return money(totalMinor(readyDocument()),doc.currency);}catch{return 'Complete the details to see your total';}}
  const editingClosed=!!editing&&invoices.some(i=>i.id===editing.id&&i.status!=='draft');
- function openDraft(d:InvoiceDocument){setDoc(d);setRates(d.lines.map(l=>minorToMajor(l.unitMinor,d.currency)));}
+ function openDraft(d:InvoiceDocument){setOffer(null);setDoc(d);setRates(d.lines.map(l=>minorToMajor(l.unitMinor,d.currency)));}
  if(accountBlocked)return <div className="editorial-shell"><WorkspaceNav active="invoices"/><main className="editorial-main"><h1>Verify your invoice account</h1><p role="alert">{error}</p><p>For privacy, invoice details and the form have been cleared. Return to the original account and refresh to continue.</p>{pending.current&&<p>An unconfirmed operation is retained in memory on this page. Its details are hidden. After verifying the original account, retry the same operation; do not create a replacement.</p>}<button disabled={busy||loading} onClick={()=>void load()}>{loading?'Checking account…':'Refresh records'}</button></main></div>;
  return <div className="editorial-shell"><WorkspaceNav active="invoices"/><div className="editorial-main"><header className="editorial-header"><div><p className="editorial-eyebrow">YOUR WORKSPACE / INVOICES</p><h1>Good work.<br/><em>Clear invoices.</em></h1><p>Bring the details together, review your draft, then create a numbered invoice record.</p></div><a className="primary-action" href="#invoice-draft">Create a draft ↗︎</a></header><p className="quiet-note">Nothing is sent or charged. These records do not collect payment or calculate tax and discounts.</p>
  <p role="alert" className="text-red-800 break-words">{error}</p><p role="status">{loading?'Loading saved invoice records…':notice}</p><button disabled={busy} onClick={()=>void load()}>Refresh records (preserves form)</button>
  {pending.current&&<button className="border rounded p-3" disabled={busy||!actor} onClick={()=>{if(pending.current){const {operationId,expectedActorId,...values}=pending.current.body;void mutate(values);}}}>Retry same operation</button>}
  {pending.current&&<p role="status">This save is unconfirmed. Editing is locked until you retry the same operation.</p>}
+ {offer&&actor&&!loading&&!editing&&!busy&&!pending.current&&
+ <section className="rounded border p-4 space-y-2" aria-label="Quick tools estimate">
+   <h2 className="text-xl">Review your estimate</h2>
+   {offer.map((line,i)=><p key={i} className="break-words">{line.description} — {money(line.unitMinor,'USD')}</p>)}
+   <p>Choose the client and project yourself. Check the prices and dates before saving. Tax is a fixed line, not recalculated if prices change.</p>
+   {doc.currency==='USD'&&doc.lines.length===1&&!doc.lines[0].description&&doc.lines[0].quantity===1&&rates[0]==='0.00'
+     ? <button className="primary-action" type="button" onClick={()=>{
+       openDraft({...doc,lines:offer});setOffer(null);setNotice('Estimate applied. This draft has not been saved.');
+       document.querySelector<HTMLSelectElement>('#invoice-draft select')?.focus();
+     }}>Use these lines in new draft</button>
+     : <p>Only an empty USD line can receive this estimate. Your work has not been replaced.</p>}
+   <button type="button" className="p-3" onClick={()=>setOffer(null)}>Discard estimate</button>
+ </section>}
  <fieldset id="invoice-draft" disabled={busy||!actor||editingClosed||!!pending.current} className="editorial-form-grid"><legend>{editingClosed?'Issued invoice - form kept for reference':editing?'Edit draft · version '+editing.version:'New invoice draft'}</legend><h2 className="form-section-title">01 / Client &amp; details</h2>
  <label className="block">Client<select aria-label="Client" className="block w-full border p-2" value={doc.clientId} onChange={e=>setDoc({...doc,clientId:e.target.value,projectId:null})}><option value="">Choose client</option>{clients.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
  <label className="block">Project (optional)<select aria-label="Project (optional)" className="block w-full border p-2" value={doc.projectId||''} onChange={e=>field('projectId',e.target.value||null)}><option value="">No project</option>{projects.filter(p=>p.client_id===doc.clientId).map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
