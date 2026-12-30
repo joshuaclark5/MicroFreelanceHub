@@ -1,0 +1,31 @@
+.quickdesk{--pine:#163d35;--line:#cedbd2;width:min(1110px,100%);margin:0 auto;padding:24px clamp(16px,4vw,44px) 60px;color:var(--pine);line-height:1.55;overflow-wrap:anywhere}
+.quickdesk .qd-top,.quickdesk .qd-switch,.quickdesk .qd-action{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.quickdesk .qd-top{border-bottom:1px solid var(--line);padding-bottom:18px;font-size:14px}
+.quickdesk header{margin:30px 0 22px;max-width:760px}
+.quickdesk h1,.quickdesk h2{font:normal clamp(36px,5vw,60px)/1.13 Georgia,serif;letter-spacing:-.03em;margin:6px 0 12px}
+.quickdesk h2{font-size:clamp(26px,3vw,34px)}
+.quickdesk h3{font-size:18px;font-weight:650;margin:24px 0 10px}
+.quickdesk p{margin:.65em 0}
+.quickdesk .qd-fine{font-size:14px;color:#3c5d52}
+.quickdesk span{font-weight:700;color:#386458;font-size:12px;letter-spacing:.12em}
+.quickdesk a{color:#164739;text-underline-offset:4px;text-decoration:underline;font-weight:650}
+.quickdesk label{display:block;min-width:0;font-size:14px;font-weight:650;margin:16px 0}
+.quickdesk input,.quickdesk select,.quickdesk textarea,.quickdesk button{border:1px solid #879e91;border-radius:9px;padding:11px 13px;min-height:46px;max-width:100%;background:white;color:var(--pine);font:inherit}
+.quickdesk input,.quickdesk select,.quickdesk textarea{display:block;margin-top:5px;font-size:16px;width:100%;min-width:0;font-weight:400}
+.quickdesk button{cursor:pointer;font-weight:650;font-size:14px}
+.quickdesk button:hover{background:#e5efde}
+.quickdesk :focus-visible{outline:3px solid #ad500a;outline-offset:3px}
+.quickdesk .qd-primary,.quickdesk [aria-pressed=true]{color:white;background:var(--pine);border-color:var(--pine)}
+.quickdesk .qd-primary:hover,.quickdesk [aria-pressed=true]:hover{background:#29594a}
+.quickdesk .qd-switch{align-items:end;padding-bottom:20px}
+.quickdesk .qd-switch label{margin:0;flex:1 1 300px}
+.quickdesk .qd-switch a{padding:11px 0;font-size:14px}
+.quickdesk .qd-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.quickdesk section{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);background:white;min-width:0}
+.quickdesk .qd-paper{background:#edf4e6}
+.quickdesk pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:18px 0;padding:16px 0;border-block:1px solid #c4d4be}
+.quickdesk #qd-directory{margin-top:22px;scroll-margin-top:80px}
+.quickdesk .qd-links{display:flex;flex-wrap:wrap;gap:8px}
+.quickdesk [role=alert]{color:#8a2c18}
+.quickdesk h2{scroll-margin-top:100px}
+@media(max-width:760px){.quickdesk .qd-pair{grid-template-columns:minmax(0,1fr)}.quickdesk .qd-switch{gap:10px}.quickdesk .qd-switch label{flex-basis:100%}.quickdesk .qd-action{gap:6px}.quickdesk .qd-top{font-size:13px}.quickdesk .qd-links button{flex-grow:1}}
