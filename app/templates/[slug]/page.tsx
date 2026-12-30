@@ -1,3 +1,4 @@
+import { CABINET_TEMPLATE_SLUG, cabinetTemplateEditorial } from '../../lib/cabinetTemplateEditorial';
 import { SEPTIC_TEMPLATE_SLUG, septicTemplateEditorial } from '../../lib/septicTemplateEditorial';
 import DesignerAgreementChoice from '../../components/DesignerAgreementChoice';
 import Brand from '../../components/Brand';
@@ -114,7 +115,9 @@ export default async function TemplatePage({ params }: { params: { slug: string 
   if (!result) return notFound();
 
   const isSepticEditorial = params.slug === SEPTIC_TEMPLATE_SLUG;
-  const doc = isSepticEditorial ? { ...result.doc, ...septicTemplateEditorial } : result.doc;
+  const isCabinetEditorial = params.slug === CABINET_TEMPLATE_SLUG;
+  const isReviewedEditorial = isSepticEditorial || isCabinetEditorial;
+  const doc = isSepticEditorial ? { ...result.doc, ...septicTemplateEditorial } : isCabinetEditorial ? { ...result.doc, ...cabinetTemplateEditorial } : result.doc;
 
   if (doc.document_type === 'Comparison') {
       redirect(`/alternatives/${params.slug}`);
@@ -328,7 +331,7 @@ export default async function TemplatePage({ params }: { params: { slug: string 
               
               <div className="d4-paper-caption"><span>Document preview</span><span>Template / Edit before sharing</span></div>
               {/* The Document Area - SCROLL LOCKED (overflow-hidden) */}
-              <div tabIndex={0} role={isSepticEditorial ? "region" : undefined} aria-label="Template preview" className="p-6 md:p-10 text-sm leading-7 overflow-auto min-h-0 flex-1 max-w-none text-gray-700 whitespace-pre-wrap relative">
+              <div tabIndex={0} role={isReviewedEditorial ? "region" : undefined} aria-label="Template preview" className="p-6 md:p-10 text-sm leading-7 overflow-auto min-h-0 flex-1 max-w-none text-gray-700 whitespace-pre-wrap relative">
                  
                  {/* 🚀 FIXED: Professional Header without liability */}
                  <div className="text-center mb-8 border-b-2 border-slate-800 pb-6">
@@ -416,7 +419,7 @@ export default async function TemplatePage({ params }: { params: { slug: string 
               <p className="text-slate-300 leading-relaxed mb-6">
                 Start with this template, add the project scope and deposit amount, then send one link your client can review, sign, and pay through Stripe.
               </p>
-              {isSepticEditorial ? (
+              {isReviewedEditorial ? (
                 <Link href={ctaHref} className={`inline-flex w-full sm:w-auto justify-center font-bold px-6 py-3 rounded-xl text-white shadow-lg ${themeColors}`}>
                   {primaryCta}
                 </Link>
@@ -428,7 +431,7 @@ export default async function TemplatePage({ params }: { params: { slug: string 
             </div>
 
             <div className="bg-white text-slate-900 rounded-2xl p-5 shadow-lg border border-white/10">
-              {isSepticEditorial && <p className="mb-3 text-sm text-slate-600">Fictional workflow amounts — not a quote or deposit recommendation.</p>}
+              {isReviewedEditorial && <p className="mb-3 text-sm text-slate-600">Fictional workflow amounts — not a quote or deposit recommendation.</p>}
               <div className="space-y-3">
                 <label className="block">
                   <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Scope of work</span>
@@ -500,7 +503,7 @@ export default async function TemplatePage({ params }: { params: { slug: string 
           <section className="mb-12 bg-slate-900 text-white rounded-2xl p-8 shadow-lg">
             <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
                <Shield className="w-6 h-6 text-emerald-400" />
-               {isSepticEditorial ? 'Hypothetical change-scope example' : 'Real-world scenario'}
+               {isReviewedEditorial ? 'Hypothetical change-scope example' : 'Real-world scenario'}
             </h2>
             <p className="text-slate-300 leading-relaxed text-lg">
               {softenLegalClaims(doc.real_world_scenario)}
@@ -510,7 +513,7 @@ export default async function TemplatePage({ params }: { params: { slug: string 
         
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 mb-12">
           <h3 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-            <span className={textColors}>{isEmail ? '📬' : isInvoice ? '💸' : isProposal ? '📈' : '🛡️'}</span> {isSepticEditorial ? 'What to review and include in your draft:' : <>What this {docType.toLowerCase()} covers:</>}
+            <span className={textColors}>{isEmail ? '📬' : isInvoice ? '💸' : isProposal ? '📈' : '🛡️'}</span> {isReviewedEditorial ? 'What to review and include in your draft:' : <>What this {docType.toLowerCase()} covers:</>}
           </h3>
           <ul className="space-y-4">
              {listItems.map((item: string, i: number) => (
@@ -546,6 +549,17 @@ export default async function TemplatePage({ params }: { params: { slug: string 
           <p className="mt-2 text-sm text-slate-600">Permit and record-drawing information: <a className="underline" href="https://www.epa.gov/septic/frequent-questions-septic-systems">EPA: Frequent Questions on Septic Systems</a>, reviewed December 29, 2026. Local requirements control; the worksheet and examples are editorial planning aids, not engineering instructions or jurisdiction-specific terms.</p>
           <Link className="mt-5 inline-block font-semibold text-blue-700 underline" href={ctaHref}>Customize the septic installation draft</Link>
           <p className="mt-2 text-sm text-slate-600">Transfer the confirmed details into the editor and review the resulting draft before saving or sharing. This page does not change an existing agreement.</p>
+        </section>}
+
+
+        {isCabinetEditorial && <section className="mb-12 rounded-xl border border-slate-200 p-6" aria-label="Cabinet selection and scope worksheet">
+          <h2 className="text-xl font-bold text-slate-900">Copy this cabinet decision record</h2>
+          <p className="mt-3 text-slate-700">Cabinet or room / drawing revision / material and finish reference / hardware reference / included work / pending decision / responsible person / review date. Keep one line per item and leave unknowns visibly pending.</p>
+          <p className="mt-3 text-slate-700">Hypothetical entry: bathroom vanity / V2 / oak sample F1, finish pending / slide H2 / fabrication and delivery, installation excluded / confirm plumbing position / customer to coordinate with plumber / review before fabrication.</p>
+          <h3 className="mt-5 font-semibold">Source and limits</h3>
+          <p className="mt-2 text-sm text-slate-600">Drawing and sample coordination reference: <a className="underline" href="https://awinet.org/standards/submittals/1-0-2-0-submittals/">AWI 100 — Submittals, purpose and scope</a>, reviewed December 30, 2026. The worksheet is our planning aid, not an AWI form, technical specification or certification. Confirm project requirements separately.</p>
+          <Link className="mt-5 inline-block font-semibold text-blue-700 underline" href={ctaHref}>Customize the cabinet project draft</Link>
+          <p className="mt-2 text-sm text-slate-600">Transfer confirmed details into the editor and review the draft before saving or sharing. This page does not modify a saved agreement.</p>
         </section>}
 
         <div className="mt-8 bg-slate-50 border border-slate-200 rounded-xl p-4 flex gap-3 text-left">
