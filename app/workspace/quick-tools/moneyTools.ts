@@ -1,3 +1,4 @@
+import {breakdown} from './flow';
 import { type Tool, money } from './kit';
 
 const cents = (s: string) => Math.round(Number(s) * 100);
@@ -8,7 +9,7 @@ export const moneyTools: Tool[] = [
   {
     id: 11, title: 'Invoice breakdown', hint: 'Calculate a proposed invoice total from a price and tax rate.',
     fields: [['job', 'Project', 'text'], ['amount', 'Project price USD', 'money'], ['moneyToolsTax', 'Tax rate percent', 'percent']],
-    make: v => { const base = cents(v.amount), tax = percent(base, v.moneyToolsTax); return `Invoice estimate for ${v.job.trim()}\nPrice: ${usd(base)}\nTax at ${v.moneyToolsTax}%: ${usd(tax)}\nTotal: ${usd(base + tax)}\nTax is calculated on the full entered price.`; },
+    make: v => { const {base,tax} = breakdown(v); return `Invoice estimate for ${v.job.trim()}\nPrice: ${usd(base)}\nTax at ${v.moneyToolsTax}%: ${usd(tax)}\nTotal: ${usd(base + tax)}\nTax is calculated on the full entered price.`; },
   },
   {
     id: 12, title: 'Deposit split', hint: 'Split a proposed project price into deposit and remainder.',

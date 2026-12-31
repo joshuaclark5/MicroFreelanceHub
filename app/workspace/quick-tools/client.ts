@@ -1,3 +1,4 @@
+import {servicePrice} from './flow';
 import { type Tool, money } from './kit';
 
 const cents = (s: string) => Math.round(Number(s) * 100);
@@ -24,7 +25,7 @@ export const client: Tool[] = [
   ], make: v => `Progress update: ${v.job}\nCompleted: ${v.clientDone}\nRemaining: ${v.clientRemaining}\nTarget date: ${v.date}` },
   { id: 7, title: 'Service pricing', hint: 'Calculate labor and expenses for a service estimate.', fields: [
     ['job', 'Project', 'text'], ['hours', 'Hours', 'decimal'], ['rate', 'Hourly rate USD', 'money'], ['costs', 'Expenses USD', 'money'],
-  ], make: v => { const labor = Math.round(cents(v.hours) * cents(v.rate) / 100); return `Service estimate: ${v.job}\nLabor: ${v.hours} hours × ${money(Number(v.rate))} = ${dollars(labor)}\nExpenses: ${money(Number(v.costs))}\nEstimated total: ${dollars(labor + cents(v.costs))}`; } },
+  ], make: v => { const {labor,total} = servicePrice(v); return `Service estimate: ${v.job}\nLabor: ${v.hours} hours × ${money(Number(v.rate))} = ${dollars(labor)}\nExpenses: ${money(Number(v.costs))}\nEstimated total: ${dollars(total)}`; } },
   { id: 8, title: 'Proposal outline', hint: 'Prepare a concise scope, price and target outline.', fields: [
     ['business', 'Business', 'text'], ['job', 'Project', 'text'], ['scope', 'Work description', 'lines'], ['amount', 'Project price USD', 'money'], ['date', 'Target date', 'date'],
   ], make: v => `Proposal outline from ${v.business}\nProject: ${v.job}\nProposed work: ${v.scope}\nProposed price: ${money(Number(v.amount))}\nTarget date: ${v.date}` },
