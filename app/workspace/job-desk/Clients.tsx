@@ -22,7 +22,7 @@ export default function Clients(p: Props) {
       if (!label.trim() || label.trim().length > 160) throw new Error('Enter a name of 1–160 characters.');
       if (job.rows.length >= 250) throw new Error('This job has reached 250 entries.');
       const cents = kind === 'service' || kind === 'change' ? amount(value) : 0;
-      add(row(kind, label.trim(), { cents, owner: owner.trim(), date, done:false }));
+      if(!add(row(kind, label.trim(), { cents, owner: owner.trim(), date, done:false })))return;
       setLabel(''); setValue(''); setOwner(''); setDate(''); setError('');
     } catch (err) { setError(err instanceof Error ? err.message : 'Unable to add entry.'); }
   };
@@ -40,10 +40,10 @@ export default function Clients(p: Props) {
   if (section === 8) return <><h3>Proposal builder</h3>
     <form method="dialog" autoComplete="off" onSubmit={e=>{
       e.preventDefault()
-      try{const n=amount(price);patch({price:n});setPrice((n/100).toFixed(2));setError('')}catch(err){setError((err as Error).message)}
+      try{const n=amount(price);if(!patch({price:n}))return;p.pending(false);setPrice((n/100).toFixed(2));setError('')}catch(err){setError((err as Error).message)}
     }}>
-      <label>Base price (USD)<input required inputMode="decimal" value={price} onChange={e=>setPrice(e.target.value)}/></label>
-      {servicePrice>0&&<button type="button" onClick={()=>setPrice((servicePrice/100).toFixed(2))}>Use catalog sum {money(servicePrice)}</button>}
+      <label>Base price (USD)<input required inputMode="decimal" value={price} onChange={e=>{setPrice(e.target.value);p.pending(e.target.value!==(job.price/100).toFixed(2))}}/></label>
+      {servicePrice>0&&<button type="button" onClick={()=>{setPrice((servicePrice/100).toFixed(2));p.pending(servicePrice!==job.price)}}>Use catalog sum {money(servicePrice)}</button>}
       <button>Apply price</button>
       {priceChanged&&<p>Apply your price to update the job and export.</p>}
       {error&&<p role="alert">{error}</p>}

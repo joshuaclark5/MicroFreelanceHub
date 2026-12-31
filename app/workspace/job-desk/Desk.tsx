@@ -27,6 +27,7 @@ export default function JobDesk(){
   const [notice,say]=useState('')
   const [busy,reading]=useState(false)
   const [dirty,mark]=useState(false)
+  const [unapplied,pending]=useState(false)
   const [previous,remember]=useState<Desk|null>(null)
   const [creating,create]=useState(false)
   const heading=useRef<HTMLHeadingElement>(null)
@@ -34,12 +35,13 @@ export default function JobDesk(){
   const {jobs,business}=desk
   const job=jobs.find(j=>j.id===selected)||jobs[0]
   useEffect(()=>{
-    if(!dirty)return
+    if(!dirty&&!unapplied)return
     const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=''}
     window.addEventListener('beforeunload',warn)
     return ()=>window.removeEventListener('beforeunload',warn)
-  },[dirty])
+  },[dirty,unapplied])
   function open(id:string,n:number){
+    if(unapplied){fail('Apply or discard your edits before switching views.');return}
     select(id);setSection(n);create(false);fail('');say('')
     requestAnimationFrame(()=>heading.current?.focus())
   }
@@ -53,11 +55,12 @@ export default function JobDesk(){
   }
   function patch(fields:Partial<Omit<Job,'id'>>){
     const d=current.current
-    apply({...d,jobs:d.jobs.map(j=>j.id===job.id?{...j,...fields}:j)})
+    return apply({...d,jobs:d.jobs.map(j=>j.id===job.id?{...j,...fields}:j)})
   }
   function save(){
+    if(unapplied)return
     download('MFH-job-desk.json',JSON.stringify(desk))
-    say('Download requested. Check your file before leaving this tab.');mark(false)
+    say('Download requested. Check your file before leaving this tab.')
   }
   async function restore(file:File){
     const old=current.current
@@ -74,13 +77,13 @@ export default function JobDesk(){
     }catch(e){fail(e instanceof SyntaxError?'That is not a valid Job desk file.':(e as Error).message)}
     finally{reading(false)}
   }
-  const props:Props={job,jobs,business,section,patch,go,open,
+  const props:Props={job,jobs,business,section,patch,go,open,pending,
     add:(...items)=>patch({rows:[...job.rows,...items]}),
     edit:(id,fields)=>patch({rows:job.rows.map(r=>r.id===id?{...r,...fields,id}:r)}),
     remove:id=>patch({rows:job.rows.filter(r=>r.id!==id)})}
   const files=<div className="jd-line">
-    {!!job&&<button type="button" onClick={save}>Download all jobs</button>}
-    <label>Open Job desk file<input type="file" accept=".json" disabled={busy} onChange={e=>{
+    {!!job&&<button type="button" disabled={unapplied||creating} onClick={save}>Download all jobs</button>}
+    <label>Open Job desk file<input type="file" accept=".json" disabled={busy||unapplied||creating} onChange={e=>{
       const file=e.target.files?.[0];e.target.value='';if(file)void restore(file)
     }}/></label>
   </div>
@@ -91,9 +94,9 @@ export default function JobDesk(){
       <p className="jd-muted">Apply edits before changing views. Download all jobs before leaving. Files are plain text; keep them private.</p>
     </header>
     <div className="jd-bar">
-    {job&&<><label>Current job<select value={job.id} onChange={e=>open(e.target.value,1)}>{jobs.map((j,i)=><option key={j.id} value={j.id}>{i+1}. {j.title} · {j.client||j.stage}</option>)}</select></label>
-      <button onClick={()=>create(!creating)}>{creating?'Cancel new job':'New job'}</button>
-      <button disabled={!previous||busy} onClick={()=>{
+    {job&&<><label>Current job<select disabled={busy||unapplied||creating} value={job.id} onChange={e=>open(e.target.value,1)}>{jobs.map((j,i)=><option key={j.id} value={j.id}>{i+1}. {j.title} · {j.client||j.stage}</option>)}</select></label>
+      <button disabled={busy||unapplied} onClick={()=>create(!creating)}>{creating?'Cancel new job':'New job'}</button>
+      <button disabled={!previous||busy||unapplied||creating} onClick={()=>{
         if(!previous)return
         current.current=previous;setDesk(previous);remember(null);mark(true);bump(v=>v+1)
         open(previous.jobs.find(j=>j.id===selected)?.id||previous.jobs[0]?.id||'',1);say('Last change undone.')
@@ -101,6 +104,8 @@ export default function JobDesk(){
     {files}
     </div>
     <div role="status" className="jd-muted">{busy?'Reading file…':notice}</div>{error&&<p role="alert">{error}</p>}
+    {unapplied&&<div className="jd-pending"><p>Apply your edits before switching views or downloading jobs.</p>
+      <button onClick={()=>{pending(false);fail('');bump(v=>v+1)}}>Discard pending edits</button></div>}
     {(!job||creating)&&<section><h2>Start a job</h2>
       <form method="dialog" autoComplete="off" onSubmit={e=>{
         e.preventDefault()
@@ -110,17 +115,17 @@ export default function JobDesk(){
       }}><label>Job name<input name="title" required maxLength={160} placeholder="Studio refresh"/></label>
       <label>Client label (optional)<input name="client" maxLength={160} placeholder="North studio"/></label>
       <button className="jd-primary" disabled={busy}>Start job</button></form></section>}
-    {job&&!creating&&<>
+    {job&&!creating&&<fieldset disabled={busy}>
       <div className="jd-summary"><div><strong>{job.title}</strong><p>{job.client||'No client label'} · {job.stage}</p></div>
         <div><strong>{money(total(job))}</strong><p>Project price</p></div>
         <div><strong>{job.rows.filter(r=>r.kind==='task'&&!r.done).length}</strong><p>Open tasks</p></div></div>
       <div className="jd-layout">
         <nav aria-label="Job tools">
-          <label>Choose a view<select id="jd-view" value={section} onChange={e=>go(+e.target.value)}>
+          <label>Choose a view<select id="jd-view" disabled={unapplied||busy} value={section} onChange={e=>go(+e.target.value)}>
             {groups.map(([name,a,b])=><optgroup key={name} label={name}>{areas.slice(a-1,b).map((x,i)=><option value={i+a} key={x}>{x}</option>)}</optgroup>)}
           </select></label>
           <div className="jd-menu">{groups.map(([name,a,b])=><details key={name} open={section>=a&&section<=b}><summary>{name}</summary>
-          {areas.slice(a-1,b).map((x,i)=><button key={x} aria-current={section===i+a?'page':undefined} onClick={()=>go(i+a)}>{x}</button>)}</details>)}</div>
+          {areas.slice(a-1,b).map((x,i)=><button disabled={unapplied||busy} key={x} aria-current={section===i+a?'page':undefined} onClick={()=>go(i+a)}>{x}</button>)}</details>)}</div>
         </nav>
         <section key={job.id+'-'+section+'-'+version} aria-labelledby="jd-heading">
           <h2 id="jd-heading" tabIndex={-1} ref={heading}>{areas[section-1]}</h2>
@@ -128,20 +133,20 @@ export default function JobDesk(){
           {section===1?<Overview {...props}/>:section<=10?<Clients {...props}/>:section<=18?<Finance {...props}/>:section<=25?<Schedule {...props}/>:section===34?<><p>Reopen a private Job desk JSON file using the file control above. The last change, including a file replacement, can be undone once in this tab.</p>
           <button onClick={()=>{if(window.confirm('Clear all jobs, the business profile and undo history from this tab?')){
             setDesk(empty);current.current=empty;remember(null);mark(false);open('',1);say('Desk cleared.')
-          }}}>Clear this desk</button></>:<Operations {...props} brand={name=>apply({...desk,business:name})}/>}
+          }}}>Clear this desk</button></>:<Operations {...props} brand={name=>{if(apply({...desk,business:name}))pending(false)}}/>}
         </section>
       </div>
-    </>}
+    </fieldset>}
   </main>
 }
 
-function Overview({job,patch,go}:Props){
+function Overview({job,patch,go,pending}:Props){
   return <>
     <div className="jd-line">{[4,5,8,11,19,35].map(i=><button key={i} onClick={()=>go(i)}>{areas[i-1]}</button>)}</div>
     <h3>Job details</h3>
-    <form autoComplete="off" method="dialog" onSubmit={e=>{
+    <form autoComplete="off" method="dialog" onChange={()=>pending(true)} onSubmit={e=>{
       e.preventDefault();const f=new FormData(e.currentTarget)
-      patch({title:String(f.get('title')).trim(),client:String(f.get('client')).trim(),due:String(f.get('due')),scope:String(f.get('scope'))})
+      if(patch({title:String(f.get('title')).trim(),client:String(f.get('client')).trim(),due:String(f.get('due')),scope:String(f.get('scope'))}))pending(false)
     }}>
       <label>Job name<input required maxLength={160} name="title" defaultValue={job.title}/></label>
       <label>Client label<input name="client" maxLength={160} defaultValue={job.client}/></label>

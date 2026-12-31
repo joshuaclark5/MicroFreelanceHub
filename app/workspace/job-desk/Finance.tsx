@@ -28,7 +28,7 @@ export default function Finance({job,jobs,business,section,patch,add,edit,remove
  if(items.some(r=>!r.date.startsWith('20')))throw Error('Schedule dates must fall between 2000 and 2099.');
  }
  if(job.rows.length+items.length>250)throw Error('This job has insufficient space for these entries (250 maximum).');
- add(...items);setLabel('');setValue('');setDetail('');setMinutes('0');
+ if(!add(...items))return;setLabel('');setValue('');setDetail('');setMinutes('0');
  }catch(e){setError(e instanceof Error?e.message:'Could not add entry.');}
  }
  const report=()=>[business+' — local job report',...jobs.map(j=>j.title+' | '+j.client+' | '+j.stage+' | Project total '+money(total(j))+' | Costs '+money(costs(j))+' | Difference '+money(total(j)-costs(j)))].join('\n');

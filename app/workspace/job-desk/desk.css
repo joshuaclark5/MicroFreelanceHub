@@ -42,3 +42,5 @@
 .jd :focus-visible{outline:3px solid #ad500a;outline-offset:3px}
 .jd [role=alert]{color:#8c290c;border-left:3px solid currentColor;padding:8px 12px;background:#fff5ee}
 @media(max-width:760px){.jd .jd-layout{grid-template-columns:minmax(0,1fr);gap:5px}.jd .jd-menu{display:none}.jd .jd-summary{padding:16px}.jd .jd-bar>.jd-line{flex-basis:100%}.jd .jd-bar>label{flex-basis:100%}.jd .jd-summary strong{font-size:18px}.jd .jd-line>*{max-width:100%}}
+
+.jd fieldset{min-width:0;border:0;margin:0;padding:0}.jd .jd-pending{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px;background:#fff4dc;color:#503515}

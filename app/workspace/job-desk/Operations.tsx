@@ -1,7 +1,7 @@
 import {useState} from 'react'
 import {download,money,row,stages,total,type Props} from './model'
 
-export default function Operations({job,jobs,business,section,patch,add,edit,remove,go,open,brand}:Props&{brand:(s:string)=>void}){
+export default function Operations({job,jobs,business,section,patch,add,edit,remove,go,open,brand,pending:setPending}:Props&{brand:(s:string)=>void}){
   const [filter,show]=useState('Open')
   const [draft,change]=useState('')
   const rows=job.rows
@@ -93,7 +93,7 @@ export default function Operations({job,jobs,business,section,patch,add,edit,rem
   if(section===33)return <>
     <p>Used for this file’s documents. Does not change your account.</p>
     <form method="dialog" autoComplete="off" onSubmit={e=>{e.preventDefault();brand(String(new FormData(e.currentTarget).get('name')).trim())}}>
-      <label>Business name<input name="name" maxLength={160} defaultValue={business}/></label><button>Apply business name</button>
+      <label>Business name<input name="name" onChange={()=>setPending(true)} maxLength={160} defaultValue={business}/></label><button>Apply business name</button>
     </form><a href="/support" target="_blank" rel="noopener noreferrer">Open support in a new tab</a>
   </>
   const checks:[string,boolean,number][]=[

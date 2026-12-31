@@ -1,6 +1,6 @@
 export type Entry={id:string;kind:string;label:string;detail:string;date:string;time:string;owner:string;minutes:number;cents:number;count:number;done:boolean}
 export type Job={id:string;title:string;client:string;stage:string;scope:string;source:string;due:string;price:number;memo:string;invoiceDate:string;terms:string;rows:Entry[]}
-export type Props={job:Job;jobs:Job[];business:string;section:number;patch:(fields:Partial<Omit<Job,'id'>>)=>void;add:(...items:Entry[])=>void;edit:(id:string,fields:Partial<Entry>)=>void;remove:(id:string)=>void;go:(n:number)=>void;open:(jobId:string,n:number)=>void}
+export type Props={job:Job;jobs:Job[];business:string;section:number;pending:(value:boolean)=>void;patch:(fields:Partial<Omit<Job,'id'>>)=>boolean;add:(...items:Entry[])=>boolean;edit:(id:string,fields:Partial<Entry>)=>void;remove:(id:string)=>void;go:(n:number)=>void;open:(jobId:string,n:number)=>void}
 export type Desk={format:'MFH-Job-Desk-1';business:string;jobs:Job[]}
 export const stages=['Lead','Quoted','Active','Complete','Lost']
 export function row(kind:string,label:string,fields:Partial<Entry>={}):Entry{
