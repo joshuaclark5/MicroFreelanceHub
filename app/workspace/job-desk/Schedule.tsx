@@ -13,13 +13,47 @@ export default function Schedule({job,jobs,section,add,edit,remove,open}:Props) 
   const [minutes,setMinutes]=useState('60'); const [label,setLabel]=useState(''); const [owner,setOwner]=useState('');
   const [weeks,setWeeks]=useState('4'); const [error,setError]=useState(''); const [note,setNote]=useState('');
   const visits=jobs.flatMap(j=>j.rows.filter(r=>r.kind==='visit').map(r=>({j,r})));
-  const conflict=(d:string,t:string,m:number)=>visits.some(({r})=>validDate(r.date)&&validTime(r.time)&&r.minutes>0&&stamp(d,t)<stamp(r.date,r.time)+r.minutes*60000&&stamp(r.date,r.time)<stamp(d,t)+m*60000);
+  const byDay=new Map<string,{start:number;end:number}[]>()
+  for(const {r} of visits){
+    const day=byDay.get(r.date)??[]
+    const start=stamp(r.date,r.time)
+    day.push({start,end:start+r.minutes*60000})
+    byDay.set(r.date,day)
+  }
+  for(const day of byDay.values())day.sort((a,b)=>a.start-b.start)
+  const conflict=(d:string,t:string,m:number)=>{
+    const start=stamp(d,t)
+    return byDay.get(d)?.some(v=>start<v.end && v.start<start+m*60000)??false
+  }
   const duration=Number(minutes); const validDuration=Number.isInteger(duration)&&duration>0&&duration<=1440;
   const fits=(d:string,t:string,m:number)=>validDate(d)&&validTime(t)&&m>0&&stamp(d,t)+m*60000<=stamp(d,'00:00')+86400000;
   const create=(dates:string[])=>{ if(!label.trim()||label.trim().length>160||!validDuration||dates.some(d=>!fits(d,time,duration))) return setError('Enter a label, valid date, time and duration within one day.'); if(job.rows.length+dates.length>250) return setError('This job would exceed 250 rows.'); if(dates.some(d=>conflict(d,time,duration))) return setError('A visit conflicts with at least one requested time. Nothing was added.'); if(!add(...dates.map(d=>row('visit',label.trim(),{date:d,time,minutes:duration,owner:owner.trim()}))))return; setError('');setLabel(''); };
   const windows=job.rows.filter(r=>r.kind==='availability');
-  let remaining=120
-  const slots=(section===20||section===21?windows:[]).flatMap(w=>{if(!validDate(w.date)||!validTime(w.time)||!validDuration||w.minutes<=0)return []; const start=stamp(w.date,w.time); const result:{date:string;time:string}[]=[]; for(let s=start;remaining>0&&s+duration*60000<=start+w.minutes*60000;s+=duration*60000){const t=new Date(s).toISOString().slice(11,16);if(fits(w.date,t,duration)&&!conflict(w.date,t,duration)){result.push({date:w.date,time:t});remaining--;}}return result;});
+  const slots:{date:string;time:string}[]=[]
+  if((section===20||section===21)&&validDuration){
+    const step=duration*60000
+    const seen=new Set<number>()
+    for(const w of windows){
+      if(slots.length===120)break
+      const start=stamp(w.date,w.time)
+      const until=start+w.minutes*60000
+      const busy=byDay.get(w.date)??[]
+      let index=0
+      for(let at=start;at+step<=until&&slots.length<120;){
+        while(index<busy.length&&busy[index].end<=at)index++
+        if(index<busy.length&&busy[index].start<at+step){
+          // Jump to the first window-aligned slot after the occupied interval.
+          at=start+Math.ceil((busy[index].end-start)/step)*step
+          continue
+        }
+        if(!seen.has(at)){
+          seen.add(at)
+          slots.push({date:w.date,time:new Date(at).toISOString().slice(11,16)})
+        }
+        at+=step
+      }
+    }
+  }
   const exportIcs=()=>{const own=job.rows.filter(r=>r.kind==='visit'); if(!own.length||own.some(r=>!validDate(r.date)||!validTime(r.time)||!fits(r.date,r.time,r.minutes)||!r.label.trim()))return setError('Add valid visits before exporting; each needs a date, time, label and duration within one day.'); const compact=(n:number)=>new Date(n).toISOString().replace(/[-:]/g,'').slice(0,15); const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MicroFreelanceHub//Local schedule//EN',...own.flatMap(r=>['BEGIN:VEVENT','UID:'+esc(r.id)+'@local.mfh','DTSTAMP:'+compact(Date.now())+'Z','DTSTART:'+compact(stamp(r.date,r.time)),'DTEND:'+compact(stamp(r.date,r.time)+r.minutes*60000),'SUMMARY:'+esc(r.label),'END:VEVENT']),'END:VCALENDAR']; download('schedule.ics',lines.join('\r\n')+'\r\n');setError('');};
   return <div>
     <p className="jd-muted">Local planning only. Times are floating wall times, not tied to a time zone; confirm time zones and availability separately. No booking or message is sent.</p>
