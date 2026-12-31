@@ -37,8 +37,22 @@ export default function JobDesk(){
   useEffect(()=>{
     if(!dirty&&!unapplied)return
     const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=''}
+    // A full document entry from Workspace makes Back fire beforeunload.
+    // Keep same-tab navigation (including shared Next links) native while
+    // edits are at risk. Preserve normal downloads, hash jumps and new tabs.
+    const nativeExit=(e:MouseEvent)=>{
+      if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+      const link=e.target instanceof Element?e.target.closest('a[href]'):null
+      if(!(link instanceof HTMLAnchorElement)||link.hasAttribute('download')||
+        (link.target&&link.target!=='_self')||link.origin!==location.origin)return
+      if(link.pathname!==location.pathname||link.search!==location.search)e.stopPropagation()
+    }
+    document.addEventListener('click',nativeExit,true)
     window.addEventListener('beforeunload',warn)
-    return ()=>window.removeEventListener('beforeunload',warn)
+    return ()=>{
+      document.removeEventListener('click',nativeExit,true)
+      window.removeEventListener('beforeunload',warn)
+    }
   },[dirty,unapplied])
   function open(id:string,n:number){
     if(unapplied){fail('Apply or discard your edits before switching views.');return}
