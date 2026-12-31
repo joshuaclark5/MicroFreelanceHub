@@ -1,3 +1,4 @@
+import { UPHOLSTERY_TEMPLATE_SLUG, upholsteryTemplateEditorial } from '../../lib/upholsteryTemplateEditorial';
 import { CABINET_TEMPLATE_SLUG, cabinetTemplateEditorial } from '../../lib/cabinetTemplateEditorial';
 import { SEPTIC_TEMPLATE_SLUG, septicTemplateEditorial } from '../../lib/septicTemplateEditorial';
 import DesignerAgreementChoice from '../../components/DesignerAgreementChoice';
@@ -116,8 +117,9 @@ export default async function TemplatePage({ params }: { params: { slug: string 
 
   const isSepticEditorial = params.slug === SEPTIC_TEMPLATE_SLUG;
   const isCabinetEditorial = params.slug === CABINET_TEMPLATE_SLUG;
-  const isReviewedEditorial = isSepticEditorial || isCabinetEditorial;
-  const doc = isSepticEditorial ? { ...result.doc, ...septicTemplateEditorial } : isCabinetEditorial ? { ...result.doc, ...cabinetTemplateEditorial } : result.doc;
+  const isUpholsteryEditorial = params.slug === UPHOLSTERY_TEMPLATE_SLUG;
+  const isReviewedEditorial = isSepticEditorial || isCabinetEditorial || isUpholsteryEditorial;
+  const doc = isSepticEditorial ? { ...result.doc, ...septicTemplateEditorial } : isCabinetEditorial ? { ...result.doc, ...cabinetTemplateEditorial } : isUpholsteryEditorial ? { ...result.doc, ...upholsteryTemplateEditorial } : result.doc;
 
   if (doc.document_type === 'Comparison') {
       redirect(`/alternatives/${params.slug}`);
@@ -559,6 +561,17 @@ export default async function TemplatePage({ params }: { params: { slug: string 
           <h3 className="mt-5 font-semibold">Source and limits</h3>
           <p className="mt-2 text-sm text-slate-600">Drawing and sample coordination reference: <a className="underline" href="https://awinet.org/standards/submittals/1-0-2-0-submittals/">AWI 100 — Submittals, purpose and scope</a>, reviewed December 30, 2026. The worksheet is our planning aid, not an AWI form, technical specification or certification. Confirm project requirements separately.</p>
           <Link className="mt-5 inline-block font-semibold text-blue-700 underline" href={ctaHref}>Customize the cabinet project draft</Link>
+          <p className="mt-2 text-sm text-slate-600">Transfer confirmed details into the editor and review the draft before saving or sharing. This page does not modify a saved agreement.</p>
+        </section>}
+
+
+        {isUpholsteryEditorial && <section className="mb-12 rounded-xl border border-slate-200 p-6" aria-label="Upholstery material and scope worksheet">
+          <h2 className="text-xl font-bold text-slate-900">Copy this upholstery decision record</h2>
+          <p className="mt-3 text-slate-700">Item ID / visible condition / fabric and sample reference / pattern direction / quantity confirmed by / included work / pending inspection or selection / responsible person / review date. Keep a separate line for each piece.</p>
+          <p className="mt-3 text-slate-700">Hypothetical entry: chair C1 / worn seat cover, underside not inspected / supplier fabric F3, sample S2 / direction pending / quantity awaiting upholsterer review / recover seat only / inspect frame after stripping, quote any additional work separately / customer to review proposal / before extra work begins.</p>
+          <h3 className="mt-5 font-semibold">Source and limits</h3>
+          <p className="mt-2 text-sm text-slate-600">Fabric-performance reference: <a className="underline" href="https://contracttextiles.org/performance-guidelines/abrasion-disclaimer/">Association for Contract Textiles — Abrasion Disclaimer</a>, reviewed December 31, 2026. ACT explains why abrasion results alone do not predict fabric lifespan. This is our planning worksheet, not an ACT form, test result or certification. Confirm material and project requirements separately.</p>
+          <Link className="mt-5 inline-block font-semibold text-blue-700 underline" href={ctaHref}>Customize the upholstery project draft</Link>
           <p className="mt-2 text-sm text-slate-600">Transfer confirmed details into the editor and review the draft before saving or sharing. This page does not modify a saved agreement.</p>
         </section>}
 
