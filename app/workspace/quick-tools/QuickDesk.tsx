@@ -24,10 +24,20 @@ export default function QuickDesk(){
   const [result,setResult]=useState('')
   const [error,setError]=useState('')
   const [reset,setReset]=useState(false)
+  const [estimatedPrice,setEstimatedPrice]=useState(false)
   const title=useRef<HTMLHeadingElement>(null)
   const resultHeading=useRef<HTMLHeadingElement>(null)
   const matches=tools.filter(t=>(t.title+' '+t.hint).toLowerCase().includes(query.trim().toLowerCase()))
-  function update(patch:Values){
+  function update(patch:Values,fromEstimate=false){
+    // An edited price belongs to the user. A copied price belongs to the
+    // estimate until the user overrides it or changes a pricing input.
+    if('amount' in patch)setEstimatedPrice(fromEstimate)
+    else if(estimatedPrice && ['hours','rate','costs','job'].some(
+      key=>key in patch && patch[key]!==values[key]
+    )){
+      patch={...patch,amount:''}
+      setEstimatedPrice(false)
+    }
     // Drop every affected result, even if it is not currently visible.
     setPacket(old=>Object.fromEntries(Object.entries(old).filter(([id])=>
       !tools.find(t=>t.id===Number(id))!.fields.some(([key])=>key in patch && patch[key]!==values[key])
@@ -55,12 +65,14 @@ export default function QuickDesk(){
         </select>
       </label>
       <a href="#qd-directory">Browse all {tools.length} tools ↓</a>
-      {reset?<div className="qd-action"><button onClick={()=>{setReference('');setPacket({});setValues({});setQuery('');invalidate();title.current?.focus()}}>Yes, clear everything</button><button onClick={()=>setReset(false)}>Keep entries</button></div>
+      {reset?<div className="qd-action"><button onClick={()=>{setEstimatedPrice(false);setReference('');setPacket({});setValues({});setQuery('');invalidate();title.current?.focus()}}>Yes, clear everything</button><button onClick={()=>setReset(false)}>Keep entries</button></div>
       :<button onClick={()=>setReset(true)}>Clear all entries</button>}
     </div>
     <div className="qd-pair">
       <section>
         <h2 tabIndex={-1} ref={title}>{tool.title}</h2><p>{tool.hint}</p>
+        {estimatedPrice&&tool.fields.some(([key])=>['hours','rate','costs','job'].includes(key))&&
+          <p className="qd-fine">Changing the project, hours, rate or expenses clears the copied service price and results that use it.</p>}
         {reference&&<aside className="qd-reference">
           <strong>From the previous tool</strong>
           <pre>{reference}</pre>
@@ -106,7 +118,7 @@ export default function QuickDesk(){
               const replace=copy&&Object.keys(copy).some(k=>values[k]&&values[k]!==copy[k])
               return <button key={to+":"+(note||"")} onClick={()=>{
                 if(replace&&!window.confirm('Replace the matching entries in '+target.title+'? This also updates tools sharing those fields.'))return
-                if(copy)update(copy)
+                if(copy)update(copy,tool.id===7)
                 change(target,true,context)
               }}>{target.title}{note?' — '+note:''}</button>
             })}
@@ -117,7 +129,7 @@ export default function QuickDesk(){
     </div>
     {Object.keys(packet).length>0&&<section className="qd-packet">
       <h2>Project packet</h2>
-      <p>For your own review. Changing a field removes results that use it. Clear all entries before starting another project.</p>
+      <p>These are separate snapshots. Copied details do not update automatically. Changing a field removes results that use it. Check prices and dates before downloading. Clear all entries before starting another project.</p>
       {tools.filter(t=>packet[t.id]).map(t=><details key={t.id}>
         <summary>{t.title}</summary>
         <pre>{packet[t.id]}</pre>
@@ -125,7 +137,7 @@ export default function QuickDesk(){
           const rest={...old};delete rest[t.id];return rest
         })}>Remove {t.title}</button>
       </details>)}
-      <button onClick={()=>download(tools.filter(t=>packet[t.id]).map(t=>t.title+'\n\n'+packet[t.id]).join('\n\n---\n\n'),'MFH-project-packet.txt')}>Download project packet ({Object.keys(packet).length})</button>
+      <button onClick={()=>download('Project packet - independent snapshots. Review copied details, prices and dates before use.\n\n'+tools.filter(t=>packet[t.id]).map(t=>t.title+'\n\n'+packet[t.id]).join('\n\n---\n\n'),'MFH-project-packet.txt')}>Download project packet ({Object.keys(packet).length})</button>
     </section>}
     <section id="qd-directory">
       <h2>All quick tools</h2>
