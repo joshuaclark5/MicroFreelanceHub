@@ -1,3 +1,4 @@
+import { WEB_DEVELOPMENT_TEMPLATE_SLUG, webDevelopmentTemplateEditorial } from '../../lib/webDevelopmentTemplateEditorial';
 import { UPHOLSTERY_TEMPLATE_SLUG, upholsteryTemplateEditorial } from '../../lib/upholsteryTemplateEditorial';
 import { CABINET_TEMPLATE_SLUG, cabinetTemplateEditorial } from '../../lib/cabinetTemplateEditorial';
 import { SEPTIC_TEMPLATE_SLUG, septicTemplateEditorial } from '../../lib/septicTemplateEditorial';
@@ -118,8 +119,9 @@ export default async function TemplatePage({ params }: { params: { slug: string 
   const isSepticEditorial = params.slug === SEPTIC_TEMPLATE_SLUG;
   const isCabinetEditorial = params.slug === CABINET_TEMPLATE_SLUG;
   const isUpholsteryEditorial = params.slug === UPHOLSTERY_TEMPLATE_SLUG;
-  const isReviewedEditorial = isSepticEditorial || isCabinetEditorial || isUpholsteryEditorial;
-  const doc = isSepticEditorial ? { ...result.doc, ...septicTemplateEditorial } : isCabinetEditorial ? { ...result.doc, ...cabinetTemplateEditorial } : isUpholsteryEditorial ? { ...result.doc, ...upholsteryTemplateEditorial } : result.doc;
+  const isWebDevelopmentEditorial = params.slug === WEB_DEVELOPMENT_TEMPLATE_SLUG;
+  const isReviewedEditorial = isSepticEditorial || isCabinetEditorial || isUpholsteryEditorial || isWebDevelopmentEditorial;
+  const doc = isSepticEditorial ? { ...result.doc, ...septicTemplateEditorial } : isCabinetEditorial ? { ...result.doc, ...cabinetTemplateEditorial } : isUpholsteryEditorial ? { ...result.doc, ...upholsteryTemplateEditorial } : isWebDevelopmentEditorial ? { ...result.doc, ...webDevelopmentTemplateEditorial } : result.doc;
 
   if (doc.document_type === 'Comparison') {
       redirect(`/alternatives/${params.slug}`);
@@ -573,6 +575,17 @@ export default async function TemplatePage({ params }: { params: { slug: string 
           <p className="mt-2 text-sm text-slate-600">Fabric-performance reference: <a className="underline" href="https://contracttextiles.org/performance-guidelines/abrasion-disclaimer/">Association for Contract Textiles — Abrasion Disclaimer</a>, reviewed December 31, 2026. ACT explains why abrasion results alone do not predict fabric lifespan. This is our planning worksheet, not an ACT form, test result or certification. Confirm material and project requirements separately.</p>
           <Link className="mt-5 inline-block font-semibold text-blue-700 underline" href={ctaHref}>Customize the upholstery project draft</Link>
           <p className="mt-2 text-sm text-slate-600">Transfer confirmed details into the editor and review the draft before saving or sharing. This page does not modify a saved agreement.</p>
+        </section>}
+
+
+        {isWebDevelopmentEditorial && <section className="mb-12 rounded-xl border border-slate-200 p-6" aria-label="Website scope and review worksheet">
+          <h2 className="text-xl font-bold text-slate-900">Copy this website scope decision record</h2>
+          <p className="mt-3 text-slate-700">Page or feature / included user task / content owner / dependency / test environment / expected result / reviewer / pending decision / launch or handoff owner. Use one line per feature rather than hiding several tasks inside a page count.</p>
+          <p className="mt-3 text-slate-700">Hypothetical entry: enquiry form / submit name, email and message / studio supplies field labels / approved test mailbox / agreed desktop and phone test environments / invalid email prompts a correction and a valid sample reaches the test mailbox / studio reviewer / booking integration excluded pending discovery / developer demonstrates handoff.</p>
+          <h3 className="mt-5 font-semibold">Source and limits</h3>
+          <p className="mt-2 text-sm text-slate-600">Testing reference: <a className="underline" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing/Introduction">MDN — Introduction to cross-browser testing</a>, reviewed January 1, 2027. MDN explains why browser, device and accessibility coverage should be planned with the site owner. This is our project-planning worksheet, not an MDN contract, certification or completed test report.</p>
+          <Link className="mt-5 inline-block font-semibold text-blue-700 underline" href={ctaHref}>Customize the website project draft</Link>
+          <p className="mt-2 text-sm text-slate-600">Transfer confirmed details into the editor and review the draft before saving or sharing. No saved agreement is changed by reading this page.</p>
         </section>}
 
         <div className="mt-8 bg-slate-50 border border-slate-200 rounded-xl p-4 flex gap-3 text-left">
