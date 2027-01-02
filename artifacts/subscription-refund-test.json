@@ -1,0 +1,11 @@
+{
+  "environment": "Stripe TEST only; no MFH profile mutation",
+  "checks": [
+    "Initial monthly subscription invoice paid USD31 in TEST",
+    "Confirmed full refund; identical retry returns same refund and no duplicate amount",
+    "After successful refund, subscription canceled with no prorated invoice"
+  ],
+  "realMoney": false,
+  "status": "PASS",
+  "cleanup": "TEST subscription canceled and product archived; customer/invoice/refund retained for traceability"
+}

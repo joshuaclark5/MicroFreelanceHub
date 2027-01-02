@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-29T03:18:24.858Z",
+  "scope": "Local production build; isolated synthetic auth/database routes, no hosted requests. Not hosted concurrency or auth proof.",
+  "checks": [
+    {
+      "width": 390,
+      "mode": "create",
+      "lostResponseRecoveryAtQuota": true,
+      "stableIdentity": true,
+      "insertRequests": 1,
+      "hostedWrites": 0
+    },
+    {
+      "width": 1440,
+      "mode": "create",
+      "lostResponseRecoveryAtQuota": true,
+      "stableIdentity": true,
+      "insertRequests": 1,
+      "hostedWrites": 0
+    }
+  ]
+}

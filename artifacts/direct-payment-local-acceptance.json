@@ -1,0 +1,26 @@
+{
+  "at": "2026-11-30T19:56:10.463217+00:00",
+  "status": "PASS_LOCAL_PACKET_NOT_RELEASED",
+  "buildExit": 0,
+  "independentTypesExit": 0,
+  "localSqlAndSignedHandlers": "PASS",
+  "legacyPaymentSubscriptionSurchargeRegression": "PASS",
+  "actualProviderCheckout": "PASS; sessions expired, no payment",
+  "migrationRecovery": "PASS; nine migrations; 105 tables unchanged; rollback catalog/data identical",
+  "hostedNewMigration": false,
+  "productionChanged": false,
+  "rollout": "OFF; one-time project payments only",
+  "limits": [
+    "Hosted app and delivered Connect webhook acceptance pending",
+    "Vercel Preview key repair requires owner normal reauthentication",
+    "No live standard-merchant collection proof; custom merchant was TEST only",
+    "Refund provider comparison is not deployed app refund ledger acceptance"
+  ],
+  "sourceSha256": {
+    "app/lib/server/directAgreementPayments.ts": "e61b50b2a07c9dfbbd3a925b82da168eb03de5fdb94ed50d997fedab5ebc061e",
+    "app/api/stripe/checkout/route.ts": "7ffec6cfe300a87cbe3fe28a224013648959642e4144ca46b67a6ce91ae9d56e",
+    "app/api/sow/mark-paid/route.ts": "cf2e16d3c2a25294f6501818c682acd4769ba45fd1f97b1c4ada1fecc87ebd31",
+    "app/api/webhooks/route.ts": "75c4570ee2538a64b179b7ddd906bd4b4d319e730e6a67725ac370fd403abdca",
+    "supabase/migrations/20261130190000_direct_agreement_checkout_custody.sql": "6c13bb33ab8f4c0abdeea60c10bfaf1cc5b93e71f86cfb653939f5bf42b505e8"
+  }
+}

@@ -4,12 +4,13 @@ const logs=[];
 class Response { constructor(body,o){this.body=body;this.status=o?.status||200;} static json(body,o){return new Response(body,o);} }
 class Stripe { webhooks={constructEvent:body=>{if(!verified)throw Error('PRIVATE SIGNATURE DETAILS');return JSON.parse(body);}}; }
 const mocks={
+ '../../lib/server/directAgreementPayments':{recordDirectAgreementPayment:()=>{throw Error('Unexpected direct dispatch')}},
  'next/headers':{headers:()=>({get:()=>null})},'next/server':{NextResponse:Response},stripe:Stripe,
  '@supabase/supabase-js':{createClient:()=>({from:()=>({select:()=>({eq:()=>({single:async()=>({data:{id:'document'}})})})})})},
  '../../lib/recordAgreementPayment':{recordAgreementPayment:async()=>{agreement++;}},
  '../../lib/server/subscriptionLifecycle':{reconcileSubscriptionEvent:async()=>{reconciled++;if(fail)throw Error('PRIVATE PROVIDER DETAILS');}},
 };
-const exportsObject={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('app/api/webhooks/route.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText,{exports:exportsObject,process:{env:{STRIPE_SECRET_KEY:'sk_live_fixture'}},console:{warn:x=>logs.push(x)},require:n=>{assert(n in mocks,n);return mocks[n];}});
+const exportsObject={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('app/api/webhooks/route.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText,{exports:exportsObject,process:{env:{STRIPE_SECRET_KEY:'sk_live_fixture',STRIPE_WEBHOOK_SECRET:'whsec_fixture'}},console:{warn:x=>logs.push(x)},require:n=>{assert(n in mocks,n);return mocks[n];}});
 const send=e=>exportsObject.POST({text:async()=>JSON.stringify(e)});
 (async()=>{
  const e={id:'evt_one',livemode:true,type:'customer.subscription.updated',data:{object:{}}};

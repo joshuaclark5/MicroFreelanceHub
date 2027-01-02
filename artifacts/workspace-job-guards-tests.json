@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-29T05:05:09.457Z",
+  "status": "PASS",
+  "scope": "isolated full staging-schema clone, direct SQL and authenticated RLS, overlapping backends",
+  "checks": [
+    "existing excess permits archive/maintenance/reduction, refuses new project and reopen",
+    "direct unlink capacity, terminal relink, identity swap and linked project deletion refused",
+    "existing integer version advancement and stale REST predicate preserved",
+    "available-slot unlink succeeds; terminal insert refused; legacy/stale paid state unrestricted",
+    "authenticated owner writes succeed; foreign-owner insert denied before capacity lookup",
+    "overlapping direct reopens fail fast without owner/tuple lock inversion; retry recounts committed capacity",
+    "eligible document deletion cascades mapping without false unlink capacity rejection",
+    "multirow project insertion rolls back every row when allowance exceeded",
+    "agreement rows unchanged; trigger function not client callable"
+  ],
+  "hostedWrites": false,
+  "remaining": "Atomic agreement insert/project mapping and UI/lifecycle integration before coherent release; no hosted enforcement."
+}

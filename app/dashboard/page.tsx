@@ -1,5 +1,7 @@
 'use client';
 
+import { importPendingAgreement } from '../lib/importPendingAgreement';
+import { pendingAgreementInsert, confirmAgreementInsert } from '../lib/agreementInsertRetry';
 import {workspacePreferences} from '../lib/workspaceExperience';
 import {BrandMark} from '../components/Brand';
 import { Suspense, useEffect, useRef, useState } from 'react';
@@ -62,6 +64,7 @@ export default function Dashboard() {
 function DashboardContent() {
   const [detailId, setDetailId] = useState<string | null>(null);
   const initialLoadRunning = useRef(false);
+  const duplicateRunning = useRef(false);
   const [sows, setSows] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -159,52 +162,10 @@ function DashboardContent() {
         const pendingSOW = localStorage.getItem('pendingSOW');
         if (pendingSOW) {
             console.log("📦 Found pending SOW, saving...");
-            const sowData = JSON.parse(pendingSOW);
-            const isVersionTwo = sowData.version === 2 && typeof sowData.id === 'string' &&
-                /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sowData.id) &&
-                Number.isFinite(sowData.price) && sowData.price >= 0;
-
-            // Calculate totals for recovery
-            let grandTotal = 0;
-            if (sowData.line_items && sowData.line_items.length > 0) {
-               grandTotal = sowData.line_items.reduce((acc: any, item: any) => acc + (item.quantity * item.amount), 0);
-               const taxRate = parseFloat(sowData.tax_rate) || 0;
-               if (taxRate > 0) {
-                   grandTotal = grandTotal + (grandTotal * (taxRate/100));
-               }
-            }
-
-            const { error } = await supabase.from('sow_documents').insert({
-                ...(isVersionTwo ? {
-                    id: sowData.id,
-                    client_data: { name: sowData.client_name, email: sowData.client_data?.email || '' },
-                    due_date: sowData.due_date || null,
-                    dunning_enabled: sowData.dunning_enabled === true,
-                } : {}),
-                user_id: user.id,
-                client_name: sowData.client_name,
-                title: sowData.title,
-                price: isVersionTwo ? sowData.price : grandTotal > 0 ? grandTotal : 0,
-                line_items: sowData.line_items,
-                deliverables: sowData.deliverables,
-                status: 'Draft',
-                payment_type: sowData.payment_type || 'one_time',
-                payment_schedule_structured: isVersionTwo ? sowData.payment_schedule_structured : {
-                    depositAmount: sowData.deposit_amount || 0,
-                    type: sowData.deposit_amount ? 'fixed' : 'none'
-                }
-            });
-
-            let alreadyRecovered = false;
-            if (isVersionTwo && error?.code === '23505') {
-                const { data: existing } = await supabase.from('sow_documents').select('id').eq('id', sowData.id).eq('user_id', user.id).maybeSingle();
-                alreadyRecovered = Boolean(existing);
-            }
-            if (!error || alreadyRecovered) {
-                console.log("✅ Pending SOW saved successfully!");
-                localStorage.removeItem('pendingSOW'); // Clear luggage
-            } else {
-                setLoadError('Your draft could not be saved yet. It is still available in this browser. Retry to check the saved agreement before creating another.');
+            try {
+                await importPendingAgreement(localStorage, supabase, user.id);
+            } catch (error) {
+                setLoadError(error instanceof Error ? error.message : 'Your draft could not be saved yet. It is still available in this browser. Retry to recover the original agreement.');
             }
         }
 
@@ -225,24 +186,29 @@ function DashboardContent() {
   };
 
   const handleDuplicate = async (sow: any) => {
+    if (duplicateRunning.current || !userId) return;
+    duplicateRunning.current = true;
     setProcessing(true);
-    if (!isPro && sows.length >= 3) { setProcessing(false); setShowPricingModal(true); return; }
-    const { data: newDoc, error } = await supabase.from('sow_documents').insert({
-          user_id: userId,
-          title: `${sow.title} (Copy)`,
-          client_name: sow.client_name,
-          client_data: { name: sow.client_name || '', email: sow.client_data?.email || sow.email || '' },
-          price: sow.price,
-          deliverables: sow.deliverables,
-          status: 'Draft',
-          slug: null,
-          payment_type: sow.payment_type,
-          line_items: sow.line_items,
-          payment_schedule_structured: sow.payment_schedule_structured
-        }).select().single();
-    if (!error && newDoc) setSows([newDoc, ...sows]);
-    else alert('The copy could not be confirmed. Refresh the saved agreements before trying again. The original agreement is unchanged.');
-    setProcessing(false);
+    try {
+      // Persist before the request; a retry must not copy newer source contents.
+      const key = `mfh:duplicate:${userId}:${sow.id}`;
+      const payload = pendingAgreementInsert(sessionStorage, key, userId, {
+        title: `${sow.title} (Copy)`, client_name: sow.client_name,
+        client_data: { name: sow.client_name || '', email: sow.client_data?.email || sow.email || '' },
+        price: sow.price, deliverables: sow.deliverables, status: 'Draft', slug: null,
+        payment_type: sow.payment_type, line_items: sow.line_items,
+        payment_schedule_structured: sow.payment_schedule_structured
+      });
+      const newDoc = await confirmAgreementInsert(supabase, payload, isPro || sows.length < 3);
+      sessionStorage.removeItem(key);
+      setSows(current => [newDoc, ...current.filter(s => s.id !== newDoc.id)]);
+    } catch (error: any) {
+      if (error?.code === '23514' && error?.message?.includes('Free includes three')) setShowPricingModal(true);
+      else alert('The copy could not be confirmed. Retry Duplicate from this same tab to check the same copy; its original contents are retained. The original agreement is unchanged.');
+    } finally {
+      duplicateRunning.current = false;
+      setProcessing(false);
+    }
   };
 
   const handleBulkDelete = async () => {

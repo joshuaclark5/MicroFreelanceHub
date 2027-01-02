@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "environment": "isolated Docker PostgreSQL synthetic schema; not hosted/deployed proof",
+  "independentBackends": [
+    "1163",
+    "1170"
+  ],
+  "checks": [
+    "overlapping final-slot inserts: one succeeds, one quota rejection",
+    "third allowed/fourth denied",
+    "archives count",
+    "same ID keeps duplicate-key recovery semantics",
+    "edits do not consume slots",
+    "eligible delete frees slot",
+    "signed delete remains blocked",
+    "paid existing entitlement bypass",
+    "owner transfer rejected",
+    "snapshot isolation rejected",
+    "cross-owner RLS read/write denial",
+    "over-quota multirow insert rolls back all rows"
+  ],
+  "migrationInstalledOnHosted": false
+}

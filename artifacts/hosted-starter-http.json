@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-29T07:52:09.329Z",
+  "project": "lfzaivnvoyvdmvvijnoq",
+  "checks": [
+    "anonymous RPC denied; REST schema cache resolves RPC",
+    "real password JWT accepted; RPC rejects mismatched owner",
+    "four concurrent atomic HTTP requests and changed replay preserve one original document and one link",
+    "second job denied; completion releases capacity; original terminal replay succeeds"
+  ],
+  "productionChanges": false,
+  "cleanup": "synthetic documents removed; synthetic auth user deleted and absence verified",
+  "status": "PASS"
+}

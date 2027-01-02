@@ -1,0 +1,23 @@
+{
+  "at": "2026-11-29T03:55:50.484Z",
+  "status": "PASS",
+  "scope": "isolated full-schema PostgreSQL; entire migration and fixtures rolled back",
+  "checks": [
+    "archive retains usage",
+    "completion and cancellation release project slot",
+    "reopen at capacity refused",
+    "reopen with available slot succeeds",
+    "over-capacity maintenance and reduction allowed",
+    "same-status replay retains version",
+    "stale version refused",
+    "unknown project refused",
+    "invalid status refused",
+    "private grants",
+    "stale subscription unrestricted",
+    "all agreement rows unchanged",
+    "authenticated foreign-owner denied",
+    "original constraint restored"
+  ],
+  "hostedWrites": false,
+  "publicOperationEnabled": false
+}

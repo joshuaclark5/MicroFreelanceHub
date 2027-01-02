@@ -56,6 +56,9 @@ async function handle(request:Request, entity:string) {
   else if(request.method==='PATCH') result=await db.from(table).update(values).eq('owner_id',user.id).eq('id',id).eq('version',version).select(columns).maybeSingle();
   else result=await db.from(table).delete().eq('owner_id',user.id).eq('id',id).eq('version',version).select('id').maybeSingle();
   if(result.error) {
+   if(result.error.code==='40001')return reply({code:'version_conflict',error:'Another save changed this workspace. Your draft is kept. Reload and review before trying again.'},409);
+   if(result.error.code==='P0001' && /Starter supports/.test(result.error.message||''))return reply({code:'job_limit',error:'Starter includes one unfinished job. Complete or cancel existing work before adding or reopening another job. Archived projects still count.'},409);
+   if(result.error.code==='P0001' && /Reopen this project/.test(result.error.message||''))return reply({code:'project_closed',error:'Reopen this project before linking new work.'},409);
    if(['23503','23505','23001'].includes(result.error.code))return reply({error:'Related records must belong to you. Remove existing links before deleting; an agreement can link to one project only.'},409);
    throw result.error;
   }

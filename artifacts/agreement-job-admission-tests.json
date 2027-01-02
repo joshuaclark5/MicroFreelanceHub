@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-29T05:20:32.551Z",
+  "status": "PASS",
+  "checks": [
+    "direct standalone save at capacity fails on commit and leaves no document",
+    "authenticated atomic document plus project link succeeds at capacity as one job",
+    "mixed linked and standalone batch rejects atomically with no stranded link",
+    "insert then eligible delete does not consume capacity",
+    "completion frees one standalone slot; terminal project rejection rolls back document",
+    "two standalone inserts cannot share the last slot within one transaction",
+    "independent concurrent transactions compete for final standalone slot: one commit, one clean rollback",
+    "grandfathered stale-subscription access remains unrestricted",
+    "original agreement records unchanged and trigger function private"
+  ],
+  "hostedWrites": false,
+  "remaining": "Atomic save RPC and client adoption, lifecycle UI and hosted release gates."
+}

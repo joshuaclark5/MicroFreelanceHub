@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    "active alone without a paid invoice cannot newly grant access",
+    "test-mode normalization only prepares parameters; production entry still rejects it",
+    "initial verified state applies once; replay is duplicate",
+    "paid subscription invoices dedupe across distinct webhook events; client invoices ignored",
+    "past due retains prior access; authoritative unpaid/canceled revokes; scheduled cancel stays active",
+    "delayed active event re-reads current canceled provider state",
+    "test-mode and connected-account events never write; wrong actor or environment denied",
+    "provider lookup failure preserves access and ledger; wrong checkout recipient rejected",
+    "historical subscription cannot replace current membership; failed invoice never records paid",
+    "database rejects stale observations, actor mismatch, identity races, null inputs and invoice conflicts atomically",
+    "browser roles cannot read ledgers or call mutation/ticket RPC"
+  ],
+  "scope": "Actual helper and actual SQL in isolated PGlite; provider mocked. No hosted migration or provider changes."
+}

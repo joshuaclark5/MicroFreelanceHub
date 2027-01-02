@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-30T19:32:47.801Z",
+  "testOnly": true,
+  "merchantController": {
+    "fees": {
+      "payer": "application_custom"
+    },
+    "is_controller": true,
+    "losses": {
+      "payments": "application"
+    },
+    "requirement_collection": "application",
+    "stripe_dashboard": {
+      "type": "none"
+    },
+    "type": "application"
+  },
+  "merchantChargeBalance": {
+    "amount": 5000,
+    "fee": 225,
+    "net": 4775,
+    "feeDetails": [
+      {
+        "amount": 50,
+        "application": "ca_TqGBVADys2mziBCbmYz4eHQYAODNQfU4",
+        "currency": "usd",
+        "description": "MicroFreelanceHub application fee",
+        "type": "application_fee"
+      },
+      {
+        "amount": 175,
+        "application": null,
+        "currency": "usd",
+        "description": "Stripe processing fees",
+        "type": "stripe_fee"
+      }
+    ]
+  },
+  "platformApplicationFeeBalance": {
+    "amount": 50,
+    "fee": 0,
+    "net": 50
+  },
+  "refunded": true,
+  "realMoney": false,
+  "appChanged": false
+}

@@ -1,0 +1,12 @@
+const fs=require('fs'),assert=require('assert/strict'),crypto=require('crypto');
+const read=p=>JSON.parse(fs.readFileSync(p));
+const s=read('artifacts/admission-release-batch.json'),r=read('artifacts/time-off-production-recovery/result.json'),p=read('artifacts/combined-admission-production-recovery.json');
+const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
+assert.equal(s.status,'PASS');assert.equal(s.historyVerified,true);assert.equal(r.project,'rjgttmwrbyjqifodjnqm');assert.equal(r.restoreVerified,true);assert.equal(p.status,'PASS');assert.equal(p.transactionRollbackCatalogAndDataUnchanged,true);
+assert.deepEqual(p.migrations,s.migrations.map(m=>m.file));
+for(const m of s.migrations)assert.equal(hash(fs.readFileSync('supabase/migrations/'+m.file,'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n')),m.sha256);
+const batch=fs.readFileSync(s.privateRoot+'/admission-release-batch.sql');assert.equal(hash(batch),s.batchHash);
+const destination=r.privateRoot+'/admission-release-batch.sql';
+if(fs.existsSync(destination))assert.equal(hash(fs.readFileSync(destination)),s.batchHash);else fs.writeFileSync(destination,batch,{flag:'wx'});
+const receipt={at:new Date().toISOString(),status:'PREPARED_NOT_SUBMITTED',project:r.project,batchHash:s.batchHash,migrations:s.migrations,privateRoot:r.privateRoot,identicalToRehearsedStagingBatch:true,productionCopyCompatibilityVerified:true,hostedMutations:false,remaining:['Fresh hosted target/history/data preflight','Verified publication binding','Single submission and independent readback','Exact app deployment and affected live verification']};
+fs.writeFileSync('artifacts/admission-production-batch.json',JSON.stringify(receipt,null,2)+'\n');console.log('PASS: immutable production batch matches rehearsed staging bytes and current eight migration sources; no hosted writes.');
