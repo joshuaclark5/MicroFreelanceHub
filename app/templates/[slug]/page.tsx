@@ -1,3 +1,4 @@
+import { MOBILE_MECHANIC_TEMPLATE_SLUG, mobileMechanicTemplateEditorial } from '../../lib/mobileMechanicTemplateEditorial';
 import { WEB_DEVELOPMENT_TEMPLATE_SLUG, webDevelopmentTemplateEditorial } from '../../lib/webDevelopmentTemplateEditorial';
 import { UPHOLSTERY_TEMPLATE_SLUG, upholsteryTemplateEditorial } from '../../lib/upholsteryTemplateEditorial';
 import { CABINET_TEMPLATE_SLUG, cabinetTemplateEditorial } from '../../lib/cabinetTemplateEditorial';
@@ -120,8 +121,9 @@ export default async function TemplatePage({ params }: { params: { slug: string 
   const isCabinetEditorial = params.slug === CABINET_TEMPLATE_SLUG;
   const isUpholsteryEditorial = params.slug === UPHOLSTERY_TEMPLATE_SLUG;
   const isWebDevelopmentEditorial = params.slug === WEB_DEVELOPMENT_TEMPLATE_SLUG;
-  const isReviewedEditorial = isSepticEditorial || isCabinetEditorial || isUpholsteryEditorial || isWebDevelopmentEditorial;
-  const doc = isSepticEditorial ? { ...result.doc, ...septicTemplateEditorial } : isCabinetEditorial ? { ...result.doc, ...cabinetTemplateEditorial } : isUpholsteryEditorial ? { ...result.doc, ...upholsteryTemplateEditorial } : isWebDevelopmentEditorial ? { ...result.doc, ...webDevelopmentTemplateEditorial } : result.doc;
+  const isMobileMechanicEditorial = params.slug === MOBILE_MECHANIC_TEMPLATE_SLUG;
+  const isReviewedEditorial = isSepticEditorial || isCabinetEditorial || isUpholsteryEditorial || isWebDevelopmentEditorial || isMobileMechanicEditorial;
+  const doc = isSepticEditorial ? { ...result.doc, ...septicTemplateEditorial } : isCabinetEditorial ? { ...result.doc, ...cabinetTemplateEditorial } : isUpholsteryEditorial ? { ...result.doc, ...upholsteryTemplateEditorial } : isWebDevelopmentEditorial ? { ...result.doc, ...webDevelopmentTemplateEditorial } : isMobileMechanicEditorial ? { ...result.doc, ...mobileMechanicTemplateEditorial } : result.doc;
 
   if (doc.document_type === 'Comparison') {
       redirect(`/alternatives/${params.slug}`);
@@ -585,6 +587,17 @@ export default async function TemplatePage({ params }: { params: { slug: string 
           <h3 className="mt-5 font-semibold">Source and limits</h3>
           <p className="mt-2 text-sm text-slate-600">Testing reference: <a className="underline" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing/Introduction">MDN — Introduction to cross-browser testing</a>, reviewed January 1, 2027. MDN explains why browser, device and accessibility coverage should be planned with the site owner. This is our project-planning worksheet, not an MDN contract, certification or completed test report.</p>
           <Link className="mt-5 inline-block font-semibold text-blue-700 underline" href={ctaHref}>Customize the website project draft</Link>
+          <p className="mt-2 text-sm text-slate-600">Transfer confirmed details into the editor and review the draft before saving or sharing. No saved agreement is changed by reading this page.</p>
+        </section>}
+
+
+        {isMobileMechanicEditorial && <section className="mb-12 rounded-xl border border-slate-200 p-6" aria-label="Mobile mechanic visit and approval worksheet">
+          <h2 className="text-xl font-bold text-slate-900">Copy this mobile visit decision record</h2>
+          <p className="mt-3 text-slate-700">Vehicle / reported symptom / location / decision-maker and contact method / agreed visit task / call-out and diagnostic charges / findings / proposed additional parts and labor / revised estimate / customer decision and date / completion record.</p>
+          <p className="mt-3 text-slate-700">Hypothetical entry: customer reports a starting problem / visit covers the agreed diagnostic task only / findings discussed with the named customer / further testing proposed with a separate estimate / decision pending / no parts ordered or extra repair recorded as approved. Fill in actual vehicle details, amounts and decisions for the job rather than copying this example as a diagnosis.</p>
+          <h3 className="mt-5 font-semibold">Source and limits</h3>
+          <p className="mt-2 text-sm text-slate-600">Consumer reference: <a className="underline" href="https://consumer.ftc.gov/articles/0211-auto-repair-basics">FTC — Auto Repair Basics</a>, reviewed January 2, 2027. The FTC discusses written estimates, approval for additional work, completion records and repair warranties. This is our planning worksheet, not an FTC form, a repair instruction or confirmation that local requirements have been met.</p>
+          <Link className="mt-5 inline-block font-semibold text-blue-700 underline" href={ctaHref}>Customize the mobile mechanic draft</Link>
           <p className="mt-2 text-sm text-slate-600">Transfer confirmed details into the editor and review the draft before saving or sharing. No saved agreement is changed by reading this page.</p>
         </section>}
 
